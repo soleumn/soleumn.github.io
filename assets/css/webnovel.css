@@ -699,34 +699,33 @@ html[data-theme="gruvbox"] .post-content .notebook {
 
 /* =========================================================
    PLACA DE AVISO  (.sign-box)
-   Moldura dupla com "parafusos" nos cantos; as cores seguem o tema
+   Versão simples: borda fina, texto centralizado, cores do tema
    ========================================================= */
 .post-content .sign-box {
   max-width: 34em;
-  margin: 28px auto;
-  padding: 18px 30px;
+  margin: 24px auto;
+  padding: 14px 22px;
   text-align: center;
   font-weight: 600;
-  letter-spacing: .03em;
-  color: var(--texto-titulo);
-  border: 2px solid var(--detalhe-accent);
-  border-radius: 6px;
-  background:
-    radial-gradient(circle at 11px 11px, var(--borda-suave) 2px, transparent 2.5px),
-    radial-gradient(circle at calc(100% - 11px) 11px, var(--borda-suave) 2px, transparent 2.5px),
-    radial-gradient(circle at 11px calc(100% - 11px), var(--borda-suave) 2px, transparent 2.5px),
-    radial-gradient(circle at calc(100% - 11px) calc(100% - 11px), var(--borda-suave) 2px, transparent 2.5px),
-    var(--bg-card);
-  box-shadow:
-    inset 0 0 0 5px var(--bg-card),
-    inset 0 0 0 6px var(--borda-suave),
-    0 6px 18px rgba(0, 0, 0, .25);
+  color: var(--texto-principal);
+  background: var(--bg-card);
+  border: 1px solid var(--borda-suave);
+  border-radius: 8px;
 }
 .post-content .sign-box p {
-  margin: 0 0 .6em;
+  margin: 0 0 .5em;
   text-align: center;      /* vence a regra ".post-content p" que alinha à esquerda */
 }
 .post-content .sign-box p:last-child { margin-bottom: 0; }
+
+/* borda na cor de destaque do tema */
+.post-content .sign-box.accent { border-color: var(--detalhe-accent); }
+
+/* sem fundo, só a borda (fica mais leve no meio do texto) */
+.post-content .sign-box.plain { background: transparent; }
+
+/* largura que acompanha o texto, em vez de ter largura mínima */
+.post-content .sign-box.fit { width: fit-content; }
 
 /* =========================================================
    CAIXA DE DESTAQUE  (.highlight-box)
