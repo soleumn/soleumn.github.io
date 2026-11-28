@@ -76,7 +76,7 @@
     { g: 'wiki', label: 'Aviso vermelho', line: true,
       tpl: '<div class="wiki-warning">@@WARNING: text@@</div>' },
     { g: 'wiki', label: 'Texto vermelho', tpl: '<span class="wiki-red">@@red text@@</span>' },
-    { g: 'wiki', label: 'Tarja preta', tpl: '<span class="wiki-redacted">@@classified@@</span>' },
+    { g: 'wiki', label: 'Tarja preta', tpl: '<span class="wiki-redacted" tabindex="0">@@classified@@</span>' },
 
     /* ---------- CHAT ---------- */
     { g: 'chat', label: 'Chat (balões)', block: true,
