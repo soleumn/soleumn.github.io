@@ -318,11 +318,15 @@ The desktop was more ordinary than expected.
 
 However, right in the center of the screen, a single folder with a crimson icon that looked as though it had been formed from a drop of blood glowed with an eerily alien light.
 
-<div style="height:2rem"></div>
 
-[New Employee Guide]
 
-<div style="height:2rem"></div>
+<br>
+
+<center><span class="wiki-red">[New Employee Guide]</span></center>
+
+<br>
+
+<br>
 
 Double-clicking the folder revealed dozens of sorted document files.
 
@@ -330,8 +334,11 @@ Opening the topmost file, titled [Sapilgwijeong LLC Dimensional Entity Identific
 
 <div style="height:2rem"></div>
 
-==========
+<div style="border: 1px solid var(--borda-suave, rgba(255, 255, 255, 0.1)); background-color: var(--bg-card) !important; border-radius: 12px; padding: 16px; margin: 20px 0;">
 
+<br>
+
+==========<br>
 **1. Dimensional Entity Classification Standards**
 
 Before commencing extraction work, new employees must identify the target's type and comply with the corresponding protocol manual.
@@ -343,6 +350,7 @@ Mutable Type: Forms whose appearance and rules change in real time depending on 
 Intangible Type: Forms that possess no fixed physical mass, existing as gas, liquid, shadows, sound, etc.<br>
 Conceptual Type: Entities that disregard physical laws and manifest through concepts such as faith, fear, disasters, etc.
 
+<br>
 
 **2. Danger Ratings and Extraction Guide**
 
@@ -354,6 +362,7 @@ B-Class: Inevitably results in death upon mishandling. Must be accompanied by an
 A-Class: A single specimen's rampage will cause a company-wide lockdown. Access to the containment chamber is prohibited without the direct authorization and intervention of the executive board.<br>
 **■-Class: [Viewing privileges for this data are restricted]**
 
+<br>
 
 **3. Common Code of Conduct for New Employees**
 
@@ -363,18 +372,26 @@ Reporting Obligation: If the Dimensional Entity displays any new, previously uno
 
 ==========
 
+</div>
+
+<br>
+
 I couldn't read the finer details underneath.
 
 Even if I had gone through several nonsensical experiences already, it seemed the human psyche simply wasn't designed with that much elasticity.
 
 Pressing against my throbbing temples, I was trying to force the countless shocking sights I'd witnessed in this company out of my mind when a piece of paper taped to the office wall caught my eye.
 
-[Urgent Notice]
-Access to the 3rd Floor Storage is prohibited through this week.
-Two occurrences of internal dimensional distortion have been reported.
-If you encounter an entity that resembles yourself, do not smile first.
-That is not a verification procedure.
-— Sapilgwijeong LLC
+<br>
+
+**<center>[Urgent Notice]<br>
+Access to the 3rd Floor Storage is prohibited through this week.<br>
+Two occurrences of internal dimensional distortion have been reported.<br>
+If you encounter an entity that resembles yourself, do not smile first.<br>
+That is not a verification procedure.<br>
+— Sapilgwijeong LLC</center>**
+
+<br>
 
 <div style="height:2rem"></div>
 
@@ -388,17 +405,25 @@ Then, with trembling hands, I moved the mouse to explore the company intranet a 
 
 I wanted to find out what on earth this company did—or rather, if this so-called "company" system was even functioning in the first place.
 
-[Sapilgwijeong LLC]
+<br>
+
+**<center>[Sapilgwijeong LLC]</center>**
+
+<br>
 
 The main page was decorated quite normally.
 
 Yet the content contained within it was far, far from normal.
 
-[Announcements]
-&lt;Must-Read> If a red beverage comes out of the 4th Floor Lounge vending machine, do not drink it.
-&lt;Family Events> Notice regarding the funeral of Extraction Team 1's Deputy General Manager Mok (Scheduled resurrection date: 3 days from now)
-&lt;Lost & Found> Looking for my left arm. Whoever is keeping it, please contact the Security Team.
-&lt;Must-Read> Access to the 377th Floor Emergency Stairwell is prohibited.
+<br>
+
+**<center>[Announcements]<br>
+&lt;Must Read> If a red beverage comes out of the 4th Floor Lounge vending machine, do not drink it.<br>
+&lt;Events> Notice regarding the funeral of Extraction Team 1's Deputy General Manager Mok (Scheduled resurrection date: 3 days from now)<br>
+&lt;Lost & Found> Looking for my left arm. Whoever is keeping it, please contact the Security Team.<br>
+&lt;Must Read> Access to the 377th Floor Emergency Stairwell is prohibited.</center>**
+
+<br>
 
 <div style="height:2rem"></div>
 
