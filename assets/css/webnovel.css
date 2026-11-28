@@ -696,3 +696,114 @@ html[data-theme="gruvbox"] .post-content .notebook {
   max-width: calc(50% - 6px);/* nunca passa de metade da largura (menos metade do espaço) */
   height: auto;              /* mantém a proporção */
 }
+
+/* =========================================================
+   PLACA DE AVISO  (.sign-box)
+   Moldura dupla com "parafusos" nos cantos; as cores seguem o tema
+   ========================================================= */
+.post-content .sign-box {
+  max-width: 34em;
+  margin: 28px auto;
+  padding: 18px 30px;
+  text-align: center;
+  font-weight: 600;
+  letter-spacing: .03em;
+  color: var(--texto-titulo);
+  border: 2px solid var(--detalhe-accent);
+  border-radius: 6px;
+  background:
+    radial-gradient(circle at 11px 11px, var(--borda-suave) 2px, transparent 2.5px),
+    radial-gradient(circle at calc(100% - 11px) 11px, var(--borda-suave) 2px, transparent 2.5px),
+    radial-gradient(circle at 11px calc(100% - 11px), var(--borda-suave) 2px, transparent 2.5px),
+    radial-gradient(circle at calc(100% - 11px) calc(100% - 11px), var(--borda-suave) 2px, transparent 2.5px),
+    var(--bg-card);
+  box-shadow:
+    inset 0 0 0 5px var(--bg-card),
+    inset 0 0 0 6px var(--borda-suave),
+    0 6px 18px rgba(0, 0, 0, .25);
+}
+.post-content .sign-box p {
+  margin: 0 0 .6em;
+  text-align: center;      /* vence a regra ".post-content p" que alinha à esquerda */
+}
+.post-content .sign-box p:last-child { margin-bottom: 0; }
+
+/* =========================================================
+   CAIXA DE DESTAQUE  (.highlight-box)
+   Fundo suave com a cor de destaque do tema e texto sempre legível
+   ========================================================= */
+.post-content .highlight-box {
+  margin: 24px 0;
+  padding: 16px 22px;
+  text-align: center;
+  color: var(--texto-principal);
+  background: var(--bg-card);
+  border: 1px solid var(--borda-suave);
+  border-left: 5px solid var(--detalhe-accent);
+  border-radius: 8px;
+}
+/* navegadores novos: mistura a cor do tema no fundo e na borda */
+@supports (background: color-mix(in srgb, red 10%, blue)) {
+  .post-content .highlight-box {
+    background: color-mix(in srgb, var(--detalhe-accent) 16%, var(--bg-card));
+    border-color: color-mix(in srgb, var(--detalhe-accent) 45%, transparent);
+    border-left-color: var(--detalhe-accent);
+  }
+}
+.post-content .highlight-box p {
+  margin: 0 0 .6em;
+  text-align: center;
+}
+.post-content .highlight-box p:last-child { margin-bottom: 0; }
+
+/* =========================================================
+   VERMELHOS QUE FUNCIONAM EM QUALQUER LUGAR
+   (texto vermelho, aviso vermelho, tarja preta, caneta vermelha)
+   ========================================================= */
+.post-content .wiki-red {
+  color: #ff5c5c;
+  text-shadow: 0 0 6px rgba(255, 92, 92, .35);
+}
+.post-content .wiki-warning {
+  margin-block: 20px;
+  padding: .7em 1em;
+  color: #ff8a8a;
+  background: rgba(255, 92, 92, .08);
+  border: 1px solid rgba(255, 92, 92, .45);
+  border-left: 4px solid #ff5c5c;
+  border-radius: 4px;
+}
+.post-content .wiki-redacted {
+  padding: 0 .25em;
+  color: #000;
+  background: #000;
+  border-radius: 2px;
+  box-shadow: 0 0 0 1px var(--borda-suave);   /* contorno, para a tarja aparecer no tema escuro */
+  cursor: pointer;
+  outline: none;
+  transition: color .2s;
+}
+.post-content .wiki-redacted:hover,
+.post-content .wiki-redacted:active,
+.post-content .wiki-redacted:focus { color: #ff5c5c; }   /* toque no celular também revela */
+.post-content .nb-red { color: var(--nb-red, #e5484d); }
+
+/* temas claros: vermelho mais escuro para dar contraste */
+html[data-theme="sepia"] .post-content .wiki-red,
+html[data-theme="sepia2"] .post-content .wiki-red,
+html[data-theme="light"] .post-content .wiki-red,
+html[data-theme="cyber-light"] .post-content .wiki-red { color: #b3262c; text-shadow: none; }
+
+html[data-theme="sepia"] .post-content .wiki-warning,
+html[data-theme="sepia2"] .post-content .wiki-warning,
+html[data-theme="light"] .post-content .wiki-warning,
+html[data-theme="cyber-light"] .post-content .wiki-warning {
+  color: #9c1f25;
+  background: rgba(179, 38, 44, .08);
+  border-color: rgba(179, 38, 44, .45);
+  border-left-color: #b3262c;
+}
+html[data-theme="sepia"] .post-content .wiki-redacted:hover,
+html[data-theme="sepia2"] .post-content .wiki-redacted:hover,
+html[data-theme="light"] .post-content .wiki-redacted:hover,
+html[data-theme="cyber-light"] .post-content .wiki-redacted:hover { color: #ff8a8a; }
