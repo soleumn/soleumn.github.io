@@ -334,7 +334,7 @@ Opening the topmost file, titled [Sapilgwijeong LLC Dimensional Entity Identific
 
 <div style="height:2rem"></div>
 
-<div style="border: 1px solid var(--borda-suave, rgba(255, 255, 255, 0.1)); background-color: var(--bg-card) !important; border-radius: 12px; padding: 16px; margin: 20px 0;">
+<div style="border: 1px solid var(--borda-suave, rgba(255, 255, 255, 0.1)); background-color: var(--bg-card) !important; border-radius: 12px; padding: 16px; margin: 20px 0;" markdown="1">
 
 <br>
 
