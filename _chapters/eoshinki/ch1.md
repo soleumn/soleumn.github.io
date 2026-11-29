@@ -5,7 +5,7 @@ capitulo: 1
 ---
 <br>
 
-<div class="chat-container">
+<div class="chat-container notif">
 
 <div class="chat-msg received" style="color: var(--texto-secundario) !important;">
 Director: Goyo, there’s a coaching position open. Come whenever you want.
