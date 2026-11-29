@@ -91,6 +91,10 @@
       tpl: '<br>\n\n<div class="chat-container">\n\n<div class="chat-msg sent">\n@@Hi there!@@\n</div>\n\n</div>\n\n<br>' },
     { g: 'chat', label: 'Chat (lista com —)', block: true,
       tpl: '<div class="chat-box">\n<div class="chat-msgs">@@First message@@</div>\n<div class="chat-reply">Reply</div>\n</div>' },
+    { g: 'chat', label: 'Notificações (celular)', block: true,
+      tpl: '<div class="chat-container notif">\n<div class="chat-msg received">@@Sender: message@@</div>\n<div class="chat-msg received">Sender: another message</div>\n</div>' },
+    { g: 'chat', label: '+ notificação', line: true,
+      tpl: '<div class="chat-msg received">@@Sender: message@@</div>' },
 
     /* ---------- EFEITOS (dentro de uma frase) ---------- */
     { g: 'fx', label: 'Glitch animado',
