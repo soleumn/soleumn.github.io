@@ -322,7 +322,7 @@ However, right in the center of the screen, a single folder with a crimson icon 
 
 <br>
 
-<center><span class="wiki-red">[New Employee Guide]</span></center>
+<center><span class="wiki-red"><big>[New Employee Guide]</big></span></center>
 
 <br>
 
@@ -336,7 +336,6 @@ Opening the topmost file, titled [Sapilgwijeong LLC Dimensional Entity Identific
 
 <div style="border: 1px solid var(--borda-suave, rgba(255, 255, 255, 0.1)); background-color: var(--bg-card) !important; border-radius: 12px; padding: 16px; margin: 20px 0;" markdown="1">
 
-<br>
 
 ==========<br>
 **1. Dimensional Entity Classification Standards**
