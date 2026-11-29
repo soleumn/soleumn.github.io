@@ -815,7 +815,7 @@ html[data-theme="cyber-light"] .post-content .wiki-redacted:hover { color: #ff8a
 .post-content .report {
   --rp: 1.4em;                         /* margem interna dos lados */
   margin: 28px 0;
-  padding: 0 var(--rp) .6em;
+  padding: 0 var(--rp) 1.1em;
   text-align: left;
   font-size: .95em;
   line-height: 1.7;
@@ -861,6 +861,8 @@ html[data-theme="cyber-light"] .post-content .wiki-redacted:hover { color: #ff8a
   text-align: left;
 }
 .post-content .report p:last-child { margin-bottom: 0; }
+/* o último elemento da caixa não soma margem extra: o espaço de baixo fica igual ao de cima */
+.post-content .report > :last-child { margin-bottom: 0; }
 
 /* títulos de seção (## Título) */
 .post-content .report h2,
