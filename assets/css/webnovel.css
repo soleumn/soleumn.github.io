@@ -986,3 +986,5 @@ html[data-theme="cyber-light"] .post-content .wiki-redacted:hover { color: #ff8a
   .post-content .chat-container.notif { padding: 10px; gap: 8px; }
   .post-content .chat-container.notif .chat-msg { padding: 10px 14px; font-size: .92rem; }
 }
+/* balão dentro de um grupo: ocupa o espaço do grupo (sem o limite de 92% que o espremia no computador) */
+.post-content .chat-container .chat-group .chat-msg { max-width: 100%; }
