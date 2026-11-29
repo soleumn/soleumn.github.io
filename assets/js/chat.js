@@ -43,12 +43,13 @@
     var cs = getComputedStyle(msg);
     var extra = (parseFloat(cs.paddingLeft) || 0) + (parseFloat(cs.paddingRight) || 0) +
                 (parseFloat(cs.borderLeftWidth) || 0) + (parseFloat(cs.borderRightWidth) || 0);
-    var want = Math.ceil(tw + extra) + 2;          /* +2px de folga para não quebrar por arredondamento */
-    if (cs.boxSizing === 'content-box') want -= extra;
+    var want = Math.ceil(tw + extra) + 2;          /* largura total do balão, de borda a borda (+2px de folga) */
     if (want >= box.width - 1) return;             /* já está justo */
-    msg.style.width = want + 'px';
-    /* se com a largura nova o texto quebrou diferente (ficou mais alto), desfaz */
-    if (msg.getBoundingClientRect().height > box.height + 1) msg.style.width = '';
+    msg.style.width = (cs.boxSizing === 'content-box' ? want - extra : want) + 'px';
+    var now = msg.getBoundingClientRect();
+    /* desfaz se o CSS não deixou o balão ficar com essa largura (ex.: um max-width que o esprema)
+       ou se o texto quebrou diferente (ficou mais alto) */
+    if (Math.abs(now.width - want) > 1 || now.height > box.height + 1) msg.style.width = '';
   }
 
   function fitAll(scope) {
