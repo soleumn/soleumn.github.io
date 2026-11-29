@@ -806,3 +806,107 @@ html[data-theme="sepia"] .post-content .wiki-redacted:hover,
 html[data-theme="sepia2"] .post-content .wiki-redacted:hover,
 html[data-theme="light"] .post-content .wiki-redacted:hover,
 html[data-theme="cyber-light"] .post-content .wiki-redacted:hover { color: #ff8a8a; }
+
+/* =========================================================
+   RELATÓRIO / FOLHA FORMAL / REGRAS  (.report)
+   Texto alinhado à esquerda, faixa de título, listas numeradas.
+   Opcionais: .report.mono (máquina de escrever) e .report.alert (vermelho)
+   ========================================================= */
+.post-content .report {
+  --rp: 1.4em;                         /* margem interna dos lados */
+  margin: 28px 0;
+  padding: 0 var(--rp) .6em;
+  text-align: left;
+  font-size: .95em;
+  line-height: 1.7;
+  color: var(--texto-principal);
+  background: var(--bg-card);
+  border: 1px solid var(--borda-suave);
+  border-top: 4px solid var(--detalhe-accent);
+  border-radius: 4px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, .18);
+  overflow-wrap: break-word;
+}
+/* sem faixa de título: dá um respiro no topo */
+.post-content .report:not(:has(> .report-title)) { padding-top: 1.1em; }
+
+/* faixa do título: ocupa a largura toda da caixa */
+.post-content .report > .report-title {
+  margin: 0 calc(var(--rp) * -1) 1.1em;
+  padding: .8em var(--rp);
+  font-weight: 700;
+  font-size: 1.05em;
+  line-height: 1.3;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  text-align: left;
+  color: var(--texto-titulo);
+  background: rgba(127, 127, 127, .1);
+  border-bottom: 1px solid var(--borda-suave);
+}
+
+/* linhas de informação (data, autor, assunto...) */
+.post-content .report .report-meta {
+  margin: 0 0 1em;
+  padding-bottom: .8em;
+  font-size: .88em;
+  line-height: 1.6;
+  color: var(--texto-secundario);
+  border-bottom: 1px dashed var(--borda-suave);
+}
+
+/* parágrafos */
+.post-content .report p {
+  margin: 0 0 .8em;
+  text-align: left;
+}
+.post-content .report p:last-child { margin-bottom: 0; }
+
+/* títulos de seção (## Título) */
+.post-content .report h2,
+.post-content .report h3 {
+  margin: 1.2em 0 .45em;
+  line-height: 1.3;
+  color: var(--texto-titulo);
+}
+.post-content .report h2 {
+  font-size: 1.1em;
+  text-transform: uppercase;
+  letter-spacing: .05em;
+  padding-bottom: .25em;
+  border-bottom: 1px solid var(--borda-suave);
+}
+.post-content .report h3 { font-size: 1em; }
+
+/* listas e regras numeradas */
+.post-content .report ul,
+.post-content .report ol {
+  margin: 0 0 .9em;
+  padding-left: 1.5em;
+}
+.post-content .report li { margin-bottom: .35em; }
+.post-content .report li::marker {
+  color: var(--detalhe-accent);
+  font-weight: 700;
+}
+.post-content .report strong { color: var(--texto-titulo); }
+
+/* assinatura / rodapé */
+.post-content .report .report-sign {
+  margin-top: 1.4em;
+  padding-top: .7em;
+  font-size: .9em;
+  font-style: italic;
+  color: var(--texto-secundario);
+  border-top: 1px dashed var(--borda-suave);
+}
+
+/* variações opcionais */
+.post-content .report.mono { font-family: 'Courier New', Courier, monospace; }
+.post-content .report.alert { border-top-color: #c0392b; }
+.post-content .report.alert li::marker { color: #c0392b; }
+
+/* celular */
+@media (max-width: 480px) {
+  .post-content .report { --rp: 1em; }
+}
