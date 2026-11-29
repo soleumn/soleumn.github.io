@@ -120,7 +120,8 @@
     { g: 'misc', label: 'Link', tpl: '[@@link text@@](https://)' },
     { g: 'misc', label: 'Imagem', block: true, tpl: '![@@description@@](/assets/IMAGE.jpg)' },
     { g: 'misc', label: 'Duas imagens', block: true, tpl: '<div class="img-pair">\n<img src="/assets/@@IMAGE1.jpg@@" alt="">\n<img src="/assets/IMAGE2.jpg" alt="">\n</div>' },
-    { g: 'misc', label: 'Espaço em branco', block: true, tpl: '<div style="height:2rem"></div>' }
+    { g: 'misc', label: 'Espaço em branco', block: true, tpl: '<div style="height:2rem"></div>' },
+    { g: 'misc', label: 'Espaço em branco2', block: true, tpl: '<br>\n\n@@text@@\n\n<br>' }
   ];
 
   /* Fontes especiais (as classes f-xxx já existem no webnovel.css) */
