@@ -615,7 +615,11 @@ Only after pain so intense that I couldn't even scream persisted for a long time
 
 With a *snap*, my consciousness finally cut off.
 
-* * *
+<br>
+
+***
+
+<br>
 
 "Aack!"
 
