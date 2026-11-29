@@ -929,3 +929,60 @@ html[data-theme="cyber-light"] .post-content .wiki-redacted:hover { color: #ff8a
     line-height: 1.45;
   }
 }
+
+/* =========================================================
+   NOTIFICAÇÕES DE CELULAR  (.chat-container.notif)
+   Use a mesma estrutura do chat; só acrescente "notif" na classe da caixa:
+   <div class="chat-container notif"> ... </div>
+   ========================================================= */
+.post-content .chat-container.notif {
+  max-width: 34em;
+  margin: 20px auto;
+  padding: 14px;
+  gap: 10px;
+}
+.post-content .chat-container.notif .chat-group,
+.post-content .chat-container.notif > .chat-msg {
+  align-self: stretch;
+  align-items: stretch;
+  width: 100%;
+  max-width: 100%;
+}
+.post-content .chat-container.notif .chat-msg {
+  width: 100% !important;        /* vence o ajuste do chat.js: a notificação ocupa a largura toda */
+  max-width: 100% !important;
+  align-self: stretch;
+  padding: 12px 16px;
+  font-size: .95rem;
+  line-height: 1.5;
+  text-align: left;
+  text-wrap: pretty;
+  color: var(--texto-principal);
+  background: rgba(127, 127, 127, .16);
+  border: 1px solid var(--borda-suave);
+  border-left: 4px solid var(--detalhe-accent);
+  border-radius: 14px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, .18);
+}
+.post-content .chat-container.notif .chat-author {
+  padding: 0 4px 2px;
+  font-size: .72rem;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+.post-content .chat-container.notif .notif-app {
+  display: block;
+  margin-bottom: 3px;
+  font-size: .7rem;
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--texto-secundario);
+}
+.post-content .chat-container.notif b,
+.post-content .chat-container.notif strong { color: var(--texto-titulo); }
+
+@media (max-width: 640px) {
+  .post-content .chat-container.notif { padding: 10px; gap: 8px; }
+  .post-content .chat-container.notif .chat-msg { padding: 10px 14px; font-size: .92rem; }
+}
