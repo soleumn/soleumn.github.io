@@ -822,7 +822,7 @@ html[data-theme="cyber-light"] .post-content .wiki-redacted:hover { color: #ff8a
   color: var(--texto-principal);
   background: var(--bg-card);
   border: 1px solid var(--borda-suave);
-  border-top: 4px solid var(--detalhe-accent);
+ /* border-top: 4px solid var(--detalhe-accent); */
   border-radius: 4px;
   box-shadow: 0 4px 14px rgba(0, 0, 0, .18);
   overflow-wrap: break-word;
