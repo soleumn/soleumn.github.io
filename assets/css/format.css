@@ -88,7 +88,7 @@ html[data-theme="cyber-light"] .post-content .notebook{
 html[data-theme="light"]{
   --bg-principal:#faf4ed; --bg-card:#F5E8DF; --bg-card-hover:#e6d8cc;
   --texto-principal:#575279; --texto-titulo:#2f2b4a; --texto-secundario:#9994B3;
-  --borda-suave:#E8D9C8; --detalhe-accent:#a14463; --detalhe-hover:#7f3350;
+  --borda-suave:#E8D3BC; --detalhe-accent:#a14463; --detalhe-hover:#a14463;
   --cor-sistema:#286983; --on-accent:#fffaf3;
 }
 html[data-theme="light"] .post-content .notebook{
