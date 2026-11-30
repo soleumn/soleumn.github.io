@@ -43,7 +43,7 @@ The M-Tuber beamed and called out to me.
 
 *“Roasted Chestnut! Welcome!”*
 
-<div class="chat-box">
+<div style="border: 1px solid var(--borda-suave, rgba(255, 255, 255, 0.1)); background-color: var(--bg-card) !important; border-radius: 12px; padding: 10px; margin: 20px 0;">
   <div style="font-size:inherit;"><span style="color:var(--detalhe-accent);font-weight:700;flex-shrink:0">Roasted Chestnut:</span> Hello</div>
 </div>
 
@@ -73,7 +73,7 @@ Which I actually liked. No unwanted attention meant I could relax.
 
 *“I was just waiting for you, Roasted Chestnut.”*
 
-<div class="chat-box">
+<div style="border: 1px solid var(--borda-suave, rgba(255, 255, 255, 0.1)); background-color: var(--bg-card) !important; border-radius: 12px; padding: 10px; margin: 20px 0;">
   <div style="font-size:inherit;"><span style="color:var(--detalhe-accent);font-weight:700;flex-shrink:0">Roasted Chestnut:</span> I was waiting for the stream too.</div>
 </div>
 
@@ -115,7 +115,7 @@ I typed into the chat, wondering what kind of game they’d made this time.
 
 <br>
 
-<div class="chat-box">
+<div style="border: 1px solid var(--borda-suave, rgba(255, 255, 255, 0.1)); background-color: var(--bg-card) !important; border-radius: 12px; padding: 10px; margin: 20px 0;">
   <div style="font-size:inherit;"><span style="color:var(--detalhe-accent);font-weight:700;flex-shrink:0">Roasted Chestnut:</span> The last game you gave me was really fun.</div>
 </div>
 
@@ -133,7 +133,7 @@ I shook off the confusion and asked.
 
 <br>
 
-<div class="chat-box">
+<div style="border: 1px solid var(--borda-suave, rgba(255, 255, 255, 0.1)); background-color: var(--bg-card) !important; border-radius: 12px; padding: 10px; margin: 20px 0;">
   <div style="font-size:inherit;"><span style="color:var(--detalhe-accent);font-weight:700;flex-shrink:0">Roasted Chestnut:</span> What kind of game is it today?</div>
 </div>
 
@@ -182,7 +182,7 @@ I barely managed to move my fingers through the torrent of messages.
 
 <br>
 
-<div class="chat-box">
+<div style="border: 1px solid var(--borda-suave, rgba(255, 255, 255, 0.1)); background-color: var(--bg-card) !important; border-radius: 12px; padding: 10px; margin: 20px 0;">
   <div style="font-size:inherit;"><span style="color:var(--detalhe-accent);font-weight:700;flex-shrink:0">Roasted Chestnut:</span> That’s a shame… Can I ask why?</div>
 </div>
 
@@ -248,7 +248,7 @@ Nothing they’d said since earlier made any sense. I pressed my nose and typed 
 
 <br>
 
-<div class="chat-box">
+<div style="border: 1px solid var(--borda-suave, rgba(255, 255, 255, 0.1)); background-color: var(--bg-card) !important; border-radius: 12px; padding: 10px; margin: 20px 0;">
   <div style="font-size:inherit;"><span style="color:var(--detalhe-accent);font-weight:700;flex-shrink:0">Roasted Chestnut:</span> I don’t understand what you mean.</div>
 </div>
 
