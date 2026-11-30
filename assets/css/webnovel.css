@@ -988,3 +988,19 @@ html[data-theme="cyber-light"] .post-content .wiki-redacted:hover { color: #ff8a
 }
 /* balão dentro de um grupo: ocupa o espaço do grupo (sem o limite de 92% que o espremia no computador) */
 .post-content .chat-container .chat-group .chat-msg { max-width: 100%; }
+
+/* =========================================================
+   MENSAGEM DE LIVE  (.live-msg)
+   ========================================================= */
+.post-content .live-msg {
+  margin: 12px 0;
+  padding: 8px 14px;
+  line-height: 1.5;
+  background: var(--bg-card);
+  border: 1px solid var(--borda-suave);
+  border-radius: 12px;
+}
+.post-content .live-msg .live-name {
+  color: var(--detalhe-accent);
+  font-weight: 700;
+}
