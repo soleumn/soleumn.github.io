@@ -43,7 +43,7 @@ The M-Tuber beamed and called out to me.
 
 *“Roasted Chestnut! Welcome!”*
 
-<div style="border: 1px solid var(--borda-suave, rgba(255, 255, 255, 0.1)); background-color: var(--bg-card) !important; border-radius: 12px; padding: 10px; margin: 20px 0;">
+<div style="border: 1px solid var(--borda-suave, rgba(255, 255, 255, 0.1)); background-color: var(--bg-card) !important; border-radius: 12px; padding: 5px; margin: 20px 0;" markdown="1">
   <div style="font-size:inherit;"><span style="color:var(--detalhe-accent);font-weight:700;flex-shrink:0">Roasted Chestnut:</span> Hello</div>
 </div>
 
