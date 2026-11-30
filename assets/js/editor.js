@@ -95,8 +95,8 @@
       tpl: '<div class="chat-container notif">\n<div class="chat-msg received">@@Sender: message@@</div>\n<div class="chat-msg received">Sender: another message</div>\n</div>' },
     { g: 'chat', label: '+ notificação', line: true,
       tpl: '<div class="chat-msg received">@@Sender: message@@</div>' },
-    { g: 'chat', label: 'Notificações (celular)', block: true,
-      tpl: '<div style="border: 1px solid var(--borda-suave, rgba(255, 255, 255, 0.1)); background-color: var(--bg-card) !important; border-radius: 12px; padding: 10px; margin: 20px 0;">\n<div style="font-size:inherit;"><span style="color:var(--detalhe-accent);font-weight:700;flex-shrink:0">Roasted Chestnut:</span> @@Hello@@</div>\n</div>' },
+    { g: 'chat', label: 'Mensagem de live', line: true,
+      tpl: '<div class="live-msg"><span class="live-name">@@Username:@@</span> Message</div>' },
 
     /* ---------- EFEITOS (dentro de uma frase) ---------- */
     { g: 'fx', label: 'Glitch animado',
