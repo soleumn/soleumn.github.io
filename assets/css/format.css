@@ -86,7 +86,7 @@ html[data-theme="cyber-light"] .post-content .notebook{
 
 /* ROSÉ: substitui o antigo tema "Light" (a chave interna continua "light") */
 html[data-theme="light"]{
-  --bg-principal:#faf4ed; --bg-card:#F7E5DA; --bg-card-hover:#E6D2C3;
+  --bg-principal:#faf4ed; --bg-card:#F7EBE4; --bg-card-hover:#E6D2C3;
   --texto-principal:#575279; --texto-titulo:#2f2b4a; --texto-secundario:#9994B3;
   --borda-suave:#E8D3BC; --detalhe-accent:#a14463; --detalhe-hover:#a14463;
   --cor-sistema:#286983; --on-accent:#fffaf3;
