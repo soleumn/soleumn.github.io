@@ -1,7 +1,7 @@
-/* Botão "Format" do cabeçalho (arquivo NOVO: assets/js/format.js)
-   - estilo do site: Classic ou Cyber
+/* Botão "Format" do cabeçalho (arquivo: assets/js/format.js)
+   - estilo do site: Classic, Cyber ou Cute
    - tamanho do texto (home e páginas das histórias)
-   - efeitos neon do Cyber (ligar/desligar) */
+   - efeitos do Cyber e do Cute (ligar/desligar) */
 (function () {
   'use strict';
   var root = document.documentElement;
@@ -10,27 +10,34 @@
   function get(k, d) { try { var v = localStorage.getItem(k); return v === null ? d : v; } catch (e) { return d; } }
   function set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
 
+  var STYLES = ['classic', 'cyber', 'cute'];
   var SIZES = ['sm', 'md', 'lg', 'xl'];
   var SIZE_LABEL = { sm: '94%', md: '100%', lg: '108%', xl: '116%' };
-  var FONT_URL = 'https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=Pixelify+Sans:wght@400;700&display=swap';
+  /* fontes de cada estilo (só são baixadas quando o estilo está ativo) */
+  var FONT_URLS = {
+    cyber: 'https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=Pixelify+Sans:wght@400;700&display=swap',
+    cute: 'https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;600;700;800&display=swap'
+  };
 
   var btn = $('#siteFormatBtn');   /* só existe na home e nas páginas das histórias */
   var nav = $('.site-nav');
   var panel = null;
 
+  var savedStyle = get('site_style', 'classic');
   var savedSize = get('site_size', 'md');
   var state = {
-    style: get('site_style', 'classic') === 'cyber' ? 'cyber' : 'classic',
+    style: STYLES.indexOf(savedStyle) > -1 ? savedStyle : 'classic',
     size: SIZES.indexOf(savedSize) > -1 ? savedSize : 'md',
     fx: get('site_fx', 'on') === 'off' ? 'off' : 'on'
   };
 
   function loadFonts() {
-    if (!btn || state.style !== 'cyber' || document.getElementById('cyberFonts')) return;
+    var url = FONT_URLS[state.style];
+    if (!btn || !url || document.getElementById('siteFonts-' + state.style)) return;
     var l = document.createElement('link');
-    l.id = 'cyberFonts';
+    l.id = 'siteFonts-' + state.style;
     l.rel = 'stylesheet';
-    l.href = FONT_URL;
+    l.href = url;
     document.head.appendChild(l);
   }
 
@@ -54,7 +61,7 @@
     if (v) v.textContent = SIZE_LABEL[state.size];
   }
 
-  function setStyle(v) { state.style = v === 'cyber' ? 'cyber' : 'classic'; set('site_style', state.style); paint(); }
+  function setStyle(v) { state.style = STYLES.indexOf(v) > -1 ? v : 'classic'; set('site_style', state.style); paint(); }
   function setFx(v) { state.fx = v === 'off' ? 'off' : 'on'; set('site_fx', state.fx); paint(); }
   function step(d) {
     var i = Math.max(0, Math.min(SIZES.length - 1, SIZES.indexOf(state.size) + d));
@@ -85,14 +92,15 @@
     panel.setAttribute('aria-label', 'Formatting options');
     panel.innerHTML =
       '<div class="fmt-head"><span>Formatting</span><button type="button" class="fmt-close" data-fmt="close" aria-label="Close">✕</button></div>' +
-      '<div class="fmt-row"><span class="fmt-label">Style</span><div class="fmt-seg">' +
+      '<div class="fmt-row fmt-row-style"><span class="fmt-label">Style</span><div class="fmt-seg">' +
         '<button type="button" data-fmt="style" data-val="classic">Classic</button>' +
-        '<button type="button" data-fmt="style" data-val="cyber">Cyber</button></div></div>' +
+        '<button type="button" data-fmt="style" data-val="cyber">Cyber</button>' +
+        '<button type="button" data-fmt="style" data-val="cute">Cute</button></div></div>' +
       '<div class="fmt-row"><span class="fmt-label">Text size</span><div class="fmt-seg">' +
         '<button type="button" data-fmt="size-down" aria-label="Smaller text">A-</button>' +
         '<span class="fmt-val" id="fmtSizeVal">100%</span>' +
         '<button type="button" data-fmt="size-up" aria-label="Larger text">A+</button></div></div>' +
-      '<div class="fmt-row fmt-row-fx"><span class="fmt-label" title="Glow, grid, scanlines and animations">Effects</span><div class="fmt-seg">' +
+      '<div class="fmt-row fmt-row-fx"><span class="fmt-label" title="Glow, grid, scanlines, floating hearts and animations">Effects</span><div class="fmt-seg">' +
         '<button type="button" data-fmt="fx" data-val="on">On</button>' +
         '<button type="button" data-fmt="fx" data-val="off">Off</button></div></div>' +
       '<button type="button" class="fmt-reset" data-fmt="reset">Reset to default</button>';
