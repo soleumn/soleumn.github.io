@@ -18,7 +18,7 @@ layout: default
   {% endif %}
 {% endfor %}
 
-<div id="reader-root" data-kind="chapter" data-path="{{ page.path }}" data-slug="{{ slug }}" data-title="{{ page.title | escape }}">
+<div id="reader-root" data-kind="chapter" data-path="{{ page.path }}" data-slug="{{ slug }}" data-title="{{ page.title | escape }}" data-lang="{{ novel.lang }}">
 
 <div class="read-progress"></div>
 
@@ -72,6 +72,16 @@ layout: default
 
 <h1 class="chapter-title">{{ page.title }}</h1>
 {% if page.subtitle %}<p class="chapter-subtitle" style="text-align:center;margin:-26px 0 30px;font-size:1.1rem;line-height:1.3;color:var(--texto-secundario);font-style:italic;">{{ page.subtitle }}</p>{% endif %}
+
+{% if novel.lang_group %}
+{% assign sibs = site.novels | where: "lang_group", novel.lang_group | sort: "lang" %}
+{% if sibs.size > 1 %}
+{% capture lang_links %}{% for s in sibs %}{% if s.slug != slug %}{% assign spfx = "_chapters/" | append: s.slug | append: "/" %}{% assign twin = site.chapters | where_exp: "p", "p.path contains spfx" | where: "capitulo", page.capitulo | first %}{% if twin %}<a class="ls-item" href="{{ twin.url | relative_url }}" hreflang="{{ s.lang }}">{{ s.lang_label | default: s.lang }}</a>{% endif %}{% endif %}{% endfor %}{% endcapture %}
+{% if lang_links != blank %}
+<p class="lang-switch"><span class="ls-label">🌐</span><span class="ls-item on">{{ novel.lang_label | default: novel.lang }}</span>{{ lang_links }}</p>
+{% endif %}
+{% endif %}
+{% endif %}
 
 <div class="post-content">
 {{ content }}
