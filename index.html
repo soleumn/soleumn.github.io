@@ -10,6 +10,10 @@ title: HOME
   <p class="hero-count">want to help me by providing raws? click <a href="https://docs.google.com/document/d/1SKjkEdH_uvQBN_w5a91gPkoQEin-vUwQuwtcHtx-M1Y/edit?usp=sharing">here!</a></p>
 </section>
 
+{% if site.announcement %}
+<div class="announce" id="announce"><span class="announce-text">{{ site.announcement }}</span><button type="button" class="announce-x" aria-label="Dismiss">✕</button></div>
+{% endif %}
+
 <div class="home-tabs" role="tablist">
   <button type="button" class="home-tab on" data-tab="stories">Stories</button>
   <button type="button" class="home-tab" data-tab="favorites">♥ Favorites <span class="tab-count" id="favCount"></span></button>
