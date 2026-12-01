@@ -27,6 +27,9 @@
   var reduce = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
   function smooth() { return reduce ? 'auto' : 'smooth'; }
 
+  /* quantas histórias aparecem em "Continue where you left off" (as mais recentes) */
+  var CONTINUE_MAX = 3;
+
   var rr = $('#reader-root'), kind = rr && rr.dataset.kind;
 
   /* idioma da página (ajuda a hifenizar e a corrigir o texto certo) */
@@ -86,6 +89,9 @@
     var content = $('.post-content');
     if (!content) return;
     var slug = r.dataset.slug || '', path = location.pathname;
+
+    /* lembra quando esta história foi lida pela última vez (para ordenar o "Continue" da home) */
+    if (slug) set('lastread_' + slug, String(Date.now()));
 
     /* posição de leitura + marca de lido */
     var SK = 'scroll_' + norm(path);
@@ -157,14 +163,16 @@
         frac: isNaN(f) ? null : Math.max(0, Math.min(1, f)),
         total: parseInt(a.dataset.count, 10) || 0,
         read: readList(slug).length,
-        accent: a.style.getPropertyValue('--na')
+        accent: a.style.getPropertyValue('--na'),
+        t: parseInt(get('lastread_' + slug, '0'), 10) || 0
       });
     });
     if (!items.length) return;
+    items.sort(function (x, y) { return y.t - x.t; });     /* mais recente primeiro */
     var wrap = el('div', 'continue-strip');
     wrap.appendChild(el('p', 'cs-head', 'Continue where you left off'));
     var list = el('div', 'cs-list');
-    items.slice(0, 3).forEach(function (it) {
+    items.slice(0, CONTINUE_MAX).forEach(function (it) {
       var a = el('a', 'cs-item');
       a.href = safeUrl(it.url);
       if (it.accent) a.style.setProperty('--na', it.accent);
