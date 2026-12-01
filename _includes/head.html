@@ -10,23 +10,36 @@
       var st = g('site_theme');
       if (st !== 'light' && st !== 'dark') st = (window.matchMedia && matchMedia('(prefers-color-scheme: light)').matches) ? 'light' : 'dark';
       d.dataset.siteTheme = st;
-      /* Estilo do SITE (Classic/Cyber), tamanho do texto e efeitos */
-      d.dataset.siteStyle = g('site_style') === 'cyber' ? 'cyber' : 'classic';
+      /* Estilo do SITE (Classic / Cyber / Cute), tamanho do texto e efeitos */
+      var ss = g('site_style');
+      if (ss !== 'cyber' && ss !== 'cute') ss = 'classic';
+      d.dataset.siteStyle = ss;
       var sz = g('site_size');
       d.dataset.siteSize = (sz === 'sm' || sz === 'lg' || sz === 'xl') ? sz : 'md';
       d.dataset.siteFx = g('site_fx') === 'off' ? 'off' : 'on';
       {% unless page.layout == "post" %}
-      if (d.dataset.siteStyle === 'cyber') {
+      var fu = ss === 'cyber'
+        ? 'https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=Pixelify+Sans:wght@400;700&display=swap'
+        : ss === 'cute'
+        ? 'https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;600;700;800&display=swap'
+        : '';
+      if (fu) {
         var cf = document.createElement('link');
-        cf.id = 'cyberFonts'; cf.rel = 'stylesheet';
-        cf.href = 'https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=Pixelify+Sans:wght@400;700&display=swap';
+        cf.id = 'siteFonts-' + ss;
+        cf.rel = 'stylesheet';
+        cf.href = fu;
         document.head.appendChild(cf);
       }
       {% endunless %}
-      /* Temas do LEITOR: só valem dentro dos capítulos */
+      /* Temas e opções do LEITOR: só valem dentro dos capítulos */
       d.dataset.theme = g('reader_theme') || 'mocha';
       d.dataset.font = g('reader_font_family') || 'literata';
       d.dataset.spacing = g('reader_spacing') || 'normal';
+      d.dataset.width = g('reader_width') || 'normal';
+      d.dataset.lh = g('reader_lh') || 'normal';
+      d.dataset.align = g('reader_align') || 'left';
+      d.dataset.indent = g('reader_indent') || 'off';
+      d.dataset.weight = g('reader_weight') || 'normal';
       var s = parseFloat(g('reader_font_size'));
       if (s) d.style.setProperty('--reader-size', s + 'rem');
     } catch (e) {}
@@ -38,9 +51,11 @@
 {% if page.layout == "post" %}
 <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:ital,wght@0,400;0,600;1,400;1,600&family=Cinzel:wght@600;700&family=Inter:wght@400;600&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&family=Lora:ital,wght@0,400;0,600;1,400&family=Outfit:wght@400;600;700&family=Spectral:ital,wght@0,400;0,600;1,400&family=Jersey+10&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,400;0,600;0,700;1,400;1,600&display=swap" rel="stylesheet">
 {% else %}
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
 {% endif %}
 <link rel="stylesheet" href="{{ '/assets/css/webnovel.css' | relative_url }}">
 <link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url }}">
 <link rel="stylesheet" href="{{ '/assets/css/format.css' | relative_url }}">
+<link rel="stylesheet" href="{{ '/assets/css/extras.css' | relative_url }}">
