@@ -16,7 +16,7 @@
   /* fontes de cada estilo (só são baixadas quando o estilo está ativo) */
   var FONT_URLS = {
     cyber: 'https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=Pixelify+Sans:wght@400;700&display=swap',
-    cute: 'https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;600;700;800&display=swap'
+    cute: 'https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap'
   };
 
   var btn = $('#siteFormatBtn');   /* só existe na home e nas páginas das histórias */

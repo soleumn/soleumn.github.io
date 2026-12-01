@@ -1,14 +1,12 @@
 /* =========================================================
-   EXTRAS DO SITE E DO LEITOR   (arquivo NOVO: assets/js/extras.js)
+   EXTRAS DO SITE E DO LEITOR   (assets/js/extras.js)
 
    - Leitor: largura do texto, altura da linha, justificar, recuo e
      espessura da fonte (linhas novas dentro do botão Formatting)
-   - Tradução da página (Google Tradutor): no Formatting do capítulo
-     e no painel Format da home/histórias
-   - Capítulo: tempo de leitura, botão "continuar de onde parou",
-     marca de capítulo lido
-   - Página da história: ✓ nos capítulos já lidos
-   - Home: faixa "Continue reading" e aviso do site (announcement)
+   - Capítulo: botão "continuar de onde parou" e marca de capítulo lido
+   - Página da história: ✓ nos capítulos já lidos e aviso da obra
+   - Home: cartões "Continue where you left off", filtro de idioma
+     e aviso do site (announcement)
    - Botão "voltar ao topo"
    ========================================================= */
 (function () {
@@ -30,6 +28,9 @@
   function smooth() { return reduce ? 'auto' : 'smooth'; }
 
   var rr = $('#reader-root'), kind = rr && rr.dataset.kind;
+
+  /* idioma da página (ajuda a hifenizar e a corrigir o texto certo) */
+  if (rr && rr.dataset.lang) root.lang = rr.dataset.lang;
 
   /* =========================================================
      OPÇÕES DO LEITOR  (largura, altura da linha, alinhamento, recuo, espessura)
@@ -66,53 +67,6 @@
       row.appendChild(b);
       body.appendChild(row);
     });
-    var row2 = el('div', 'format-row');
-    row2.appendChild(el('label', '', 'Translate:'));
-    row2.appendChild(langSelect());
-    if (canTranslate()) body.appendChild(row2);
-  }
-
-  /* =========================================================
-     TRADUÇÃO (Google Tradutor, pelo endereço .translate.goog)
-     O Google busca esta mesma página, traduz e mostra. É tradução automática.
-     ========================================================= */
-  var LANGS = [
-    ['pt', 'Português'], ['es', 'Español'], ['fr', 'Français'], ['de', 'Deutsch'],
-    ['it', 'Italiano'], ['ru', 'Русский'], ['ja', '日本語'], ['ko', '한국어'],
-    ['zh-CN', '中文'], ['id', 'Indonesia'], ['tl', 'Filipino']
-  ];
-  function isTranslated() { return /\.translate\.goog$/.test(location.hostname); }
-  function canTranslate() { return isTranslated() || !/^(localhost|\d+\.\d+\.\d+\.\d+|\[.*\])$/.test(location.hostname); }
-  function gHost(h) { return h.replace(/-/g, '--').replace(/\./g, '-') + '.translate.goog'; }
-  function origHost(h) { return h.replace(/\.translate\.goog$/, '').replace(/--/g, '\u0000').replace(/-/g, '.').replace(/\u0000/g, '-'); }
-  function stripParams(q) { return q.replace(/[?&]_x_tr_[a-z]+=[^&]*/g, '').replace(/^&/, '?'); }
-  function goTranslate(lang) {
-    var q = stripParams(location.search);
-    if (lang === 'orig') {
-      location.href = 'https://' + origHost(location.hostname) + location.pathname + q + location.hash;
-      return;
-    }
-    var host = isTranslated() ? location.hostname : gHost(location.hostname);
-    location.href = 'https://' + host + location.pathname + q + (q ? '&' : '?') +
-      '_x_tr_sl=auto&_x_tr_tl=' + encodeURIComponent(lang) + '&_x_tr_hl=' + encodeURIComponent(lang) +
-      '&_x_tr_pto=wapp' + location.hash;
-  }
-  function langSelect() {
-    var sel = el('select', 'fmt-select'), o;
-    sel.setAttribute('aria-label', 'Translate this page');
-    o = el('option', '', isTranslated() ? 'Translated ✓' : 'Choose…'); o.value = ''; sel.appendChild(o);
-    if (isTranslated()) { o = el('option', '', '↩ Original'); o.value = 'orig'; sel.appendChild(o); }
-    LANGS.forEach(function (l) { o = el('option', '', l[1]); o.value = l[0]; sel.appendChild(o); });
-    sel.addEventListener('change', function () { if (sel.value) goTranslate(sel.value); });
-    return sel;
-  }
-  function addTranslateToPanel(panel) {
-    if (!canTranslate()) return;
-    var row = el('div', 'fmt-row');
-    row.appendChild(el('span', 'fmt-label', 'Translate'));
-    row.appendChild(langSelect());
-    var reset = $('.fmt-reset', panel);
-    if (reset) panel.insertBefore(row, reset); else panel.appendChild(row);
   }
 
   /* =========================================================
@@ -132,13 +86,6 @@
     var content = $('.post-content');
     if (!content) return;
     var slug = r.dataset.slug || '', path = location.pathname;
-
-    /* tempo de leitura */
-    var words = (content.textContent.match(/\S+/g) || []).length;
-    var mins = Math.max(1, Math.round(words / 230));
-    var meta = el('p', 'chapter-meta', '≈ ' + mins + ' min read · ' + words.toLocaleString('en-US') + ' words');
-    var anchor = $('.chapter-subtitle') || $('.chapter-title');
-    if (anchor && anchor.insertAdjacentElement) anchor.insertAdjacentElement('afterend', meta);
 
     /* posição de leitura + marca de lido */
     var SK = 'scroll_' + norm(path);
@@ -174,38 +121,106 @@
     }
   }
 
-  /* ---------- PÁGINA DA HISTÓRIA: ✓ nos capítulos lidos ---------- */
+  /* ---------- PÁGINA DA HISTÓRIA: ✓ nos lidos + aviso da obra ---------- */
   function initNovel(r) {
-    var read = readList(r.dataset.slug || '');
-    if (!read.length) return;
-    $$('#lista-capitulos .item-capitulo').forEach(function (li) {
-      var a = $('a', li);
-      if (a && read.indexOf(norm(a.getAttribute('href'))) > -1) li.classList.add('is-read');
-    });
+    var slug = r.dataset.slug || '';
+    var read = readList(slug);
+    if (read.length) {
+      $$('#lista-capitulos .item-capitulo').forEach(function (li) {
+        var a = $('a', li);
+        if (a && read.indexOf(norm(a.getAttribute('href'))) > -1) li.classList.add('is-read');
+      });
+    }
+    var n = $('#storyNotice');
+    if (n) {
+      var tx = $('.sn-text', n), t = tx ? tx.textContent.trim() : '', key = 'notice_closed_' + slug;
+      if (get(key, '') === t) { n.hidden = true; }
+      else {
+        var x = $('.sn-x', n);
+        if (x) x.addEventListener('click', function () { n.hidden = true; set(key, t); });
+      }
+    }
   }
 
-  /* ---------- HOME: faixa "Continue reading" ---------- */
-  function initHome() {
-    var panel = $('#storiesPanel');
-    if (!panel) return;
+  /* ---------- HOME: "Continue where you left off" ---------- */
+  function initContinue(panel) {
     var items = [];
     $$('.card-historia-link[data-slug]').forEach(function (a) {
       var slug = a.dataset.slug, url = get(slug + '_progresso_url', '');
       if (!url) return;
       var h = $('.titulo-historia', a);
-      items.push({ url: url, title: get(slug + '_progresso_titulo', ''), story: h ? h.textContent.trim() : slug });
+      var f = parseFloat(get('scroll_' + norm(url), ''));
+      items.push({
+        url: url,
+        chapter: get(slug + '_progresso_titulo', ''),
+        story: h ? h.textContent.trim() : slug,
+        frac: isNaN(f) ? null : Math.max(0, Math.min(1, f)),
+        total: parseInt(a.dataset.count, 10) || 0,
+        read: readList(slug).length,
+        accent: a.style.getPropertyValue('--na')
+      });
     });
     if (!items.length) return;
-    var box = el('div', 'continue-strip');
-    box.appendChild(el('span', 'cs-label', 'Continue reading'));
+    var wrap = el('div', 'continue-strip');
+    wrap.appendChild(el('p', 'cs-head', 'Continue where you left off'));
+    var list = el('div', 'cs-list');
     items.slice(0, 3).forEach(function (it) {
       var a = el('a', 'cs-item');
       a.href = safeUrl(it.url);
-      a.appendChild(el('strong', '', it.story));
-      if (it.title) a.appendChild(el('span', '', it.title));
-      box.appendChild(a);
+      if (it.accent) a.style.setProperty('--na', it.accent);
+      a.appendChild(el('span', 'cs-story', it.story));
+      a.appendChild(el('span', 'cs-chapter', it.chapter || 'Continue reading'));
+      var bar = el('div', 'cs-bar'), fill = el('i');
+      fill.style.width = Math.round((it.frac || 0) * 100) + '%';
+      bar.appendChild(fill);
+      a.appendChild(bar);
+      var meta = el('div', 'cs-meta');
+      meta.appendChild(el('span', '', it.frac !== null ? Math.round(it.frac * 100) + '% read' : 'Tap to continue'));
+      if (it.read > 0 && it.total > 0) meta.appendChild(el('span', '', Math.min(it.read, it.total) + ' / ' + it.total + ' chapters'));
+      a.appendChild(meta);
+      list.appendChild(a);
     });
-    panel.insertBefore(box, panel.firstChild);
+    wrap.appendChild(list);
+    panel.insertBefore(wrap, panel.firstChild);
+  }
+
+  /* ---------- HOME: filtro de idioma (só aparece se existir mais de um idioma) ---------- */
+  function initLangFilter(panel) {
+    var cards = $$('.card-historia-link[data-lang]');
+    var langs = [];
+    cards.forEach(function (c) { if (langs.indexOf(c.dataset.lang) < 0) langs.push(c.dataset.lang); });
+    if (langs.length < 2) return;
+    var NAMES = { en: 'English', pt: 'Português', es: 'Español', fr: 'Français', de: 'Deutsch', it: 'Italiano', ja: '日本語', ko: '한국어', ru: 'Русский' };
+    var saved = get('site_lang', ''), nav = ((navigator.language || '').slice(0, 2)).toLowerCase();
+    var current = (saved === 'all' || langs.indexOf(saved) > -1) ? saved : (langs.indexOf(nav) > -1 ? nav : 'all');
+    var bar = el('div', 'lang-filter');
+    var btns = [];
+    function add(val, label) {
+      var b = el('button', 'lf-btn', label);
+      b.type = 'button';
+      b.dataset.val = val;
+      b.addEventListener('click', function () { apply(val); });
+      bar.appendChild(b);
+      btns.push(b);
+    }
+    function apply(v) {
+      current = v;
+      set('site_lang', v);
+      cards.forEach(function (c) { c.hidden = !(v === 'all' || c.dataset.lang === v); });
+      btns.forEach(function (b) { b.classList.toggle('on', b.dataset.val === v); });
+    }
+    add('all', '🌐 All');
+    langs.forEach(function (l) { add(l, NAMES[l] || l.toUpperCase()); });
+    var grid = $('.stories-grid', panel);
+    if (grid) panel.insertBefore(bar, grid); else panel.appendChild(bar);
+    apply(current);
+  }
+
+  function initHome() {
+    var panel = $('#storiesPanel');
+    if (!panel) return;
+    initLangFilter(panel);
+    initContinue(panel);
   }
 
   /* ---------- HOME: aviso do site ---------- */
@@ -234,8 +249,6 @@
   OPTS.forEach(function (o) { root.dataset[o.key] = cur(o); });
   var modalBody = $('#formatModal .format-modal-body');
   if (modalBody) buildReaderRows(modalBody);
-  var panel = $('#formatPanel');
-  if (panel) addTranslateToPanel(panel);
   if (kind === 'chapter') initChapter(rr);
   if (kind === 'novel') initNovel(rr);
   initHome();
