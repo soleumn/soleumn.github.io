@@ -28,7 +28,7 @@
   function smooth() { return reduce ? 'auto' : 'smooth'; }
 
   /* quantas histórias aparecem em "Continue where you left off" (as mais recentes) */
-  var CONTINUE_MAX = 3;
+  var CONTINUE_MAX = 1;
 
   var rr = $('#reader-root'), kind = rr && rr.dataset.kind;
 
