@@ -4,7 +4,7 @@
    2) Fonte Nunito e temas Cute / Cute Night do leitor
    3) Peças do site: "Continue reading", aviso do site, aviso da história,
       troca de idioma, filtro de idioma, ✓ de lido, voltar ao topo
-   4) Tema CUTE do site (minimalista: o mesmo desenho do Classic, em tons de rosa)
+   4) Tema CUTE do site (simples e suave: rosa, linhas finas, cantos redondos)
 
    PARA MUDAR AS CORES DO CUTE, troque só os códigos #xxxxxx nos
    blocos "CUTE CLARO" e "CUTE ESCURO" (mais abaixo).
@@ -151,6 +151,8 @@ a.card-historia-link[hidden]{display:none!important}
 .fmt-row-style{flex-direction:column;align-items:stretch}
 .fmt-row-style .fmt-seg{width:100%}
 .fmt-row-style .fmt-seg button{flex:1}
+/* o botão Effects também vale para o Cute */
+html[data-site-style="cute"] .fmt-row-fx{display:flex}
 
 /* ---------- as peças novas no estilo Cyber ---------- */
 html[data-site-style="cyber"] body:not(.layout-post) .cs-item{border-radius:6px}
@@ -163,69 +165,173 @@ html[data-site-style="cyber"] body:not(.layout-post) .lf-btn,
 html[data-site-style="cyber"] body:not(.layout-post) .card-lang{border-radius:0;clip-path:var(--cy-notch-s)}
 
 /* =========================================================
-   4) TEMA CUTE DO SITE (minimalista, sem efeitos)
-   Usa o mesmo desenho do Classic (títulos em Cormorant, cards, botões);
-   muda as cores para rosa-poeira, o texto para Nunito (mais suave) e
-   acrescenta só a borda de "festão" no cabeçalho e uns corações pequenos.
+   4) TEMA CUTE DO SITE (simples e suave)
    ========================================================= */
 html[data-site-style="cute"] body:not(.layout-post){
+  --fonte-titulo:'Nunito',system-ui,sans-serif;
   --cu-body:'Nunito','Outfit',system-ui,sans-serif;
   font-family:var(--cu-body);
 }
 
 /* ---------- CUTE CLARO ---------- */
 html[data-site-style="cute"][data-site-theme="light"] body:not(.layout-post){
-  --bg-principal:#fdf6f7; --bg-card:#f8e8ec; --bg-card-hover:#f3dbe1; --borda-suave:#ebd2d8;
-  --texto-principal:#5b4147; --texto-titulo:#3f2a30; --texto-secundario:#765a61;
-  --detalhe-accent:#a64560; --detalhe-hover:#85364b; --cor-sistema:#9a8aa8; --on-accent:#fffafa;
-  --header-bg:rgba(253,246,247,.94); --accent-soft:rgba(166,69,96,.09); --shadow:rgba(110,70,80,.22);
-  background-image:radial-gradient(ellipse 120% 60% at 50% 0%,#fff0f3 0%,transparent 70%);
-  background-attachment:fixed;
+  --bg-principal:#fff8f9; --bg-card:#fde9ed; --bg-card-hover:#fbdbe2; --borda-suave:#e3c3c9;
+  --texto-principal:#5a3d42; --texto-titulo:#43292e; --texto-secundario:#7c5d63;
+  --detalhe-accent:#a8475f; --detalhe-hover:#8a3248; --cor-sistema:#8b7aa8; --on-accent:#fff8f9;
+  --header-bg:rgba(255,248,249,.94); --accent-soft:rgba(168,71,95,.08); --shadow:rgba(110,75,80,.18);
+  --cu-line:#6e4b50; --cu-fill:#f9d3dc; --cu-fill-hover:#f5bfcc;
+  background-image:none;
 }
 
 /* ---------- CUTE ESCURO ---------- */
 html[data-site-style="cute"]:not([data-site-theme="light"]) body:not(.layout-post){
-  --bg-principal:#231c1f; --bg-card:#2d2428; --bg-card-hover:#382d32; --borda-suave:#4d3d43;
-  --texto-principal:#f0e2e5; --texto-titulo:#fbeff1; --texto-secundario:#bfa3aa;
-  --detalhe-accent:#eba3b5; --detalhe-hover:#f6c6d2; --cor-sistema:#bba9cc; --on-accent:#231c1f;
-  --header-bg:rgba(35,28,31,.92); --accent-soft:rgba(235,163,181,.12); --shadow:rgba(0,0,0,.55);
+  --bg-principal:#2b2226; --bg-card:#372b30; --bg-card-hover:#43353b; --borda-suave:#5a474d;
+  --texto-principal:#f3e3e6; --texto-titulo:#ffeef1; --texto-secundario:#c9a9b0;
+  --detalhe-accent:#f2a9bb; --detalhe-hover:#ffd0da; --cor-sistema:#c9b8e6; --on-accent:#2b2226;
+  --header-bg:rgba(43,34,38,.94); --accent-soft:rgba(242,169,187,.12); --shadow:rgba(0,0,0,.45);
+  --cu-line:#d9b7bd; --cu-fill:#4d3a41; --cu-fill-hover:#5c4650;
+  background-image:none;
 }
 
-/* ---------- Cabeçalho: borda de "festão" (semicírculos) no lugar do fio dourado ---------- */
+/* sem a textura de papel do Classic (o desenho de fundo fica em "Effects") */
+html[data-site-style="cute"] body:not(.layout-post)::before{display:none}
+html[data-site-style="cute"] body:not(.layout-post) ::selection{background:var(--cu-fill);color:var(--texto-titulo)}
+
+/* ---------- Cabeçalho: borda de "festão" (semicírculos) ---------- */
 html[data-site-style="cute"] body:not(.layout-post) .site-header{border-bottom:0}
 html[data-site-style="cute"] body:not(.layout-post) .site-header::after{
   content:"";position:absolute;left:0;right:0;bottom:-9px;height:10px;pointer-events:none;opacity:1;
   background:radial-gradient(circle at 9px 0,var(--header-bg) 9px,transparent 10px) 0 0/18px 10px repeat-x;
 }
+html[data-site-style="cute"] body:not(.layout-post) .site-title,
+html[data-site-style="cute"] body:not(.layout-post) .site-title:visited{font:800 1.55rem var(--fonte-titulo);letter-spacing:0}
+html[data-site-style="cute"] body:not(.layout-post) .site-title::after{content:" ♡";color:var(--detalhe-accent);font-size:.85em}
+html[data-site-style="cute"] body:not(.layout-post) .nav-link,
+html[data-site-style="cute"] body:not(.layout-post) .nav-link:visited{border:1.5px solid transparent;border-radius:10px;font-weight:700;padding:6px 13px}
+html[data-site-style="cute"] body:not(.layout-post) .nav-link:hover{background:var(--cu-fill);border-color:var(--cu-line);color:var(--texto-titulo)}
+html[data-site-style="cute"] body:not(.layout-post) .theme-toggle{border:1.5px solid var(--cu-line);border-radius:10px;background:var(--cu-fill)}
 
-/* ---------- Corações pequenos no lugar dos hieróglifos e do losango ---------- */
+/* ---------- Rodapé e enfeites ---------- */
+html[data-site-style="cute"] body:not(.layout-post) .site-footer{background:var(--header-bg);color:var(--texto-secundario);border-top:2px dashed var(--borda-suave)}
 html[data-site-style="cute"] body:not(.layout-post) .hero-orn,
 html[data-site-style="cute"] body:not(.layout-post) .foot-orn{font-size:0;letter-spacing:0}
 html[data-site-style="cute"] body:not(.layout-post) .hero-orn::after{content:"♡ ✿ ♡";font-size:1.05rem;letter-spacing:.5em;color:var(--detalhe-accent)}
 html[data-site-style="cute"] body:not(.layout-post) .foot-orn::after{content:"♡ ✿ ♡";font-size:.95rem;letter-spacing:.5em;color:var(--detalhe-accent)}
+
+/* ---------- HOME ---------- */
+html[data-site-style="cute"] body:not(.layout-post) .hero-title{font-weight:800;letter-spacing:0;background-image:none;-webkit-text-fill-color:var(--texto-titulo);color:var(--texto-titulo)}
+html[data-site-style="cute"] body:not(.layout-post) .hero-sub{font-style:normal;font-weight:600;font-size:1.15rem}
+html[data-site-style="cute"] body:not(.layout-post) .hero-rule{height:0;background:none;border-top:2px dotted var(--borda-suave);max-width:320px}
 html[data-site-style="cute"] body:not(.layout-post) .hero-rule::after{
   content:"♡";width:auto;height:auto;padding:0 .7rem;font-size:1rem;line-height:1;
   color:var(--detalhe-accent);background:var(--bg-principal);box-shadow:none;transform:translate(-50%,-50%);
 }
-html[data-site-style="cute"] body:not(.layout-post) .section-label::before{content:"♡";width:auto;height:auto;background:none;transform:none;color:var(--detalhe-accent);font-size:1rem}
+html[data-site-style="cute"] body:not(.layout-post) .home-tab{border:1.5px solid var(--cu-line);border-radius:10px;font-family:var(--cu-body);font-weight:800;color:var(--texto-principal)}
+html[data-site-style="cute"] body:not(.layout-post) .home-tab:hover{background:var(--cu-fill);color:var(--texto-titulo);border-color:var(--cu-line)}
+html[data-site-style="cute"] body:not(.layout-post) .home-tab.on{background:var(--cu-fill);border-color:var(--cu-line);color:var(--texto-titulo)}
 
-/* ---------- Detalhes ---------- */
-html[data-site-style="cute"] body:not(.layout-post) .home-tab,
-html[data-site-style="cute"] body:not(.layout-post) .card-status,
-html[data-site-style="cute"] body:not(.layout-post) .lf-btn,
-html[data-site-style="cute"] body:not(.layout-post) .card-lang{font-family:var(--cu-body)}
-html[data-site-style="cute"] body:not(.layout-post) .card-historia{border-radius:18px}
-html[data-site-style="cute"] body:not(.layout-post) .site-footer{background:var(--header-bg);color:var(--texto-secundario);border-top:1px solid var(--borda-suave)}
+html[data-site-style="cute"] body:not(.layout-post) .card-historia{border:1.5px solid var(--cu-line);border-radius:14px;box-shadow:none}
+html[data-site-style="cute"] body:not(.layout-post) .card-historia-link:hover .card-historia{transform:translateY(-3px);background:var(--bg-card-hover);border-color:var(--cu-line);box-shadow:3px 3px 0 var(--cu-line)}
+html[data-site-style="cute"] body:not(.layout-post) .capa-container{margin:10px 10px 0;border:1.5px solid var(--cu-line);border-radius:8px}
+html[data-site-style="cute"] body:not(.layout-post) .capa-container::before,
+html[data-site-style="cute"] body:not(.layout-post) .capa-container::after{content:none}
+html[data-site-style="cute"] body:not(.layout-post) .titulo-historia{font-size:1.25rem;line-height:1.2;font-weight:800}
+html[data-site-style="cute"] body:not(.layout-post) .sinopse-historia{font-size:.88rem}
+html[data-site-style="cute"] body:not(.layout-post) .card-status{border:1.5px solid var(--cu-line);border-radius:8px;background:var(--cu-fill);color:var(--texto-titulo);font-family:var(--cu-body);font-weight:800}
+html[data-site-style="cute"] body:not(.layout-post) .chips li{border:1.5px solid var(--cu-line);border-radius:8px;background:var(--cu-fill);color:var(--texto-titulo);font-weight:700}
 
-/* no modo claro o Classic troca várias cores (caixa marrom, etiquetas, capa); o Cute devolve as dele */
+/* ---------- PÁGINA DA HISTÓRIA: caixa em forma de janelinha ---------- */
+html[data-site-style="cute"] body:not(.layout-post) .novel-hero{border:1.5px solid var(--cu-line);border-radius:14px;box-shadow:none;background:var(--bg-card)}
+/* no modo claro o Classic troca várias cores aqui dentro; o Cute devolve as dele */
 html[data-site-style="cute"][data-site-theme="light"] body:not(.layout-post) .novel-hero{
-  background:linear-gradient(135deg,var(--bg-card),#f4e6ea);
-  border-color:var(--borda-suave);
-  box-shadow:0 18px 36px -22px var(--shadow);
   --texto-principal:inherit; --texto-titulo:inherit; --texto-secundario:inherit;
   --detalhe-accent:inherit; --detalhe-hover:inherit; --on-accent:inherit;
   --borda-suave:inherit; --accent-soft:inherit;
   color:var(--texto-principal);
 }
-html[data-site-style="cute"][data-site-theme="light"] body:not(.layout-post) .novel-cover{border-color:var(--bg-card);outline-color:var(--borda-suave)}
-html[data-site-style="cute"][data-site-theme="light"] body:not(.layout-post) .chips li{background:var(--accent-soft);color:var(--texto-principal);border:1px solid var(--borda-suave)}
+html[data-site-style="cute"] body:not(.layout-post) .novel-hero::before{
+  content:"story.exe";display:block;margin:-30px -30px 24px;padding:7px 14px 7px 72px;
+  font-size:.72rem;font-weight:700;letter-spacing:.04em;color:var(--texto-secundario);
+  background:
+    radial-gradient(circle at 18px 50%,#f7a9bb 0 5px,transparent 5.5px),
+    radial-gradient(circle at 36px 50%,#f7d98a 0 5px,transparent 5.5px),
+    radial-gradient(circle at 54px 50%,#a9dcc4 0 5px,transparent 5.5px),
+    var(--cu-fill);
+  border-bottom:1.5px solid var(--cu-line);
+}
+html[data-site-style="cute"] body:not(.layout-post) .novel-cover{border:1.5px solid var(--cu-line);outline:0;border-radius:10px;box-shadow:none}
+html[data-site-style="cute"] body:not(.layout-post) .novel-cover::before,
+html[data-site-style="cute"] body:not(.layout-post) .novel-cover::after{content:none}
+html[data-site-style="cute"] body:not(.layout-post) .novel-title{font-size:clamp(1.9rem,6vw,2.8rem);font-weight:800;line-height:1.1}
+html[data-site-style="cute"] body:not(.layout-post) .novel-tagline{font-family:var(--cu-body);font-style:normal;font-weight:600;font-size:1.1rem}
+html[data-site-style="cute"] body:not(.layout-post) .stat{border:1.5px solid var(--cu-line);border-radius:10px;background:var(--cu-fill)}
+html[data-site-style="cute"] body:not(.layout-post) .stat-v{font-size:1.2rem}
+html[data-site-style="cute"] body:not(.layout-post) .novel-actions .btn-primary{border:1.5px solid var(--cu-line);border-radius:10px;background:var(--cu-fill);color:var(--texto-titulo)!important;font-weight:800;box-shadow:none;transition:background .15s,transform .15s}
+html[data-site-style="cute"] body:not(.layout-post) .btn-primary:hover{opacity:1;background:var(--cu-fill-hover);transform:translateY(-1px)}
+html[data-site-style="cute"] body:not(.layout-post) .novel-actions .btn-follow{border:1.5px solid var(--cu-line);border-radius:10px;font-weight:800}
+html[data-site-style="cute"] body:not(.layout-post) .btn-toggle-synopsis{border:1.5px solid var(--cu-line);border-radius:10px;background:var(--cu-fill);color:var(--texto-titulo);font-weight:800}
+html[data-site-style="cute"] body:not(.layout-post) .btn-toggle-synopsis:hover{background:var(--cu-fill-hover)}
+html[data-site-style="cute"] body:not(.layout-post) .synopsis-container{border:1.5px solid var(--cu-line);border-radius:14px}
+html[data-site-style="cute"] body:not(.layout-post) .synopsis-container p:first-child::first-letter{float:none;margin:0;font:inherit;color:inherit}
+html[data-site-style="cute"] body:not(.layout-post) .section-label::before{content:"♡";width:auto;height:auto;background:none;transform:none;color:var(--detalhe-accent);font-size:1.05rem}
+html[data-site-style="cute"] body:not(.layout-post) .novel-note,
+html[data-site-style="cute"] body:not(.layout-post) .novel-links{border:1.5px solid var(--cu-line);border-radius:14px}
+html[data-site-style="cute"] body:not(.layout-post) .novel-quote{border-left:5px solid var(--na);border-radius:4px 14px 14px 4px}
+html[data-site-style="cute"] body:not(.layout-post) .novel-quote blockquote{font-family:var(--cu-body);font-style:normal;font-weight:600;font-size:1.12rem;line-height:1.5}
+html[data-site-style="cute"] body:not(.layout-post) .link-btn,
+html[data-site-style="cute"] body:not(.layout-post) .link-btn:visited{border:1.5px solid var(--cu-line);border-radius:10px;font-weight:700}
+html[data-site-style="cute"] body:not(.layout-post) .chapter-scrollbox{border:1.5px solid var(--cu-line);border-radius:14px}
+html[data-site-style="cute"] body:not(.layout-post) .item-capitulo a{border-radius:10px}
+html[data-site-style="cute"] body:not(.layout-post) .item-capitulo a:hover{background:var(--cu-fill)}
+html[data-site-style="cute"] body:not(.layout-post) .chapter-tools input{border:1.5px solid var(--cu-line);border-radius:10px;background:var(--cu-fill)}
+html[data-site-style="cute"] body:not(.layout-post) .chapter-tools .reader-btn{border:1.5px solid var(--cu-line);border-radius:10px;background:var(--cu-fill);color:var(--texto-titulo)}
+
+/* ---------- FAVORITOS ---------- */
+html[data-site-style="cute"] body:not(.layout-post) .fav-group{border:1.5px solid var(--cu-line);border-radius:14px}
+html[data-site-style="cute"] body:not(.layout-post) .fav-item{border:1.5px solid var(--cu-line);border-radius:10px}
+html[data-site-style="cute"] body:not(.layout-post) .fav-quote{border:1.5px solid var(--cu-line);border-left:5px solid var(--na);border-radius:4px 14px 14px 4px}
+html[data-site-style="cute"] body:not(.layout-post) .fav-text{font-family:var(--cu-body);font-style:normal;font-weight:600;font-size:1.05rem;line-height:1.6}
+html[data-site-style="cute"] body:not(.layout-post) .fav-empty-ico{color:var(--detalhe-accent)}
+
+/* ---------- peças novas e painel Format ---------- */
+html[data-site-style="cute"] body:not(.layout-post) .cs-item{border:1.5px solid var(--cu-line);border-radius:14px}
+html[data-site-style="cute"] body:not(.layout-post) .cs-item:hover{border-color:var(--cu-line);background:var(--bg-card-hover);box-shadow:3px 3px 0 var(--cu-line)}
+html[data-site-style="cute"] body:not(.layout-post) .cs-bar{height:10px;border:1.5px solid var(--cu-line);background:var(--cu-fill)}
+html[data-site-style="cute"] body:not(.layout-post) .story-notice{border:1.5px solid var(--cu-line);border-left:5px solid var(--sn);border-radius:12px}
+html[data-site-style="cute"] body:not(.layout-post) .sn-ico{border:1.5px solid var(--cu-line);background:var(--cu-fill)}
+html[data-site-style="cute"] body:not(.layout-post) .ls-item,
+html[data-site-style="cute"] body:not(.layout-post) .lf-btn,
+html[data-site-style="cute"] body:not(.layout-post) .card-lang{border:1.5px solid var(--cu-line);border-radius:8px}
+html[data-site-style="cute"] body:not(.layout-post) .ls-item.on,
+html[data-site-style="cute"] body:not(.layout-post) .lf-btn.on{background:var(--cu-fill);color:var(--texto-titulo);border-color:var(--cu-line)}
+html[data-site-style="cute"] body:not(.layout-post) .announce{border:1.5px solid var(--cu-line);border-radius:12px;background:var(--cu-fill)}
+html[data-site-style="cute"] body:not(.layout-post) .format-panel{border:1.5px solid var(--cu-line);border-radius:14px;box-shadow:3px 3px 0 var(--cu-line)}
+html[data-site-style="cute"] body:not(.layout-post) .fmt-seg button{border:1.5px solid var(--cu-line);border-radius:8px}
+html[data-site-style="cute"] body:not(.layout-post) .fmt-seg button.on,
+html[data-site-style="cute"] body:not(.layout-post) .fmt-seg button.on:hover{background:var(--cu-fill);border-color:var(--cu-line);color:var(--texto-titulo)}
+
+@media (max-width:640px){
+  html[data-site-style="cute"] body:not(.layout-post) .titulo-historia{font-size:1.05rem}
+  html[data-site-style="cute"] body:not(.layout-post) .novel-title{font-size:2rem}
+  html[data-site-style="cute"] body:not(.layout-post) .stat-row{border-radius:12px}
+  html[data-site-style="cute"] body:not(.layout-post) .novel-hero::before{margin:-22px -16px 18px}
+}
+
+/* =========================================================
+   CUTE: EFEITOS (botão "Effects" do painel Format)
+   Bem discretos: um papel de parede com corações e bolinhas bem clarinhos
+   e um brilhinho no título. Com Effects desligado nada disso aparece.
+   ========================================================= */
+html[data-site-style="cute"]:not([data-site-fx="off"]) body:not(.layout-post)::before{display:block;opacity:1;background-size:120px 120px}
+html[data-site-style="cute"]:not([data-site-fx="off"])[data-site-theme="light"] body:not(.layout-post)::before{
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'><g fill='%23f4b8c6' fill-opacity='.45' transform='translate(14 18) scale(.8)'><path d='M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z'/></g><g fill='%23f4b8c6' fill-opacity='.4' transform='translate(76 72) scale(.6)'><path d='M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z'/></g><circle cx='82' cy='26' r='2.5' fill='%23f4b8c6' fill-opacity='.5'/><circle cx='34' cy='86' r='2' fill='%23e9c9a9' fill-opacity='.55'/></svg>");
+}
+html[data-site-style="cute"]:not([data-site-fx="off"]):not([data-site-theme="light"]) body:not(.layout-post)::before{
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'><g fill='%23f2a9bb' fill-opacity='.12' transform='translate(14 18) scale(.8)'><path d='M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z'/></g><g fill='%23f2a9bb' fill-opacity='.10' transform='translate(76 72) scale(.6)'><path d='M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z'/></g><circle cx='82' cy='26' r='2.5' fill='%23f2a9bb' fill-opacity='.14'/><circle cx='34' cy='86' r='2' fill='%23e9c9a9' fill-opacity='.14'/></svg>");
+}
+html[data-site-style="cute"]:not([data-site-fx="off"]) body:not(.layout-post) .hero-title::after{content:" ✦";display:inline-block;-webkit-text-fill-color:var(--detalhe-accent);animation:cu-twinkle 2.4s ease-in-out infinite}
+@keyframes cu-twinkle{0%,100%{opacity:.4;transform:scale(.85)}50%{opacity:1;transform:scale(1.1)}}
+@media (prefers-reduced-motion:reduce){
+  html[data-site-style="cute"]:not([data-site-fx="off"]) body:not(.layout-post) .hero-title::after{animation:none;opacity:1}
+  html[data-site-style="cute"] body:not(.layout-post) .btn-primary{transition:none}
+}
