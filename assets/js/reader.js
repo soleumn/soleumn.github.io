@@ -11,10 +11,10 @@
   };
 
   /* ---------- opções do leitor ---------- */
-  var FONTS = { georgia: 'Georgia', literata: 'Literata', lora: 'Lora', outfit: 'Outfit', inter: 'Inter', spectral: 'Spectral', chakra: 'Chakra Petch', atkinson: 'Atkinson' };
+  var FONTS = { georgia: 'Georgia', literata: 'Literata', lora: 'Lora', outfit: 'Outfit', inter: 'Inter', spectral: 'Spectral', chakra: 'Chakra Petch', atkinson: 'Atkinson', nunito: 'Nunito' };
   var SPACINGS = { compact: '⬍ Fair', normal: '⬍ Normal', relaxed: '⬍ Wide' };
-  var THEMES = { mocha: '☕ Mocha', 'dark-pure': '🌙 Dark', sepia: '📜 Sepia', sepia2: '🪶 Sepia2', light: '🌸 Rosé', nordic: '❄ Nordic', emerald: '🍀 Emerald', gruvbox: '📦 Gruvbox', cyber: '🩸 Cyber', 'cyber-light': '🩸 Cyber Light' };
-  var GISCUS_THEME = { mocha: 'catppuccin_mocha', 'dark-pure': 'dark', sepia: 'light_high_contrast', sepia2: 'gruvbox', light: 'light', nordic: 'dark_dimmed', emerald: 'dark_dimmed', gruvbox: 'gruvbox', cyber: 'dark', 'cyber-light': 'light' };
+  var THEMES = { mocha: '☕ Mocha', 'dark-pure': '🌙 Dark', sepia: '📜 Sepia', sepia2: '🪶 Sepia2', light: '🌸 Rosé', nordic: '❄ Nordic', emerald: '🍀 Emerald', gruvbox: '📦 Gruvbox', cyber: '🩸 Cyber', 'cyber-light': '🩸 Cyber Light', cute: '🍓 Cute', 'cute-night': '🧸 Cute Night' };
+  var GISCUS_THEME = { mocha: 'catppuccin_mocha', 'dark-pure': 'dark', sepia: 'light_high_contrast', sepia2: 'gruvbox', light: 'light', nordic: 'dark_dimmed', emerald: 'dark_dimmed', gruvbox: 'gruvbox', cyber: 'dark', 'cyber-light': 'light', cute: 'light', 'cute-night': 'dark' };
 
   function pick(map, v, d) { return Object.prototype.hasOwnProperty.call(map, v) ? v : d; }
   function nextKey(map, cur) { var k = Object.keys(map); return k[(k.indexOf(cur) + 1) % k.length]; }
