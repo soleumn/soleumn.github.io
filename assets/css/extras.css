@@ -1,0 +1,283 @@
+/* =========================================================
+   EXTRAS.CSS  (arquivo NOVO: assets/css/extras.css)
+   1) Opções novas do leitor (largura, altura da linha, justificar,
+      recuo, espessura) e fontes/temas extras do leitor
+   2) Pequenas peças novas (aviso do site, "Continue reading",
+      voltar ao topo, ✓ de lido, tempo de leitura...)
+   3) Tema CUTE do site (home, páginas das histórias, favoritos)
+
+   PARA MUDAR AS CORES DO CUTE, troque só os códigos #xxxxxx nos
+   blocos "CUTE CLARO" e "CUTE ESCURO" (mais abaixo).
+   ========================================================= */
+
+/* =========================================================
+   1) OPÇÕES DO LEITOR (botão Formatting dentro dos capítulos)
+   ========================================================= */
+html[data-width="narrow"] body.layout-post .wrapper{max-width:640px}
+html[data-width="wide"] body.layout-post .wrapper{max-width:1040px}
+html[data-lh="tight"] .post-content{line-height:1.65}
+html[data-lh="loose"] .post-content{line-height:2.4}
+html[data-align="justify"] .post-content > p{text-align:justify;-webkit-hyphens:auto;hyphens:auto}
+html[data-indent="on"] .post-content > p{text-indent:1.6em}
+html[data-weight="bold"] .post-content{font-weight:600}
+.post-content > p{text-wrap:pretty}
+
+/* o menu Formatting ficou maior: rola dentro dele em telas baixas */
+.format-modal{max-height:calc(100vh - 72px);overflow-y:auto}
+.fmt-select{
+  width:140px;background:rgba(127,127,127,.12);color:var(--texto-principal);
+  border:1px solid var(--borda-suave);border-radius:8px;padding:6px 8px;
+  font-family:inherit;font-size:.85rem;cursor:pointer;
+}
+.fmt-select option{background:var(--bg-card);color:var(--texto-principal)}
+.fmt-select:hover{border-color:var(--detalhe-accent)}
+
+/* fonte Nunito (arredondada, bem legível) */
+html[data-font="nunito"]{--reader-font:'Nunito',system-ui,sans-serif}
+
+/* =========================================================
+   TEMAS DO LEITOR: Cute e Cute Night
+   ========================================================= */
+html[data-theme="cute"]{
+  --bg-principal:#fff5f9; --bg-card:#ffe6ef; --bg-card-hover:#ffdbe8;
+  --texto-principal:#5a3a4e; --texto-titulo:#3f2638; --texto-secundario:#7d5873;
+  --borda-suave:#f3b9cd; --detalhe-accent:#b5335f; --detalhe-hover:#8f2449;
+  --cor-sistema:#7a5cc7; --on-accent:#fff7fa;
+}
+html[data-theme="cute-night"]{
+  --bg-principal:#2a1f33; --bg-card:#21182a; --bg-card-hover:#33263f;
+  --texto-principal:#f5e4ee; --texto-titulo:#ffd9e8; --texto-secundario:#c4a6bd;
+  --borda-suave:#5a4668; --detalhe-accent:#ff9ec4; --detalhe-hover:#ffc4dc;
+  --cor-sistema:#c3b1ff; --on-accent:#2a1f33;
+}
+html[data-theme="cute"] .post-content .notebook{
+  --nb-paper:#fde9f0; --nb-ink:#5a3a4e; --nb-line:rgba(181,51,95,.18);
+  --nb-margin:rgba(181,51,95,.45); --nb-red:#b5335f; --nb-mark:rgba(255,224,102,.5);
+}
+html[data-theme="cute-night"] .post-content .notebook{
+  --nb-paper:#35283f; --nb-ink:#f0dce8; --nb-line:rgba(255,158,196,.18);
+  --nb-margin:rgba(255,158,196,.45); --nb-red:#ff9ec4; --nb-mark:rgba(255,224,102,.3);
+}
+
+/* =========================================================
+   2) PEÇAS NOVAS
+   ========================================================= */
+/* tempo de leitura embaixo do título do capítulo */
+.chapter-meta{text-align:center;margin:-14px 0 28px;font-size:.85rem;color:var(--texto-secundario)}
+
+/* botão "voltar ao topo" */
+.to-top{
+  position:fixed;left:16px;bottom:20px;z-index:1040;width:44px;height:44px;border-radius:50%;
+  border:1px solid var(--borda-suave);background:var(--bg-card);color:var(--texto-principal);
+  font-size:1.2rem;line-height:1;cursor:pointer;box-shadow:0 6px 16px rgba(0,0,0,.35);
+  opacity:0;pointer-events:none;transform:translateY(10px);transition:opacity .2s,transform .2s;
+}
+.to-top.show{opacity:.92;pointer-events:auto;transform:none}
+.to-top:hover{border-color:var(--detalhe-accent);color:var(--detalhe-accent)}
+
+/* "continuar de onde parou" */
+.resume-chip{
+  position:fixed;left:50%;bottom:84px;transform:translateX(-50%);z-index:1055;max-width:92vw;
+  background:var(--detalhe-accent);color:var(--on-accent);border:0;border-radius:999px;
+  padding:10px 18px;font:600 .88rem 'Outfit',system-ui,sans-serif;cursor:pointer;
+  box-shadow:0 8px 22px rgba(0,0,0,.45);
+}
+
+/* ✓ nos capítulos já lidos (página da história) */
+.item-capitulo.is-read a{opacity:.62}
+.item-capitulo.is-read a::after{content:" ✓";color:var(--detalhe-accent);font-weight:700}
+
+/* faixa "Continue reading" (home) */
+.continue-strip{
+  display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin:0 0 22px;padding:12px 16px;
+  background:var(--accent-soft);border:1px solid var(--borda-suave);border-radius:14px;
+}
+.cs-label{font-size:.8rem;color:var(--texto-secundario);margin-right:4px}
+.cs-item,.cs-item:visited{
+  display:flex;flex-direction:column;padding:6px 14px;border:1px solid var(--borda-suave);border-radius:12px;
+  background:var(--bg-card);color:var(--texto-principal);text-decoration:none;
+}
+.cs-item:hover{border-color:var(--detalhe-accent);color:var(--detalhe-accent)}
+.cs-item strong{font:600 1.05rem var(--fonte-titulo)}
+.cs-item span{font-size:.78rem;color:var(--texto-secundario)}
+
+/* aviso do site (home): texto em _config.yml > announcement */
+.announce{
+  display:flex;align-items:center;justify-content:center;gap:10px;margin:0 0 18px;padding:10px 16px;
+  background:var(--accent-soft);border:1px solid var(--detalhe-accent);border-radius:12px;
+  font-size:.92rem;text-align:center;
+}
+.announce[hidden]{display:none}
+.announce-x{background:none;border:0;padding:2px 4px;color:var(--texto-secundario);font-size:.9rem;cursor:pointer}
+.announce-x:hover{color:var(--detalhe-accent)}
+
+/* painel Format: a linha "Style" agora tem 3 botões e ocupa a largura toda */
+.fmt-row-style{flex-direction:column;align-items:stretch}
+.fmt-row-style .fmt-seg{width:100%}
+.fmt-row-style .fmt-seg button{flex:1}
+/* o botão Effects também vale para o Cute */
+html[data-site-style="cute"] .fmt-row-fx{display:flex}
+
+/* =========================================================
+   3) TEMA CUTE (cutecore: rosa, lilás, cantos redondos)
+   ========================================================= */
+html[data-site-style="cute"] body:not(.layout-post){
+  --fonte-titulo:'Fredoka','Nunito',system-ui,sans-serif;
+  --cu-body:'Nunito','Outfit',system-ui,sans-serif;
+  font-family:var(--cu-body);
+}
+
+/* ---------- CUTE CLARO ---------- */
+html[data-site-style="cute"][data-site-theme="light"] body:not(.layout-post){
+  --bg-principal:#fff5f9; --bg-card:#ffe6ef; --bg-card-hover:#ffdbe8; --borda-suave:#f3b9cd;
+  --texto-principal:#5a3a4e; --texto-titulo:#3f2638; --texto-secundario:#7d5873;
+  --detalhe-accent:#b5335f; --detalhe-hover:#8f2449; --cor-sistema:#7a5cc7; --on-accent:#fff7fa;
+  --header-bg:rgba(255,245,249,.93); --accent-soft:rgba(181,51,95,.10); --shadow:rgba(150,60,100,.28);
+  --cu-edge:#eea9c2; --cu-chip1:#ffd0e1; --cu-chip2:#e3d9fb; --cu-tint:#efe6ff;
+  background-image:
+    radial-gradient(circle at 8% 0,#ffe0ec 0,transparent 42%),
+    radial-gradient(circle at 92% 6%,#e8e0fd 0,transparent 42%),
+    radial-gradient(circle at 50% 100%,#daf4ea 0,transparent 46%);
+  background-attachment:fixed;
+}
+
+/* ---------- CUTE ESCURO ---------- */
+html[data-site-style="cute"]:not([data-site-theme="light"]) body:not(.layout-post){
+  --bg-principal:#2a1f33; --bg-card:#21182a; --bg-card-hover:#33263f; --borda-suave:#5a4668;
+  --texto-principal:#f5e4ee; --texto-titulo:#ffd9e8; --texto-secundario:#c4a6bd;
+  --detalhe-accent:#ff9ec4; --detalhe-hover:#ffc4dc; --cor-sistema:#c3b1ff; --on-accent:#2a1f33;
+  --header-bg:rgba(42,31,51,.93); --accent-soft:rgba(255,158,196,.12); --shadow:rgba(0,0,0,.5);
+  --cu-edge:#4a3a58; --cu-chip1:rgba(255,158,196,.20); --cu-chip2:rgba(195,177,255,.20); --cu-tint:#2d2140;
+  background-image:
+    radial-gradient(circle at 8% 0,rgba(255,158,196,.14) 0,transparent 42%),
+    radial-gradient(circle at 92% 6%,rgba(195,177,255,.14) 0,transparent 42%),
+    radial-gradient(circle at 50% 100%,rgba(150,230,200,.08) 0,transparent 46%);
+  background-attachment:fixed;
+}
+
+/* sem a textura de papel do Classic (os desenhos de fundo ficam em "Effects") */
+html[data-site-style="cute"] body:not(.layout-post)::before{display:none}
+
+html[data-site-style="cute"] body:not(.layout-post) ::selection{background:var(--detalhe-accent);color:var(--on-accent)}
+
+/* ---------- Cabeçalho: borda de "festão" (semicírculos) ---------- */
+html[data-site-style="cute"] body:not(.layout-post) .site-header{border-bottom:0}
+html[data-site-style="cute"] body:not(.layout-post) .site-header::after{
+  content:"";position:absolute;left:0;right:0;bottom:-9px;height:10px;pointer-events:none;opacity:1;
+  background:radial-gradient(circle at 9px 0,var(--header-bg) 9px,transparent 10px) 0 0/18px 10px repeat-x;
+}
+html[data-site-style="cute"] body:not(.layout-post) .site-title,
+html[data-site-style="cute"] body:not(.layout-post) .site-title:visited{font:600 1.7rem var(--fonte-titulo);letter-spacing:.01em}
+html[data-site-style="cute"] body:not(.layout-post) .site-title::after{content:" ♡";color:var(--detalhe-accent);font-size:.85em}
+html[data-site-style="cute"] body:not(.layout-post) .nav-link,
+html[data-site-style="cute"] body:not(.layout-post) .nav-link:visited{font-weight:700;padding:7px 14px}
+html[data-site-style="cute"] body:not(.layout-post) .theme-toggle{border:2px solid var(--borda-suave);box-shadow:0 3px 0 var(--cu-edge)}
+
+/* ---------- Rodapé ---------- */
+html[data-site-style="cute"] body:not(.layout-post) .site-footer{background:var(--header-bg);color:var(--texto-secundario);border-top:2px dashed var(--borda-suave)}
+html[data-site-style="cute"] body:not(.layout-post) .hero-orn,
+html[data-site-style="cute"] body:not(.layout-post) .foot-orn{font-size:0;letter-spacing:0}
+html[data-site-style="cute"] body:not(.layout-post) .hero-orn::after{content:"✿ ♡ ✿ ♡ ✿";font-size:1.15rem;letter-spacing:.4em;color:var(--detalhe-accent)}
+html[data-site-style="cute"] body:not(.layout-post) .foot-orn::after{content:"♡ ✿ ♡";font-size:1rem;letter-spacing:.4em;color:var(--detalhe-accent)}
+
+/* ---------- HOME ---------- */
+html[data-site-style="cute"] body:not(.layout-post) .hero-title{font-weight:700;letter-spacing:.01em;background-image:linear-gradient(90deg,var(--detalhe-accent),var(--cor-sistema))}
+html[data-site-style="cute"] body:not(.layout-post) .hero-sub{font-style:normal;font-weight:600;font-size:1.2rem}
+html[data-site-style="cute"] body:not(.layout-post) .hero-rule{height:0;background:none;border-top:3px dotted var(--borda-suave);max-width:340px}
+html[data-site-style="cute"] body:not(.layout-post) .hero-rule::after{
+  content:"♡";width:auto;height:auto;padding:0 .7rem;font-size:1.1rem;line-height:1;
+  color:var(--detalhe-accent);background:var(--bg-principal);box-shadow:none;transform:translate(-50%,-50%);
+}
+html[data-site-style="cute"] body:not(.layout-post) .home-tab{border:2px solid var(--borda-suave);font-family:var(--cu-body);font-weight:800;box-shadow:0 3px 0 var(--cu-edge)}
+html[data-site-style="cute"] body:not(.layout-post) .home-tab.on{box-shadow:0 3px 0 var(--detalhe-hover)}
+
+html[data-site-style="cute"] body:not(.layout-post) .stories-grid{gap:26px}
+html[data-site-style="cute"] body:not(.layout-post) .card-historia{border:2px solid var(--borda-suave);border-radius:24px;box-shadow:0 6px 0 var(--cu-edge)}
+html[data-site-style="cute"] body:not(.layout-post) .card-historia-link:hover .card-historia{transform:translateY(-5px);border-color:var(--na);box-shadow:0 11px 0 var(--cu-edge)}
+html[data-site-style="cute"] body:not(.layout-post) .capa-container{margin:10px 10px 0;border-radius:16px}
+html[data-site-style="cute"] body:not(.layout-post) .capa-container::before,
+html[data-site-style="cute"] body:not(.layout-post) .capa-container::after{content:none}
+html[data-site-style="cute"] body:not(.layout-post) .titulo-historia{font-size:1.4rem;line-height:1.15;font-weight:600}
+html[data-site-style="cute"] body:not(.layout-post) .sinopse-historia{font-size:.9rem}
+html[data-site-style="cute"] body:not(.layout-post) .card-status{border:2px solid var(--na);background:var(--bg-card);color:var(--texto-principal);font-family:var(--cu-body);font-weight:800}
+html[data-site-style="cute"] body:not(.layout-post) .chips li{border:2px solid var(--borda-suave);background:var(--cu-chip1);color:var(--texto-principal);font-weight:700}
+html[data-site-style="cute"] body:not(.layout-post) .chips li:nth-child(2n){background:var(--cu-chip2)}
+
+/* ---------- PÁGINA DA HISTÓRIA ---------- */
+html[data-site-style="cute"] body:not(.layout-post) .novel-hero{
+  border:2px solid var(--borda-suave);border-radius:32px;box-shadow:0 8px 0 var(--cu-edge);
+  background:linear-gradient(135deg,var(--bg-card),var(--cu-tint));
+}
+/* no modo claro o Classic troca várias cores aqui dentro; o Cute devolve as dele */
+html[data-site-style="cute"][data-site-theme="light"] body:not(.layout-post) .novel-hero{
+  --texto-principal:inherit; --texto-titulo:inherit; --texto-secundario:inherit;
+  --detalhe-accent:inherit; --detalhe-hover:inherit; --on-accent:inherit;
+  --borda-suave:inherit; --accent-soft:inherit;
+  color:var(--texto-principal);
+}
+html[data-site-style="cute"] body:not(.layout-post) .novel-cover{border:4px solid var(--bg-card);outline:0;border-radius:22px;box-shadow:0 8px 0 var(--cu-edge);transform:rotate(-2deg)}
+html[data-site-style="cute"] body:not(.layout-post) .novel-cover::before,
+html[data-site-style="cute"] body:not(.layout-post) .novel-cover::after{content:none}
+html[data-site-style="cute"] body:not(.layout-post) .novel-title{font-size:clamp(2rem,6vw,3rem);font-weight:700;line-height:1.1}
+html[data-site-style="cute"] body:not(.layout-post) .novel-tagline{font-family:var(--cu-body);font-style:normal;font-weight:600;font-size:1.15rem}
+html[data-site-style="cute"] body:not(.layout-post) .stat{border:2px solid var(--borda-suave);border-radius:18px}
+html[data-site-style="cute"] body:not(.layout-post) .stat-v{font-size:1.2rem}
+html[data-site-style="cute"] body:not(.layout-post) .novel-actions .btn-primary{border-radius:999px;font-weight:800;letter-spacing:.02em;box-shadow:0 5px 0 var(--detalhe-hover);transition:transform .15s,box-shadow .15s}
+html[data-site-style="cute"] body:not(.layout-post) .btn-primary:hover{opacity:1;transform:translateY(2px);box-shadow:0 3px 0 var(--detalhe-hover)}
+html[data-site-style="cute"] body:not(.layout-post) .novel-actions .btn-follow{border:2px solid var(--borda-suave);font-weight:800;box-shadow:0 4px 0 var(--cu-edge)}
+html[data-site-style="cute"] body:not(.layout-post) .btn-toggle-synopsis{font-weight:800;box-shadow:0 3px 0 var(--detalhe-hover)}
+html[data-site-style="cute"] body:not(.layout-post) .synopsis-container{border:2px solid var(--borda-suave);border-radius:22px}
+html[data-site-style="cute"] body:not(.layout-post) .synopsis-container p:first-child::first-letter{float:none;margin:0;font:inherit;color:inherit}
+html[data-site-style="cute"] body:not(.layout-post) .section-label::before{content:"♡";width:auto;height:auto;background:none;transform:none;color:var(--detalhe-accent);font-size:1.1rem}
+html[data-site-style="cute"] body:not(.layout-post) .novel-note,
+html[data-site-style="cute"] body:not(.layout-post) .novel-links{border:2px solid var(--borda-suave);border-radius:22px}
+html[data-site-style="cute"] body:not(.layout-post) .novel-quote{border-left:6px solid var(--na);border-radius:6px 22px 22px 6px}
+html[data-site-style="cute"] body:not(.layout-post) .novel-quote blockquote{font-family:var(--cu-body);font-style:normal;font-weight:600;font-size:1.15rem;line-height:1.5}
+html[data-site-style="cute"] body:not(.layout-post) .link-btn,
+html[data-site-style="cute"] body:not(.layout-post) .link-btn:visited{border:2px solid var(--borda-suave);font-weight:700}
+html[data-site-style="cute"] body:not(.layout-post) .chapter-scrollbox{border:2px solid var(--borda-suave);border-radius:22px}
+html[data-site-style="cute"] body:not(.layout-post) .item-capitulo a{border-radius:14px}
+html[data-site-style="cute"] body:not(.layout-post) .chapter-tools input{border:2px solid var(--borda-suave)}
+
+/* ---------- FAVORITOS ---------- */
+html[data-site-style="cute"] body:not(.layout-post) .fav-group{border:2px solid var(--borda-suave);border-radius:24px;box-shadow:0 5px 0 var(--cu-edge)}
+html[data-site-style="cute"] body:not(.layout-post) .fav-item{border:2px solid var(--borda-suave);border-radius:16px}
+html[data-site-style="cute"] body:not(.layout-post) .fav-quote{border:2px solid var(--borda-suave);border-left:6px solid var(--na);border-radius:6px 20px 20px 6px}
+html[data-site-style="cute"] body:not(.layout-post) .fav-text{font-family:var(--cu-body);font-style:normal;font-weight:600;font-size:1.05rem;line-height:1.6}
+html[data-site-style="cute"] body:not(.layout-post) .fav-empty-ico{color:var(--detalhe-accent)}
+
+/* ---------- Painel Format ---------- */
+html[data-site-style="cute"] body:not(.layout-post) .format-panel{border:2px solid var(--borda-suave);border-radius:22px;box-shadow:0 6px 0 var(--cu-edge),0 18px 30px -16px var(--shadow)}
+
+@media (max-width:640px){
+  html[data-site-style="cute"] body:not(.layout-post) .titulo-historia{font-size:1.15rem}
+  html[data-site-style="cute"] body:not(.layout-post) .novel-title{font-size:2.1rem}
+  html[data-site-style="cute"] body:not(.layout-post) .stat-row{border-radius:18px}
+}
+
+/* =========================================================
+   CUTE: EFEITOS (botão "Effects" do painel Format)
+   Desenhinhos de fundo que flutuam devagar, brilhinho no título e
+   balançadinha nos cards. Com Effects desligado nada disso aparece.
+   ========================================================= */
+html[data-site-style="cute"]:not([data-site-fx="off"]) body:not(.layout-post)::before{
+  display:block;position:fixed;inset:-140px;opacity:1;will-change:transform;
+  background-size:140px 140px;animation:cu-drift 60s linear infinite;
+}
+html[data-site-style="cute"]:not([data-site-fx="off"])[data-site-theme="light"] body:not(.layout-post)::before{
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='140' height='140' viewBox='0 0 140 140'><g fill='%23f7b6cf' fill-opacity='.55' transform='translate(16 20) scale(1.1)'><path d='M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z'/></g><g fill='%23cdbdf5' fill-opacity='.6' transform='translate(88 78) scale(.9)'><polygon points='12,2 15,9 22,9.5 16.5,14 18.5,21 12,17 5.5,21 7.5,14 2,9.5 9,9'/></g><circle cx='100' cy='26' r='4' fill='%23bfe8d8' fill-opacity='.8'/><circle cx='40' cy='104' r='3' fill='%23ffe3a3' fill-opacity='.9'/></svg>");
+}
+html[data-site-style="cute"]:not([data-site-fx="off"]):not([data-site-theme="light"]) body:not(.layout-post)::before{
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='140' height='140' viewBox='0 0 140 140'><g fill='%23ff9ec4' fill-opacity='.20' transform='translate(16 20) scale(1.1)'><path d='M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z'/></g><g fill='%23c3b1ff' fill-opacity='.22' transform='translate(88 78) scale(.9)'><polygon points='12,2 15,9 22,9.5 16.5,14 18.5,21 12,17 5.5,21 7.5,14 2,9.5 9,9'/></g><circle cx='100' cy='26' r='4' fill='%2396e6c8' fill-opacity='.22'/><circle cx='40' cy='104' r='3' fill='%23ffe3a3' fill-opacity='.25'/></svg>");
+}
+html[data-site-style="cute"]:not([data-site-fx="off"]) body:not(.layout-post) .hero-title::after{content:" ✦";display:inline-block;animation:cu-twinkle 2.2s ease-in-out infinite}
+html[data-site-style="cute"]:not([data-site-fx="off"]) body:not(.layout-post) .card-historia-link:hover .card-historia{animation:cu-wiggle .55s ease-in-out}
+@keyframes cu-drift{from{transform:translate(0,0)}to{transform:translate(140px,140px)}}
+@keyframes cu-twinkle{0%,100%{opacity:.35;transform:scale(.8) rotate(0)}50%{opacity:1;transform:scale(1.15) rotate(15deg)}}
+@keyframes cu-wiggle{0%,100%{transform:translateY(-5px) rotate(0)}30%{transform:translateY(-5px) rotate(-1.2deg)}70%{transform:translateY(-5px) rotate(1.2deg)}}
+@media (prefers-reduced-motion:reduce){
+  html[data-site-style="cute"]:not([data-site-fx="off"]) body:not(.layout-post)::before{animation:none}
+  html[data-site-style="cute"]:not([data-site-fx="off"]) body:not(.layout-post) .hero-title::after{animation:none;opacity:1}
+  html[data-site-style="cute"]:not([data-site-fx="off"]) body:not(.layout-post) .card-historia-link:hover .card-historia{animation:none}
+  html[data-site-style="cute"] body:not(.layout-post) .btn-primary{transition:none}
+}
