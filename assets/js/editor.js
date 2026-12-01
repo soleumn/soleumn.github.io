@@ -321,6 +321,8 @@
         '<button type="button" class="ed-btn" id="edPv" title="Mostrar ou esconder a pré-visualização">👁 Prévia</button>' +
         '<button type="button" class="ed-btn" id="edFix" title="Arruma os parágrafos (selecione um trecho, ou vale para o texto todo)">¶ Arrumar</button>' +
         '<button type="button" class="ed-btn" id="edFindBtn" title="Achar e substituir">🔍</button>' +
+        '<button type="button" class="ed-btn" id="edImgBtn" title="Enviar uma imagem e inserir no texto">📷</button>' +
+        '<input type="file" id="edImgFile" accept="image/*" hidden>' +
         '<button type="button" class="ed-btn" id="edHeadBtn" title="Cabeçalho do capítulo (título, subtítulo...)" hidden>⚙</button>' +
       '</div>' +
       '<div class="ed-drawer" id="edDrawer" hidden></div>' +
@@ -372,8 +374,6 @@
       if (!d.hidden) { $('#edFindBar').hidden = true; renderDrawer(); }
     });
     $('#edFindBtn').addEventListener('click', function () {
-      '<button type="button" class="ed-btn" id="edImgBtn" title="Enviar uma imagem e inserir no texto">📷</button>' +
-      '<input type="file" id="edImgFile" accept="image/*" hidden>' +
       var f = $('#edFindBar');
       f.hidden = !f.hidden;
       if (!f.hidden) { $('#edDrawer').hidden = true; $('#edPre').classList.remove('ed-on'); $('#edFindIn').focus(); }
