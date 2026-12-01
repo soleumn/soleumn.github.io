@@ -352,7 +352,12 @@
     /* não deixa as setas ← → do teclado trocarem de capítulo enquanto você edita; Ctrl+S salva */
     p.addEventListener('keydown', function (e) {
       e.stopPropagation();
-      if ((e.ctrlKey || e.metaKey) && e.key === 's') { e.preventDefault(); doSave(); }
+      if (e.ctrlKey || e.metaKey) {
+        var k = e.key.toLowerCase();
+        if (k === 's') { e.preventDefault(); doSave(); }
+        else if (k === 'b' && e.target.id === 'edText') { e.preventDefault(); wrapSel('**'); }
+        else if (k === 'i' && e.target.id === 'edText') { e.preventDefault(); wrapSel('*'); }
+      }
     });
 
     $('#edClose').addEventListener('click', function () { closePanel(); });
@@ -367,11 +372,15 @@
       if (!d.hidden) { $('#edFindBar').hidden = true; renderDrawer(); }
     });
     $('#edFindBtn').addEventListener('click', function () {
+      '<button type="button" class="ed-btn" id="edImgBtn" title="Enviar uma imagem e inserir no texto">📷</button>' +
+      '<input type="file" id="edImgFile" accept="image/*" hidden>' +
       var f = $('#edFindBar');
       f.hidden = !f.hidden;
       if (!f.hidden) { $('#edDrawer').hidden = true; $('#edPre').classList.remove('ed-on'); $('#edFindIn').focus(); }
     });
     $('#edHeadBtn').addEventListener('click', function () { var h = $('#edHeadWrap'); h.hidden = !h.hidden; });
+    $('#edImgBtn').addEventListener('click', function () { $('#edImgFile').click(); });
+    $('#edImgFile').addEventListener('change', uploadImage);
     $('#edPv').addEventListener('click', function () { setPreview(!p.classList.contains('pv')); });
     $('#edPreview').addEventListener('click', function (e) { if (e.target.closest('a')) e.preventDefault(); });
     ta.addEventListener('scroll', syncPv);
@@ -436,6 +445,27 @@
     putText(ta, out, from, to);
     updateCount();
     setStatus('Parágrafos arrumados ✓ (se algo ficou estranho, use Ctrl+Z / desfazer)');
+  }
+
+  function uploadImage() {
+    var inp = $('#edImgFile'), file = inp.files[0], ta = $('#edText');
+    inp.value = '';
+    if (!file || !ta || ta.disabled) return;
+    if (file.size > 8 * 1024 * 1024) { setStatus('Imagem muito grande (máximo ~8 MB). Reduza e tente de novo.'); return; }
+    var r = $('#reader-root'), slug = (r && r.dataset.slug) || 'misc';
+    var base = file.name.replace(/\.[^.]+$/, '');
+    var ext = (file.name.split('.').pop() || 'jpg').toLowerCase().replace(/[^a-z0-9]/g, '') || 'jpg';
+    var name = (slugify(base) || 'image') + '-' + Date.now().toString(36) + '.' + ext;
+    var path = 'assets/' + slug + '/' + name;
+    setStatus('Enviando imagem…');
+    readB64(file).then(function (b64) {
+      return api('PUT', path, { message: 'Add image ' + name + ' (via site)', content: b64 });
+    }).then(function () {
+      ensureWrite();
+      putText(ta, '![' + base + '](/' + path + ')', ta.selectionStart, ta.selectionEnd);
+      updateCount();
+      setStatus('Imagem enviada ✓ (ela aparece no site depois da publicação, ~1 min)');
+    }).catch(function (e) { setStatus(errMsg(e)); });
   }
 
   function findNext() {
