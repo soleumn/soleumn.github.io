@@ -26,3 +26,5 @@ defaults:
 exclude:
   - README.md
   - tools
+
+announcement: "Currently updating the site! ♡"
