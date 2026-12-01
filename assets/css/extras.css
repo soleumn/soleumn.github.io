@@ -4,7 +4,7 @@
    2) Fonte Nunito e temas Cute / Cute Night do leitor
    3) Peças do site: "Continue reading", aviso do site, aviso da história,
       troca de idioma, filtro de idioma, ✓ de lido, voltar ao topo
-   4) Tema CUTE do site (minimalista: o mesmo desenho do Classic, em tons de rosa)
+   4) Tema CUTE do site (minimalista: rosa-poeira, linhas finas, sem efeitos)
 
    PARA MUDAR AS CORES DO CUTE, troque só os códigos #xxxxxx nos
    blocos "CUTE CLARO" e "CUTE ESCURO" (mais abaixo).
@@ -164,11 +164,14 @@ html[data-site-style="cyber"] body:not(.layout-post) .card-lang{border-radius:0;
 
 /* =========================================================
    4) TEMA CUTE DO SITE (minimalista, sem efeitos)
-   Usa o mesmo desenho do Classic (títulos em Cormorant, cards, botões);
-   muda as cores para rosa-poeira, o texto para Nunito (mais suave) e
-   acrescenta só a borda de "festão" no cabeçalho e uns corações pequenos.
+   Rosa-poeira, linhas finas (1px) em volta de tudo, cantos pouco
+   arredondados, fonte Nunito e a janelinha da página da história.
+
+   PARA AJUSTAR: --cu-line = cor das linhas finas; --cu-fill = rosa dos botões
+   e etiquetas; os demais códigos #xxxxxx são o fundo, o texto e o destaque.
    ========================================================= */
 html[data-site-style="cute"] body:not(.layout-post){
+  --fonte-titulo:'Nunito',system-ui,sans-serif;
   --cu-body:'Nunito','Outfit',system-ui,sans-serif;
   font-family:var(--cu-body);
 }
@@ -179,8 +182,8 @@ html[data-site-style="cute"][data-site-theme="light"] body:not(.layout-post){
   --texto-principal:#5b4147; --texto-titulo:#3f2a30; --texto-secundario:#765a61;
   --detalhe-accent:#a64560; --detalhe-hover:#85364b; --cor-sistema:#9a8aa8; --on-accent:#fffafa;
   --header-bg:rgba(253,246,247,.94); --accent-soft:rgba(166,69,96,.09); --shadow:rgba(110,70,80,.22);
-  background-image:radial-gradient(ellipse 120% 60% at 50% 0%,#fff0f3 0%,transparent 70%);
-  background-attachment:fixed;
+  --cu-line:#8a646c; --cu-fill:#f6dce3; --cu-fill-hover:#f1ccd6;
+  background-image:none;
 }
 
 /* ---------- CUTE ESCURO ---------- */
@@ -189,43 +192,146 @@ html[data-site-style="cute"]:not([data-site-theme="light"]) body:not(.layout-pos
   --texto-principal:#f0e2e5; --texto-titulo:#fbeff1; --texto-secundario:#bfa3aa;
   --detalhe-accent:#eba3b5; --detalhe-hover:#f6c6d2; --cor-sistema:#bba9cc; --on-accent:#231c1f;
   --header-bg:rgba(35,28,31,.92); --accent-soft:rgba(235,163,181,.12); --shadow:rgba(0,0,0,.55);
+  --cu-line:#c9a3ab; --cu-fill:#3b2f35; --cu-fill-hover:#493a42;
+  background-image:none;
 }
 
-/* ---------- Cabeçalho: borda de "festão" (semicírculos) no lugar do fio dourado ---------- */
+/* fundo liso (sem a textura de papel do Classic) */
+html[data-site-style="cute"] body:not(.layout-post)::before{display:none}
+html[data-site-style="cute"] body:not(.layout-post) ::selection{background:var(--cu-fill);color:var(--texto-titulo)}
+
+/* ---------- Cabeçalho: borda de "festão" (semicírculos) ---------- */
 html[data-site-style="cute"] body:not(.layout-post) .site-header{border-bottom:0}
 html[data-site-style="cute"] body:not(.layout-post) .site-header::after{
   content:"";position:absolute;left:0;right:0;bottom:-9px;height:10px;pointer-events:none;opacity:1;
   background:radial-gradient(circle at 9px 0,var(--header-bg) 9px,transparent 10px) 0 0/18px 10px repeat-x;
 }
+html[data-site-style="cute"] body:not(.layout-post) .site-title,
+html[data-site-style="cute"] body:not(.layout-post) .site-title:visited{font:800 1.5rem var(--fonte-titulo);letter-spacing:0}
+html[data-site-style="cute"] body:not(.layout-post) .nav-link,
+html[data-site-style="cute"] body:not(.layout-post) .nav-link:visited{border:1px solid transparent;border-radius:8px;font-weight:700;padding:6px 13px}
+html[data-site-style="cute"] body:not(.layout-post) .nav-link:hover{background:var(--cu-fill);border-color:var(--cu-line);color:var(--texto-titulo)}
+html[data-site-style="cute"] body:not(.layout-post) .theme-toggle{border:1px solid var(--cu-line);border-radius:8px;background:var(--cu-fill)}
+html[data-site-style="cute"] body:not(.layout-post) .theme-toggle:hover{background:var(--cu-fill-hover)}
 
-/* ---------- Corações pequenos no lugar dos hieróglifos e do losango ---------- */
+/* ---------- Rodapé e corações pequenos no lugar dos hieróglifos ---------- */
+html[data-site-style="cute"] body:not(.layout-post) .site-footer{background:var(--header-bg);color:var(--texto-secundario);border-top:1px solid var(--cu-line)}
 html[data-site-style="cute"] body:not(.layout-post) .hero-orn,
 html[data-site-style="cute"] body:not(.layout-post) .foot-orn{font-size:0;letter-spacing:0}
 html[data-site-style="cute"] body:not(.layout-post) .hero-orn::after{content:"♡ ✿ ♡";font-size:1.05rem;letter-spacing:.5em;color:var(--detalhe-accent)}
 html[data-site-style="cute"] body:not(.layout-post) .foot-orn::after{content:"♡ ✿ ♡";font-size:.95rem;letter-spacing:.5em;color:var(--detalhe-accent)}
+
+/* ---------- HOME ---------- */
+html[data-site-style="cute"] body:not(.layout-post) .hero-title{font-size:clamp(2.3rem,8vw,3.6rem);font-weight:800;letter-spacing:0;background-image:none;-webkit-text-fill-color:var(--texto-titulo);color:var(--texto-titulo)}
+html[data-site-style="cute"] body:not(.layout-post) .hero-sub{font-style:normal;font-weight:600;font-size:1.15rem}
+html[data-site-style="cute"] body:not(.layout-post) .hero-rule{background:var(--cu-line);opacity:.55}
 html[data-site-style="cute"] body:not(.layout-post) .hero-rule::after{
   content:"♡";width:auto;height:auto;padding:0 .7rem;font-size:1rem;line-height:1;
   color:var(--detalhe-accent);background:var(--bg-principal);box-shadow:none;transform:translate(-50%,-50%);
 }
-html[data-site-style="cute"] body:not(.layout-post) .section-label::before{content:"♡";width:auto;height:auto;background:none;transform:none;color:var(--detalhe-accent);font-size:1rem}
+html[data-site-style="cute"] body:not(.layout-post) .home-tab{border:1px solid var(--cu-line);border-radius:8px;font-family:var(--cu-body);font-weight:800;color:var(--texto-principal)}
+html[data-site-style="cute"] body:not(.layout-post) .home-tab:hover{background:var(--cu-fill);border-color:var(--cu-line);color:var(--texto-titulo)}
+html[data-site-style="cute"] body:not(.layout-post) .home-tab.on{background:var(--cu-fill);border-color:var(--cu-line);color:var(--texto-titulo)}
 
-/* ---------- Detalhes ---------- */
-html[data-site-style="cute"] body:not(.layout-post) .home-tab,
-html[data-site-style="cute"] body:not(.layout-post) .card-status,
-html[data-site-style="cute"] body:not(.layout-post) .lf-btn,
-html[data-site-style="cute"] body:not(.layout-post) .card-lang{font-family:var(--cu-body)}
-html[data-site-style="cute"] body:not(.layout-post) .card-historia{border-radius:18px}
-html[data-site-style="cute"] body:not(.layout-post) .site-footer{background:var(--header-bg);color:var(--texto-secundario);border-top:1px solid var(--borda-suave)}
+html[data-site-style="cute"] body:not(.layout-post) .card-historia-link{animation:none}
+html[data-site-style="cute"] body:not(.layout-post) .card-historia{border:1px solid var(--cu-line);border-radius:12px;box-shadow:none}
+html[data-site-style="cute"] body:not(.layout-post) .card-historia-link:hover .card-historia{transform:translateY(-2px);background:var(--bg-card-hover);border-color:var(--cu-line);box-shadow:none}
+html[data-site-style="cute"] body:not(.layout-post) .capa-container{margin:10px 10px 0;border:1px solid var(--cu-line);border-radius:8px}
+html[data-site-style="cute"] body:not(.layout-post) .capa-container::before,
+html[data-site-style="cute"] body:not(.layout-post) .capa-container::after{content:none}
+html[data-site-style="cute"] body:not(.layout-post) .capa-placeholder{font:700 1rem var(--fonte-titulo)}
+html[data-site-style="cute"] body:not(.layout-post) .titulo-historia{font-size:1.2rem;line-height:1.2;font-weight:800}
+html[data-site-style="cute"] body:not(.layout-post) .sinopse-historia{font-size:.88rem}
+html[data-site-style="cute"] body:not(.layout-post) .card-status{border:1px solid var(--cu-line);border-radius:6px;background:var(--cu-fill);color:var(--texto-titulo);font-family:var(--cu-body);font-weight:800}
+html[data-site-style="cute"] body:not(.layout-post) .chips li{border:1px solid var(--cu-line);border-radius:6px;background:var(--cu-fill);color:var(--texto-titulo);font-weight:700}
 
-/* no modo claro o Classic troca várias cores (caixa marrom, etiquetas, capa); o Cute devolve as dele */
+/* ---------- PÁGINA DA HISTÓRIA: caixa em forma de janelinha ---------- */
+html[data-site-style="cute"] body:not(.layout-post) .novel-hero{border:1px solid var(--cu-line);border-radius:12px;box-shadow:none;background:var(--bg-card)}
+/* no modo claro o Classic troca várias cores aqui dentro; o Cute devolve as dele */
 html[data-site-style="cute"][data-site-theme="light"] body:not(.layout-post) .novel-hero{
-  background:linear-gradient(135deg,var(--bg-card),#f4e6ea);
-  border-color:var(--borda-suave);
-  box-shadow:0 18px 36px -22px var(--shadow);
   --texto-principal:inherit; --texto-titulo:inherit; --texto-secundario:inherit;
   --detalhe-accent:inherit; --detalhe-hover:inherit; --on-accent:inherit;
   --borda-suave:inherit; --accent-soft:inherit;
   color:var(--texto-principal);
 }
-html[data-site-style="cute"][data-site-theme="light"] body:not(.layout-post) .novel-cover{border-color:var(--bg-card);outline-color:var(--borda-suave)}
-html[data-site-style="cute"][data-site-theme="light"] body:not(.layout-post) .chips li{background:var(--accent-soft);color:var(--texto-principal);border:1px solid var(--borda-suave)}
+html[data-site-style="cute"] body:not(.layout-post) .novel-hero::before{
+  content:"story.exe";display:block;margin:-30px -30px 24px;padding:7px 14px 7px 72px;
+  font-size:.72rem;font-weight:700;letter-spacing:.04em;color:var(--texto-secundario);
+  background:
+    radial-gradient(circle at 18px 50%,#f7a9bb 0 5px,transparent 5.5px),
+    radial-gradient(circle at 36px 50%,#f7d98a 0 5px,transparent 5.5px),
+    radial-gradient(circle at 54px 50%,#a9dcc4 0 5px,transparent 5.5px),
+    var(--cu-fill);
+  border-bottom:1px solid var(--cu-line);
+}
+html[data-site-style="cute"] body:not(.layout-post) .novel-cover{border:1px solid var(--cu-line);outline:0;border-radius:8px;box-shadow:none}
+html[data-site-style="cute"] body:not(.layout-post) .novel-cover::before,
+html[data-site-style="cute"] body:not(.layout-post) .novel-cover::after{content:none}
+html[data-site-style="cute"] body:not(.layout-post) .novel-title{font-size:clamp(1.9rem,6vw,2.7rem);font-weight:800;line-height:1.1}
+html[data-site-style="cute"] body:not(.layout-post) .novel-tagline{font-family:var(--cu-body);font-style:normal;font-weight:600;font-size:1.1rem}
+html[data-site-style="cute"] body:not(.layout-post) .stat{border:1px solid var(--cu-line);border-radius:8px;background:var(--cu-fill)}
+html[data-site-style="cute"] body:not(.layout-post) .stat-v{font-size:1.15rem}
+html[data-site-style="cute"] body:not(.layout-post) .novel-actions .btn-primary{border:1px solid var(--cu-line);border-radius:8px;background:var(--cu-fill);color:var(--texto-titulo)!important;font-weight:800;letter-spacing:0;box-shadow:none}
+html[data-site-style="cute"] body:not(.layout-post) .btn-primary:hover{opacity:1;background:var(--cu-fill-hover)}
+html[data-site-style="cute"] body:not(.layout-post) .novel-actions .btn-follow{border:1px solid var(--cu-line);border-radius:8px;font-weight:800}
+html[data-site-style="cute"] body:not(.layout-post) .btn-soon{border-radius:8px}
+html[data-site-style="cute"] body:not(.layout-post) .btn-toggle-synopsis{border:1px solid var(--cu-line);border-radius:8px;background:var(--cu-fill);color:var(--texto-titulo);font-weight:800}
+html[data-site-style="cute"] body:not(.layout-post) .btn-toggle-synopsis:hover{background:var(--cu-fill-hover)}
+html[data-site-style="cute"] body:not(.layout-post) .synopsis-container{border:1px solid var(--cu-line);border-radius:10px}
+html[data-site-style="cute"] body:not(.layout-post) .synopsis-container p:first-child::first-letter{float:none;margin:0;font:inherit;color:inherit}
+html[data-site-style="cute"] body:not(.layout-post) .section-label{font-size:1.4rem;font-weight:800}
+html[data-site-style="cute"] body:not(.layout-post) .section-label::before{content:"♡";width:auto;height:auto;background:none;transform:none;color:var(--detalhe-accent);font-size:1rem}
+html[data-site-style="cute"] body:not(.layout-post) .section-label::after{background:var(--cu-line);opacity:.5}
+html[data-site-style="cute"] body:not(.layout-post) .novel-extras h3{font-size:1.1rem;font-weight:800}
+html[data-site-style="cute"] body:not(.layout-post) .novel-note,
+html[data-site-style="cute"] body:not(.layout-post) .novel-links{border:1px solid var(--cu-line);border-radius:10px}
+html[data-site-style="cute"] body:not(.layout-post) .novel-quote{border-left:4px solid var(--na);border-radius:4px 10px 10px 4px}
+html[data-site-style="cute"] body:not(.layout-post) .novel-quote blockquote{font-family:var(--cu-body);font-style:normal;font-weight:600;font-size:1.1rem;line-height:1.5}
+html[data-site-style="cute"] body:not(.layout-post) .link-btn,
+html[data-site-style="cute"] body:not(.layout-post) .link-btn:visited{border:1px solid var(--cu-line);border-radius:8px;font-weight:700}
+html[data-site-style="cute"] body:not(.layout-post) .chapter-scrollbox{border:1px solid var(--cu-line);border-radius:10px}
+html[data-site-style="cute"] body:not(.layout-post) .item-capitulo a{border-radius:6px}
+html[data-site-style="cute"] body:not(.layout-post) .item-capitulo a:hover{background:var(--cu-fill);box-shadow:none}
+html[data-site-style="cute"] body:not(.layout-post) .chapter-tools input{border:1px solid var(--cu-line);border-radius:8px;background:var(--cu-fill)}
+html[data-site-style="cute"] body:not(.layout-post) .chapter-tools .reader-btn{border:1px solid var(--cu-line);border-radius:8px;background:var(--cu-fill);color:var(--texto-titulo)}
+
+/* ---------- FAVORITOS ---------- */
+html[data-site-style="cute"] body:not(.layout-post) .fav-group{border:1px solid var(--cu-line);border-radius:12px}
+html[data-site-style="cute"] body:not(.layout-post) .fav-item{border:1px solid var(--cu-line);border-radius:8px}
+html[data-site-style="cute"] body:not(.layout-post) .fav-quote{border:1px solid var(--cu-line);border-left:4px solid var(--na);border-radius:4px 10px 10px 4px}
+html[data-site-style="cute"] body:not(.layout-post) .fav-title{font-size:1.05rem;font-weight:800}
+html[data-site-style="cute"] body:not(.layout-post) .fav-group-name{font-size:1.25rem;font-weight:800}
+html[data-site-style="cute"] body:not(.layout-post) .fav-h{font-size:1.3rem;font-weight:800}
+html[data-site-style="cute"] body:not(.layout-post) .fav-group .fav-h{font-size:1.05rem}
+html[data-site-style="cute"] body:not(.layout-post) .fav-text{font-family:var(--cu-body);font-style:normal;font-weight:600;font-size:1.05rem;line-height:1.6}
+html[data-site-style="cute"] body:not(.layout-post) .fav-empty-ico{color:var(--detalhe-accent)}
+
+/* ---------- peças novas e painel Format ---------- */
+html[data-site-style="cute"] body:not(.layout-post) .cs-item{border:1px solid var(--cu-line);border-radius:10px}
+html[data-site-style="cute"] body:not(.layout-post) .cs-item:hover{border-color:var(--cu-line);background:var(--bg-card-hover)}
+html[data-site-style="cute"] body:not(.layout-post) .cs-bar{height:8px;border:1px solid var(--cu-line);background:var(--cu-fill)}
+html[data-site-style="cute"] body:not(.layout-post) .story-notice{border:1px solid var(--cu-line);border-left:4px solid var(--sn);border-radius:10px}
+html[data-site-style="cute"] body:not(.layout-post) .sn-ico{border:1px solid var(--sn);background:var(--cu-fill)}
+html[data-site-style="cute"] body:not(.layout-post) .ls-item,
+html[data-site-style="cute"] body:not(.layout-post) .lf-btn,
+html[data-site-style="cute"] body:not(.layout-post) .card-lang{border:1px solid var(--cu-line);border-radius:6px;font-family:var(--cu-body)}
+html[data-site-style="cute"] body:not(.layout-post) .ls-item.on,
+html[data-site-style="cute"] body:not(.layout-post) .lf-btn.on{background:var(--cu-fill);color:var(--texto-titulo);border-color:var(--cu-line)}
+html[data-site-style="cute"] body:not(.layout-post) .announce{border:1px solid var(--cu-line);border-radius:10px;background:var(--cu-fill)}
+html[data-site-style="cute"] body:not(.layout-post) .format-panel{border:1px solid var(--cu-line);border-radius:12px;box-shadow:0 10px 24px -14px var(--shadow)}
+html[data-site-style="cute"] body:not(.layout-post) .fmt-seg button{border:1px solid var(--cu-line);border-radius:8px}
+html[data-site-style="cute"] body:not(.layout-post) .fmt-seg button.on,
+html[data-site-style="cute"] body:not(.layout-post) .fmt-seg button.on:hover{background:var(--cu-fill);border-color:var(--cu-line);color:var(--texto-titulo)}
+
+/* ---------- Celular ---------- */
+@media (max-width:640px){
+  html[data-site-style="cute"] body:not(.layout-post) .titulo-historia{font-size:1.05rem}
+  html[data-site-style="cute"] body:not(.layout-post) .novel-title{font-size:2rem}
+  html[data-site-style="cute"] body:not(.layout-post) .novel-tagline{font-size:1rem}
+  html[data-site-style="cute"] body:not(.layout-post) .novel-hero::before{margin:-22px -16px 18px}
+  /* as 3 caixinhas viram uma faixa única com linhas finas entre elas */
+  html[data-site-style="cute"] body:not(.layout-post) .stat{border:0;border-radius:0;background:transparent}
+  html[data-site-style="cute"] body:not(.layout-post) .stat-row{border:1px solid var(--cu-line);border-radius:10px;background:var(--cu-fill)}
+  html[data-site-style="cute"] body:not(.layout-post) .stat:first-child{border-bottom:1px solid var(--cu-line)}
+  html[data-site-style="cute"] body:not(.layout-post) .stat:nth-child(3){border-left:1px solid var(--cu-line)}
+}
