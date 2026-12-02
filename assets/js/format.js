@@ -16,7 +16,7 @@
   /* fontes de cada estilo (só são baixadas quando o estilo está ativo) */
   var FONT_URLS = {
     cyber: 'https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=Pixelify+Sans:wght@400;700&display=swap',
-    cute: 'https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap'
+    cute: 'https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&family=Nunito:wght@400;600;700;800&display=swap'
   };
 
   var btn = $('#siteFormatBtn');   /* só existe na home e nas páginas das histórias */
@@ -100,7 +100,7 @@
         '<button type="button" data-fmt="size-down" aria-label="Smaller text">A-</button>' +
         '<span class="fmt-val" id="fmtSizeVal">100%</span>' +
         '<button type="button" data-fmt="size-up" aria-label="Larger text">A+</button></div></div>' +
-      '<div class="fmt-row fmt-row-fx"><span class="fmt-label" title="Glow, grid, scanlines and animations">Effects</span><div class="fmt-seg">' +
+      '<div class="fmt-row fmt-row-fx"><span class="fmt-label" title="Glow, grid, scanlines, floating hearts and animations">Effects</span><div class="fmt-seg">' +
         '<button type="button" data-fmt="fx" data-val="on">On</button>' +
         '<button type="button" data-fmt="fx" data-val="off">Off</button></div></div>' +
       '<button type="button" class="fmt-reset" data-fmt="reset">Reset to default</button>';
