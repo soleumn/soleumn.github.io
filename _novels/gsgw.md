@@ -7,7 +7,7 @@ tagline: ""
 author: Baek Deok-su
 status: Hiatus
 chapter: "pt 3 only (372+)"
-announcement: "Hiatus"
+# announcement: "Hiatus"
 # announcement_title: "Hiatus"     # opcional, o padrão é "Notice"
 # announcement_type: warn          # opcional: warn (amarelo) ou good (verde)
 # announcement_icon: "⏸"           # opcional, o padrão é 📢
