@@ -32,7 +32,7 @@ html[data-font="nunito"]{--reader-font:'Nunito',system-ui,sans-serif}
 
 html[data-theme="cute"]{
   --bg-principal:#fff5f9; --bg-card:#ffe6ef; --bg-card-hover:#ffdbe8;
-  --texto-principal:#5a3a4e; --texto-titulo:#3f2638; --texto-secundario:#7d5873;
+  --texto-principal:#5a3a4e; --texto-titulo:#3f2638; --texto-secundario:#996E8E;
   --borda-suave:#f3b9cd; --detalhe-accent:#b5335f; --detalhe-hover:#8f2449;
   --cor-sistema:#7a5cc7; --on-accent:#fff7fa;
 }
