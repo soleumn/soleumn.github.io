@@ -3,7 +3,7 @@ title: "The Regressor’s Guide to the Horror Tower"
 slug: the-regressor-s-guide-to-the-horror-tower
 permalink: /the-regressor-s-guide-to-the-horror-tower/
 image: "/assets/the-regressor-s-guide-to-the-horror-tower/cover.jpg"
-author: "하루비타민"
+author: "하루비타민/Daily Vitamin"
 status: Ongoing
 chapter_auto: true
 order: 4
