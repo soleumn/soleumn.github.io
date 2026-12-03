@@ -202,7 +202,7 @@ html[data-site-style="classic"][data-site-theme="light"] body:not(.layout-post) 
      --rw-w no bloco "base" = espessura das linhas (padrão 1.5px; use 1px para mais fino)
    ========================================================= */
 html[data-site-style="cute"] body:not(.layout-post){
-  --rw-w:1.5px;
+  --rw-w:1.3px;
   --rw-mono:'Courier Prime','Courier New',ui-monospace,monospace;
   --cu-body:'Nunito','Outfit',system-ui,sans-serif;
   --fonte-titulo:var(--rw-mono);
@@ -351,11 +351,11 @@ html[data-site-style="cute"] body:not(.layout-post) .novel-tagline{font-family:v
 html[data-site-style="cute"] body:not(.layout-post) .stat{border:var(--rw-w) solid var(--rw-line);border-radius:8px;background:var(--rw-pink)}
 html[data-site-style="cute"] body:not(.layout-post) .stat-k{font-size:.66rem;letter-spacing:.08em;text-transform:uppercase}
 html[data-site-style="cute"] body:not(.layout-post) .stat-v{font-size:1rem;font-weight:700}
-html[data-site-style="cute"] body:not(.layout-post) .novel-actions .btn-primary{border:var(--rw-w) solid var(--rw-line);border-radius:8px;background:var(--rw-pink);color:var(--texto-titulo)!important;font-size:.85rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;box-shadow:none}
-html[data-site-style="cute"] body:not(.layout-post) .btn-primary:hover{opacity:1;background:var(--rw-pink2)}
-html[data-site-style="cute"] body:not(.layout-post) .novel-actions .btn-follow{border:var(--rw-w) solid var(--rw-line);border-radius:8px;background:var(--bg-card);color:var(--texto-titulo);font-size:.8rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+html[data-site-style="cute"] body:not(.layout-post) .novel-actions .btn-primary{border:var(--rw-w) solid var(--rw-line);border-radius:8px;background:var(--detalhe-accent);color:var(--on-accent)!important;font-size:.85rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;box-shadow:none}
+html[data-site-style="cute"] body:not(.layout-post) .btn-primary:hover{opacity:1;background:var(--detalhe-hover)}
+html[data-site-style="cute"] body:not(.layout-post) .novel-actions .btn-follow{border:var(--rw-w) solid var(--rw-line);border-radius:8px;background:var(--rw-pink2);color:var(--texto-titulo);font-size:.8rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
 html[data-site-style="cute"] body:not(.layout-post) .novel-actions .btn-follow:hover,
-html[data-site-style="cute"] body:not(.layout-post) .novel-actions .btn-follow.on{background:var(--rw-pink);border-color:var(--rw-line);color:var(--texto-titulo)}
+html[data-site-style="cute"] body:not(.layout-post) .novel-actions .btn-follow.on{background:var(--rw-lilac);border-color:var(--rw-line);color:var(--texto-titulo)}
 html[data-site-style="cute"] body:not(.layout-post) .btn-soon{border:var(--rw-w) dashed var(--rw-line);border-radius:8px}
 html[data-site-style="cute"] body:not(.layout-post) .btn-toggle-synopsis{border:var(--rw-w) solid var(--rw-line);border-radius:8px;background:var(--bg-card);color:var(--texto-titulo);font-size:.76rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
 html[data-site-style="cute"] body:not(.layout-post) .btn-toggle-synopsis:hover{background:var(--rw-pink)}
@@ -370,7 +370,7 @@ html[data-site-style="cute"] body:not(.layout-post) .novel-links{border:var(--rw
 html[data-site-style="cute"] body:not(.layout-post) .novel-quote{border:var(--rw-w) solid var(--rw-line);border-radius:12px;background:var(--bg-card)}
 html[data-site-style="cute"] body:not(.layout-post) .novel-quote blockquote{font-family:var(--cu-body);font-style:normal;font-weight:600;font-size:1.05rem;line-height:1.5}
 html[data-site-style="cute"] body:not(.layout-post) .link-btn,
-html[data-site-style="cute"] body:not(.layout-post) .link-btn:visited{border:var(--rw-w) solid var(--rw-line);border-radius:8px;background:var(--bg-card);color:var(--texto-titulo);font-size:.76rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase}
+html[data-site-style="cute"] body:not(.layout-post) .link-btn:visited{border:var(--rw-w) solid var(--rw-line);border-radius:8px;background:var(--rw-lilac);color:var(--texto-titulo);font-size:.76rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase}
 html[data-site-style="cute"] body:not(.layout-post) .link-btn:hover{background:var(--rw-pink);color:var(--texto-titulo);border-color:var(--rw-line)}
 html[data-site-style="cute"] body:not(.layout-post) .chapter-scrollbox{border:var(--rw-w) solid var(--rw-line);border-radius:10px;background:var(--bg-card)}
 html[data-site-style="cute"] body:not(.layout-post) .item-capitulo{border-bottom:var(--rw-w) solid var(--borda-suave)}
