@@ -4,7 +4,7 @@ slug: gsgw                 # TEM que ser igual ao nome da pasta em _chapters/
 permalink: /gsgw/          # endereço da página da história
 image: /assets/gsgw.jpg    # capa
 tagline: ""
-author: Baek Deok-su
+author: 백덕수/Baek Deoksoo
 status: Hiatus
 chapter: "pt 3 only (372+)"
 # announcement: "Hiatus"
