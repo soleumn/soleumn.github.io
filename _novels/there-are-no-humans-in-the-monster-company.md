@@ -3,7 +3,7 @@ title: "There Are No Humans in the Monster Company"
 slug: there-are-no-humans-in-the-monster-company
 permalink: /there-are-no-humans-in-the-monster-company/
 image: "/assets/there-are-no-humans-in-the-monster-company/cover.jpg"
-author: "먼지별"
+author: "먼지별/Dust Star"
 status: Ongoing
 chapter_auto: true
 order: 5
