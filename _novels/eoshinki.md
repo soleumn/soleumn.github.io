@@ -4,7 +4,7 @@ slug: eoshinki                 # TEM que ser igual ao nome da pasta em _chapters
 permalink: /eoshinki/          # endereço da página da história
 image: /assets/eoshinki.jpg    # capa
 tagline: ""
-author: Kang To-gong
+author: 강토공/Kang To-gong
 status: Ongoing
 chapter_auto: true
 order: 1                      # ordem na home (1 aparece primeiro)
