@@ -9,6 +9,11 @@ capitulo: 205.5
 
 <br>
 
+<center><img alt="Q&A" src="/assets/Q&A.jpg" width="400" height="300"></center>
+<center><small>my attempt in translating this image lmao</small></center>
+
+<br>
+
 <br>
 
 
@@ -39,9 +44,11 @@ Han Goyo: We'd also like to extend our thanks to Next Production for supporting 
 Han Goyo: I wanted to answer as many as possible, but we omitted questions related to upcoming content.<br>
 Han Goyo: Then let's get right to answering them!
 
+<br>
 
 ***
 
+<br>
 
 Q. If CEO Cha and Je Hyun-oh were to fight, who would win?<br>
 Han Goyo: I think this one is really tough... Wouldn't it be neck and neck? Both of them are incredibly strong. I wanted to ask them in person, but I was a bit scared, so I'm answering instead.<br>
@@ -74,9 +81,11 @@ Han Goyo: No. Absolutely not.
 
 Han Goyo: That's all for the answers from me and the Young god. Please watch the interview video for questions related to other people.
 
+<br>
 
 ***
 
+<br>
 
 Q. What went through Dominic's head when he was treated like a slime by Goyo?<br>
 Han Goyo: Dominic... I trust you know that I always gain great courage and comfort from you. It's definitely not that I treat you like a squishy toy or anything; I'm just receiving a little help.<br>
@@ -141,9 +150,11 @@ Han Goyo: Wow! Thank you.<br>
 
 Han Goyo: He says the emojis are entered according to what Lieutenant Colonel Je is thinking. Next up, let's watch the interview with the people from Paseong.
 
+<br>
 
 ***
 
+<br>
 
 Q. Does CEO Cha's headphone have insurance?<br>
 Han Goyo: As far as I know, whenever it gets lost or broken, he replaces it with a brand new one. There are tons of new headphones at the Paseong office.<br>
@@ -179,9 +190,11 @@ Mok Saehwa: Did I? Anyway, the CEO is free!
 
 Han Goyo: The interview got cut short because we started talking about a lunch date. We'll show you more details later on the Young god Channel.
 
+<br>
 
 ***
 
+<br>
 
 Han Goyo: From here on are questions related to the channel. PD Kang Togong will answer them.
 
@@ -209,14 +222,16 @@ As for the games I play these days... I've barely been able to play anything sin
 
 Han Goyo: Thank you for the answers, PD Kang Togong!
 
+<br>
 
 ***
 
+<br>
 
 Han Goyo: Phew, it got a lot longer than I thought. I'd like to wrap up the Q&A answer session with this. I hope this managed to clear up at least a few of the things our subscribers were curious about.<br>
 Han Goyo: Anything we didn't get to answer in the Q&A, we'll make sure to show you through our content moving forward.<br>
 Young god: Wait for me!<br>
-Han Goyo: Ah, and also.... The viewer count is at 666 right now, isn't it?
+Han Goyo: Ah, and also.... The viewer count is at 666 right now, isn't it?<br>
 Young god: Yup.<br>
 Han Goyo: If you've stuck around to watch the Q&A answer session all the way to the end, I figure you must be a subscriber with a lot of affection and interest in the Young god Channel.<br>
 Han Goyo: You are the best viewers I've ever met. So, for my beloved subscribers, I've prepared a new game. The name of the game is....<br>
