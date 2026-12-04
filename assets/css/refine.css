@@ -1,0 +1,224 @@
+/* =========================================================
+   REFINE.CSS   (arquivo NOVO: assets/css/refine.css)
+
+   Carrega POR ÚLTIMO (depois do extras.css) e só "retoca" o visual.
+   Nenhum arquivo antigo precisa ser alterado, só o head.html (1 linha).
+   PARA DESFAZER TUDO: apague a linha do refine.css no head.html.
+
+   O que tem aqui:
+   A) Temas do leitor: Sepia e Sepia2 refeitos; Rosé e Cyber Light com
+      letras secundárias mais legíveis
+   B) Leitor: largura da linha e espaçamento mais confortáveis,
+      barra do topo translúcida, abertura de capítulo
+   C) Site CLASSIC: biblioteca à luz de vela (madeira escura + latão)
+   D) Site CYBER: dossiê de terror (um piscar no título, colchetes de
+      "câmera" nas capas)
+   E) Site CUTE: janelinhas mais delicadas, sombra de "adesivo"
+
+   COMO AJUSTAR COR: troque só os códigos #xxxxxx dos blocos de cada tema.
+   ========================================================= */
+
+
+/* =========================================================
+   A) TEMAS DO LEITOR (botão Formatting > Theme)
+   Letras com contraste de leitura confortável (mínimo 4,5 : 1)
+   ========================================================= */
+
+/* SEPIA: papel de livro antigo, tinta marrom-escura */
+html[data-theme="sepia"]{
+  --bg-principal:#f5ecd6; --bg-card:#ece0c3; --bg-card-hover:#e3d4b2;
+  --texto-principal:#3b2e20; --texto-titulo:#241a10; --texto-secundario:#6b563b;
+  --borda-suave:#d5c3a0; --detalhe-accent:#8a4f22; --detalhe-hover:#683a15;
+  --cor-sistema:#8a4f22; --on-accent:#fffaf0;
+}
+html[data-theme="sepia"] .post-content .notebook{
+  --nb-paper:#fbf5e3; --nb-ink:#3b2e20; --nb-line:rgba(138,79,34,.25);
+  --nb-margin:rgba(176,70,50,.5); --nb-red:#a03a28; --nb-mark:rgba(255,224,102,.6);
+}
+
+/* SEPIA2: papel kraft, mais escuro e sem brilho (bom para ler à noite com luz acesa) */
+html[data-theme="sepia2"]{
+  --bg-principal:#dccaa4; --bg-card:#d0bc92; --bg-card-hover:#c6b080;
+  --texto-principal:#2e2214; --texto-titulo:#1d140a; --texto-secundario:#58431f;
+  --borda-suave:#b9a47c; --detalhe-accent:#6c3f17; --detalhe-hover:#4f2c0e;
+  --cor-sistema:#6c3f17; --on-accent:#fff7e6;
+}
+html[data-theme="sepia2"] .post-content .notebook{
+  --nb-paper:#efe1c2; --nb-ink:#2e2214; --nb-line:rgba(108,63,23,.28);
+  --nb-margin:rgba(150,55,40,.5); --nb-red:#8f3322; --nb-mark:rgba(255,224,102,.55);
+}
+
+/* ROSÉ e CYBER LIGHT: só a letra secundária fica mais escura (estava clara demais) */
+html[data-theme="light"]{--texto-secundario:#6f6a8f}
+html[data-theme="cyber-light"]{--texto-secundario:#565a67}
+
+
+/* =========================================================
+   B) LEITOR (dentro dos capítulos)
+   ========================================================= */
+
+/* Linhas de ~75 letras cansam menos a vista que linhas de ~90.
+   (Para voltar ao tamanho antigo, apague esta linha. O botão "Text Width" continua funcionando.) */
+html[data-width="normal"] body.layout-post .wrapper{max-width:46rem}
+
+/* entrelinha padrão um pouco menos solta (Tight e Loose continuam como estavam) */
+html[data-lh="normal"] .post-content{line-height:1.85}
+
+/* barra do topo translúcida: o texto passa suave por trás dela */
+.reader-navbar{
+  background:color-mix(in srgb,var(--bg-card) 90%,transparent);
+  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+}
+
+/* abertura do capítulo: título com respiro e um filete embaixo */
+.chapter-title{letter-spacing:.03em;text-wrap:balance}
+.chapter-title::after{
+  content:"";display:block;width:44px;height:2px;margin:18px auto 0;
+  background:var(--detalhe-accent);opacity:.6;border-radius:2px;
+}
+.chapter-title:has(+ .chapter-subtitle)::after{display:none}   /* se tiver subtítulo, sem filete */
+
+/* botões de baixo (Prev / Next): mais fáceis de tocar */
+.btn-bottom{min-height:46px}
+
+
+/* =========================================================
+   C) SITE: CLASSIC  (aconchegante e clássico)
+   Ideia: uma biblioteca à luz de vela. Madeira escura, latão no lugar do
+   bege, capas de livro com lombada. No claro: linho e couro.
+   ========================================================= */
+
+/* ---------- Classic ESCURO ---------- */
+html[data-site-style="classic"]:not([data-site-theme="light"]) body:not(.layout-post){
+  --bg-principal:#1f1610; --bg-card:#2a1f16; --bg-card-hover:#362819; --borda-suave:#4d3a29;
+  --texto-principal:#ecdfc8; --texto-titulo:#f7ebd3; --texto-secundario:#b9a287;
+  --detalhe-accent:#d9a45c; --detalhe-hover:#f0c585; --cor-sistema:#9a7b55; --on-accent:#1f1610;
+  --header-bg:rgba(31,22,16,.9); --accent-soft:rgba(217,164,92,.12); --shadow:rgba(0,0,0,.6);
+  /* luz de abajur vindo de cima */
+  background-image:radial-gradient(ellipse 70% 40% at 50% -5%,rgba(217,164,92,.13),transparent 70%);
+  background-attachment:fixed;
+}
+
+/* ---------- Classic CLARO ---------- */
+html[data-site-style="classic"][data-site-theme="light"] body:not(.layout-post){
+  --bg-principal:#f1e8d4; --bg-card:#e7dbc0; --bg-card-hover:#dccdaa; --borda-suave:#cdbb97;
+  --texto-principal:#3b2d20; --texto-titulo:#251a11; --texto-secundario:#6a5740;
+  --detalhe-accent:#6a4026; --detalhe-hover:#472914; --cor-sistema:#a08a6c; --on-accent:#f6ecd8;
+  --header-bg:rgba(241,232,212,.94); --accent-soft:rgba(106,64,38,.08); --shadow:rgba(60,40,25,.28);
+  background-image:radial-gradient(ellipse 90% 45% at 50% -5%,rgba(255,250,235,.7),transparent 70%);
+  background-attachment:fixed;
+}
+/* peças do Classic claro que tinham cor fixa: agora seguem a paleta acima */
+html[data-site-style="classic"][data-site-theme="light"] body:not(.layout-post) .novel-hero{
+  background:linear-gradient(135deg,var(--bg-card),var(--bg-principal));
+  border-color:var(--borda-suave);
+}
+html[data-site-style="classic"][data-site-theme="light"] body:not(.layout-post) .novel-cover{
+  border-color:var(--bg-principal);outline-color:var(--borda-suave);
+}
+html[data-site-style="classic"][data-site-theme="light"] body:not(.layout-post) .chips li{border-color:var(--borda-suave)}
+html[data-site-style="classic"][data-site-theme="light"] body:not(.layout-post) .site-footer{
+  background:var(--bg-card);color:var(--texto-secundario);border-top-color:var(--borda-suave);
+}
+html[data-site-style="classic"][data-site-theme="light"] body:not(.layout-post) .foot-orn{color:var(--cor-sistema)}
+
+/* ---------- Classic: peças ---------- */
+/* capas e cartões: cantos de livro (lombada reta à esquerda, folhas arredondadas à direita) */
+html[data-site-style="classic"] body:not(.layout-post) .card-historia{border-radius:4px 14px 14px 4px}
+html[data-site-style="classic"] body:not(.layout-post) .novel-cover{border-radius:4px 12px 12px 4px}
+html[data-site-style="classic"] body:not(.layout-post) .cs-item{
+  border-radius:4px 14px 14px 4px;
+  border-left:4px solid var(--na,var(--detalhe-accent));
+}
+/* foco do teclado bem visível */
+html[data-site-style="classic"] body:not(.layout-post) :is(a,button,input,summary):focus-visible{
+  outline:2px solid var(--detalhe-accent);outline-offset:3px;
+}
+
+
+/* =========================================================
+   D) SITE: CYBER  (tecnológico e de terror)
+   Ideia: dossiê / imagem de câmera de segurança. Vermelho menos "neon",
+   cinza mais fundo, uma vinheta nas bordas da tela e UM momento de
+   destaque: o título da home pisca ao carregar. Ao passar o mouse numa
+   capa aparecem colchetes de "enquadramento de câmera".
+   ========================================================= */
+
+/* ---------- Cyber ESCURO ---------- */
+html[data-site-style="cyber"]:not([data-site-theme="light"]) body:not(.layout-post){
+  --bg-principal:#0b0c0f; --bg-card:#13151a; --bg-card-hover:#1c1f26; --borda-suave:#2f333c;
+  --texto-principal:#d0d3d9; --texto-titulo:#eef0f3; --texto-secundario:#8d929d;
+  --detalhe-accent:#ee3b3f; --detalhe-hover:#ff6b6e; --cor-sistema:#5aa9f5; --on-accent:#0b0c0f;
+  --header-bg:rgba(11,12,15,.92); --accent-soft:rgba(238,59,63,.10); --shadow:rgba(0,0,0,.75);
+  --cy-b:#b9bcc4; --cy-orn:#b3343a; --cy-grid:rgba(255,255,255,.035); --cy-scan:rgba(255,255,255,.02);
+}
+
+/* vinheta: bordas da tela mais escuras, como lente de câmera (só com Effects ligado) */
+html[data-site-style="cyber"]:not([data-site-fx="off"]):not([data-site-theme="light"]) body:not(.layout-post)::after{
+  background:
+    radial-gradient(ellipse at center,transparent 55%,rgba(0,0,0,.5) 100%),
+    repeating-linear-gradient(to bottom,var(--cy-scan) 0,var(--cy-scan) 1px,transparent 1px,transparent 3px);
+}
+html[data-site-style="cyber"]:not([data-site-fx="off"])[data-site-theme="light"] body:not(.layout-post)::after{
+  background:
+    radial-gradient(ellipse at center,transparent 60%,rgba(40,28,16,.2) 100%),
+    repeating-linear-gradient(to bottom,var(--cy-scan) 0,var(--cy-scan) 1px,transparent 1px,transparent 3px);
+}
+
+/* o título da home pisca uma vez, como lâmpada falhando (não roda se o aparelho pediu menos animação) */
+@keyframes cy-flicker{
+  0%,18%,22%,60%,100%{opacity:1}
+  20%{opacity:.3}
+  24%{opacity:.7}
+  62%{opacity:.5}
+  64%{opacity:1}
+}
+@media (prefers-reduced-motion:no-preference){
+  html[data-site-style="cyber"]:not([data-site-fx="off"]) body:not(.layout-post) .hero-title{
+    animation:cy-flicker 1.4s .3s 1 both;
+  }
+}
+
+/* colchetes de câmera nas capas (aparecem ao passar o mouse / tocar) */
+html[data-site-style="cyber"] body:not(.layout-post) .capa-container::after{
+  content:"";position:absolute;inset:8px;z-index:2;pointer-events:none;
+  opacity:0;transition:opacity .2s;
+  --c:var(--na);
+  background:
+    linear-gradient(var(--c),var(--c)) 0 0/14px 2px no-repeat,
+    linear-gradient(var(--c),var(--c)) 0 0/2px 14px no-repeat,
+    linear-gradient(var(--c),var(--c)) 100% 0/14px 2px no-repeat,
+    linear-gradient(var(--c),var(--c)) 100% 0/2px 14px no-repeat,
+    linear-gradient(var(--c),var(--c)) 0 100%/14px 2px no-repeat,
+    linear-gradient(var(--c),var(--c)) 0 100%/2px 14px no-repeat,
+    linear-gradient(var(--c),var(--c)) 100% 100%/14px 2px no-repeat,
+    linear-gradient(var(--c),var(--c)) 100% 100%/2px 14px no-repeat;
+}
+html[data-site-style="cyber"] body:not(.layout-post) .card-historia-link:hover .capa-container::after,
+html[data-site-style="cyber"] body:not(.layout-post) .card-historia-link:focus-visible .capa-container::after{opacity:1}
+
+/* seleção de texto em vermelho */
+html[data-site-style="cyber"] body:not(.layout-post) ::selection{background:var(--detalhe-accent);color:var(--on-accent)}
+
+
+/* =========================================================
+   E) SITE: CUTE  (fofo e delicado)
+   Ideia: as mesmas janelinhas retrô, só que mais leves: fundos em pastel,
+   linhas mais suaves e uma sombra "de adesivo" (deslocada, sem desfoque).
+   Continua sem animações e sem papel de parede.
+   ========================================================= */
+
+/* ---------- Cute CLARO: pastéis mais claros, linha mais suave ---------- */
+html[data-site-style="cute"][data-site-theme="light"] body:not(.layout-post){
+  --bg-principal:#fdeef1; --bg-card:#fffaf8; --bg-card-hover:#fff1f3; --borda-suave:#f0c9d2;
+  --rw-line:#a3677a; --rw-bar:#e0daf5; --rw-pink:#fbd5dd; --rw-pink2:#f5b9c8;
+  --rw-lilac:#e0daf5; --rw-peach:#fbdcc3; --rw-mint:#d6f0e5;
+}
+
+/* sombra de adesivo nas janelinhas (para tirar, apague este bloco e o de baixo) */
+html[data-site-style="cute"] body:not(.layout-post) :is(.card-historia,.novel-hero,.cs-item,.fav-group,.synopsis-container,.novel-quote,.story-notice,.announce,.format-panel){
+  box-shadow:3px 3px 0 var(--rw-pink2);
+}
+html[data-site-style="cute"] body:not(.layout-post) .card-historia-link:hover .card-historia{
+  box-shadow:5px 5px 0 var(--rw-pink2);
+}
