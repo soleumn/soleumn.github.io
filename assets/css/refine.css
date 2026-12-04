@@ -49,8 +49,8 @@ html[data-theme="sepia2"] .post-content .notebook{
 }
 
 /* ROSÉ e CYBER LIGHT: só a letra secundária fica mais escura (estava clara demais) */
-html[data-theme="light"]{--texto-secundario:#6f6a8f}
-html[data-theme="cyber-light"]{--texto-secundario:#565a67}
+html[data-theme="light"]{--texto-secundario:#958FB0}
+html[data-theme="cyber-light"]{--texto-secundario:#797D8A}
 
 
 /* =========================================================
