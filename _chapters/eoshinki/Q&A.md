@@ -78,7 +78,7 @@ Han Goyo: Then let's get right to answering them!
 
 <br>
 
-Q. If CEO Cha and Je Hyun-oh were to fight, who would win?<br>
+### Q. If CEO Cha and Je Hyun-oh were to fight, who would win?<br>
 
 Han Goyo: I think this one is really tough... Wouldn't it be neck and neck? Both of them are incredibly strong. I wanted to ask them in person, but I was a bit scared, so I'm answering instead.<br>
 
@@ -90,11 +90,11 @@ Young god: I want to buy my subordinate items.<br>
 
 Han Goyo: I told you, we don't have any Star Fragments...
 
-Q. How do conversations between the Young god and Han Goyo take place?<br>
+### Q. How do conversations between the Young god and Han Goyo take place?<br>
 
 Han Goyo: Usually, we communicate through thoughts. When the Young god's intent is strong, his face sometimes appears like an image.
 
-Q. When do the subordinates look the prettiest to the Young god? What does the Young god like?<br>
+### Q. When do the subordinates look the prettiest to the Young god? What does the Young god like?<br>
 
 Young god: They're always pretty!<br>
 
@@ -104,7 +104,7 @@ Young god: I like cute and pretty things best. But my subordinates are the cutes
 
 Han Goyo: He doesn't show much interest in anything besides his subordinates... Though recently, he did take some interest in an eyeball that Dominic showed him. I think his taste is a bit strange.
 
-Q. Is the Pudding Slime lukewarm or cool? What does the Black Block feel like? Can you make a slime bubble with it?<br>
+### Q. Is the Pudding Slime lukewarm or cool? What does the Black Block feel like? Can you make a slime bubble with it?<br>
 
 Han Goyo: The Pudding Slime seems to become the most pleasant temperature the moment you touch it. Same goes for its texture.<br>
 
@@ -136,7 +136,7 @@ Han Goyo: That's all for the answers from me and the Young god. Please watch the
 
 <br>
 
-Q. What went through Dominic's head when he was treated like a slime by Goyo?<br>
+### Q. What went through Dominic's head when he was treated like a slime by Goyo?<br>
 
 Han Goyo: Dominic... I trust you know that I always gain great courage and comfort from you. It's definitely not that I treat you like a squishy toy or anything; I'm just receiving a little help.<br>
 
@@ -148,7 +148,7 @@ Dominic: Well, there wouldn't be any beings besides Roasted Chestnut who would h
 
 Han Goyo: Dominic only smiled silently after that... Moving on to the next question.
 
-Q. What are the characters' MBTIs?<br>
+### Q. What are the characters' MBTIs?<br>
 
 Han Goyo: First off, I've never taken the test. Let's start by asking the captains. Captain Mo, Captain Kwak, have you ever taken the MBTI test?<br>
 
@@ -176,7 +176,7 @@ Han Goyo: That's all right, Lieutenant Won. Please focus on your duties first...
 
 Han Goyo: I tried interviewing others after that, but none of them told me their MBTI, so I failed to get an answer. Moving on to the next question.
 
-Q. I'm curious about the order of enlistment for Mo Haein, Kwak Hanmuk, and Je Hyun-oh, as well as the captains' relationship. Please tell us what you do in your free time.<br>
+### Q. I'm curious about the order of enlistment for Mo Haein, Kwak Hanmuk, and Je Hyun-oh, as well as the captains' relationship. Please tell us what you do in your free time.<br>
 
 Mo Haein: Captain Kwak and I were in the same class. Lieutenant Colonel Je joined later, but he was promoted first.<br>
 
@@ -224,7 +224,7 @@ Han Goyo: Yes, sir.<br>
 
 Han Goyo: Uh-oh, looks like the video wasn't fully edited. Please forget that last part, everyone. Moving on to the next question.
 
-Q. How does Je Hyun-oh make emojis float on his goggles?<br>
+### Q. How does Je Hyun-oh make emojis float on his goggles?<br>
 
 Han Goyo: I'm curious about that too. When I tried using them last time, I had no idea how they worked.<br>
 
@@ -252,13 +252,13 @@ Han Goyo: He says the emojis are entered according to what Lieutenant Colonel Je
 
 <br>
 
-Q. Does CEO Cha's headphone have insurance?<br>
+### Q. Does CEO Cha's headphone have insurance?<br>
 
 Han Goyo: As far as I know, whenever it gets lost or broken, he replaces it with a brand new one. There are tons of new headphones at the Paseong office.<br>
 
 Han Goyo: When I asked him about it, CEO Cha sent me a picture of unopened boxes piled high.
 
-Q. What happens if CEO Cha lifts an object with Cognitive Decline raised to 100%?<br>
+### Q. What happens if CEO Cha lifts an object with Cognitive Decline raised to 100%?<br>
 
 Han Goyo: What happens if you lift an object while wearing the Cognitive Decline Mask?<br>
 
@@ -276,7 +276,7 @@ Han Goyo: I'm sorry....
 
 Han Goyo: Fearing I might get sliced by Daeil Yeorae, I didn't dare ask any further. Instead, if I get the chance next time, I'll try doing a CEO Cha cosplay as special content.
 
-Q. What do Mok Saehwa and Seo Munchan think of Han Goyo? Are the weapons they use related to CEO Cha?<br>
+### Q. What do Mok Saehwa and Seo Munchan think of Han Goyo? Are the weapons they use related to CEO Cha?<br>
 
 Han Goyo: Uh.... I think you guys need to answer this when I'm not around.
 
@@ -318,31 +318,31 @@ Han Goyo: The interview got cut short because we started talking about a lunch d
 
 Han Goyo: From here on are questions related to the channel. PD Kang Togong will answer them.
 
-Q. Are there any plans for a webtoon, merchandise, or a book publication?<br>
+### Q. Are there any plans for a webtoon, merchandise, or a book publication?<br>
 
 Kang Togong: We have some things in preparation, but I don't think I can give you a definite answer yet. If the opportunity arises, I'd definitely love to do it. Hoping there'll be an official squishy....
 
-Q. Is it seasonal? About how far along is the story progression right now?<br>
+### Q. Is it seasonal? About how far along is the story progression right now?<br>
 
 Kang Togong: It looks like it'll be seasonal, and since I have a very clear vision for how Part 1 will conclude, we'll probably need to progress a bit further to reach that point.<br>
 
 I think the current story is around the 'development' stage of the four-act structure. There are still so many things I haven't been able to show you, so I hope you'll stay with us all the way to the end.
 
-Q. What is your most memorable Trial?<br>
+### Q. What is your most memorable Trial?<br>
 
 Kang Togong: I think it's &lt;Call of the Void>. It was a Trial that became a turning point, because I felt the ending showed the direction we'd be taking from then on.<br>
 
 Starting from back then, I think I started editing however I wanted, thinking, Even if I do this, the subscribers still watch?! Since then, I've kept doing a lot of weird editing, always with the thought, They're still watching even like this?!
 
-Q. What is the meaning of the PD's name?<br>
+### Q. What is the meaning of the PD's name?<br>
 
 Kang Togong: Um... I wonder if you know the rabbit princess meme.... It's slang meaning a hardcore gamer, often shortened to tok-gong. I made it Kang Togong, meaning a strong rabbit princess. It also means I want to reel in fun like Kang Taegong.
 
-Q. Please tell us your favorite manga or anime.<br>
+### Q. Please tell us your favorite manga or anime.<br>
 
 As for manga, I tend to like all shonen manga. Back in the day, I wore Vongola rings, and after going through various job trial experiences like being a shaman, hunter, ninja, pirate, volleyball player, and jujutsu sorcerer, I ended up becoming an editor for the Young god Channel.
 
-Q. I'm curious about the PD's all-time favorite game. Were there any games that influenced you? I'm also curious about what games you play often these days.<br>
+### Q. I'm curious about the PD's all-time favorite game. Were there any games that influenced you? I'm also curious about what games you play often these days.<br>
 
 Kang Togong: My all-time favorite games and the ones that had the biggest influence on me are Undertale and Deltarune.<br>
 
