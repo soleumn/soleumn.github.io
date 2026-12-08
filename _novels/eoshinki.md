@@ -18,6 +18,7 @@ desc: "ch1-111 is not my translation! ⊹ all creds to berriezai ^^<br>---------
 
 links:
   - { name: Raws, url: "https://page.kakao.com/content/69299983/" }
+  - { name: berriezai TL, url: "https://berriezai.cc/" }
 ---
 A former pro gamer who retired due to injury.
 
