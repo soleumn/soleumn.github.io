@@ -1004,3 +1004,45 @@ html[data-theme="cyber-light"] .post-content .wiki-redacted:hover { color: #ff8a
   color: var(--detalhe-accent);
   font-weight: 700;
 }
+
+/* =========================================================
+   CHAT HEADER
+   ========================================================= */
+/* Ative a barra adicionando "has-header" ao chat-container */
+.chat-container.has-header {
+  padding-top: 16px;
+}
+
+.chat-header {
+  display: grid;
+  grid-template-columns: 2.5rem 1fr 2.5rem;
+  align-items: center;
+  min-height: 44px;
+  margin: -16px -16px 0;
+  padding: 0 12px;
+  background: #b7c9e1;
+  color: #17283b;
+  border-radius: 11px 11px 0 0;
+  font-size: 1rem;
+}
+
+.chat-back,
+.chat-menu {
+  font-size: 1.4rem;
+  line-height: 1;
+}
+
+.chat-back {
+  text-align: left;
+}
+
+.chat-menu {
+  text-align: right;
+}
+
+.chat-title {
+  overflow: hidden;
+  text-align: center;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
