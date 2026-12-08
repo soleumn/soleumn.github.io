@@ -7,8 +7,8 @@ tagline: ""
 author: 강토공/Kang To-gong
 status: Ongoing
 chapter_auto: true
-announcement: "Today's chapter will take a while to be posted because i'm a bit busy! Ty for the patience ^^"
-announcement_icon: "!!"  
+# announcement: "Today's chapter will take a while to be posted because i'm a bit busy! Ty for the patience ^^"
+# announcement_icon: "!!"  
 order: 1                      # ordem na home (1 aparece primeiro)
 
 # ---------- CAMPOS NOVOS (todos opcionais: apague a linha se não quiser) ----------
