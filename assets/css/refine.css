@@ -27,7 +27,7 @@
 /* SEPIA: papel de livro antigo, tinta marrom-escura */
 html[data-theme="sepia"]{
   --bg-principal:#f5ecd6; --bg-card:#ece0c3; --bg-card-hover:#e3d4b2;
-  --texto-principal:#3b2e20; --texto-titulo:#241a10; --texto-secundario:#594733;
+  --texto-principal:#3b2e20; --texto-titulo:#241a10; --texto-secundario:#69563E;
   --borda-suave:#d5c3a0; --detalhe-accent:#8a4f22; --detalhe-hover:#683a15;
   --cor-sistema:#8a4f22; --on-accent:#fffaf0;
 }
@@ -39,7 +39,7 @@ html[data-theme="sepia"] .post-content .notebook{
 /* SEPIA2: papel kraft, mais escuro e sem brilho (bom para ler à noite com luz acesa) */
 html[data-theme="sepia2"]{
   --bg-principal:#dccaa4; --bg-card:#d0bc92; --bg-card-hover:#c6b080;
-  --texto-principal:#2e2214; --texto-titulo:#1d140a; --texto-secundario:#4F3C24;
+  --texto-principal:#2e2214; --texto-titulo:#1d140a; --texto-secundario:#614F30;
   --borda-suave:#b9a47c; --detalhe-accent:#6c3f17; --detalhe-hover:#4f2c0e;
   --cor-sistema:#6c3f17; --on-accent:#fff7e6;
 }
