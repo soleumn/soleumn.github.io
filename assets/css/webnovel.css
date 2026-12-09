@@ -1008,41 +1008,48 @@ html[data-theme="cyber-light"] .post-content .wiki-redacted:hover { color: #ff8a
 /* =========================================================
    CHAT HEADER
    ========================================================= */
-/* Ative a barra adicionando "has-header" ao chat-container */
-.chat-container.has-header {
-  padding-top: 16px;
-}
 
-.chat-header {
+.post-content .chat-container > .chat-header {
+  --ch-bg: var(--chat-head-bg, var(--detalhe-accent));      /* cor da barra */
+  --ch-fg: var(--chat-head-color, var(--on-accent));        /* cor do texto e dos ícones */
+
   display: grid;
-  grid-template-columns: 2.5rem 1fr 2.5rem;
+  grid-template-columns: 24px 1fr 24px;                     /* seta | nome | menu */
   align-items: center;
-  min-height: 44px;
-  margin: -16px -16px 0;
-  padding: 0 12px;
-  background: #b7c9e1;
-  color: #17283b;
-  border-radius: 11px 11px 0 0;
-  font-size: 1rem;
-}
-
-.chat-back,
-.chat-menu {
-  font-size: 1.4rem;
-  line-height: 1;
-}
-
-.chat-back {
-  text-align: left;
-}
-
-.chat-menu {
-  text-align: right;
-}
-
-.chat-title {
-  overflow: hidden;
+  gap: 8px;
+  margin: -16px -16px 0;                                    /* ocupa o topo da caixa, de ponta a ponta */
+  padding: 11px 14px;
   text-align: center;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  font-size: .92rem;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--ch-fg);
+  background: var(--ch-bg);
+  border-radius: 11px 11px 0 0;                             /* acompanha os cantos da caixa */
 }
+
+/* ícones: seta à esquerda e menu à direita (desenhados com CSS, usam a cor do texto) */
+.post-content .chat-container > .chat-header::before,
+.post-content .chat-container > .chat-header::after {
+  content: "";
+  width: 22px;
+  height: 22px;
+  background: currentColor;
+  -webkit-mask: center / contain no-repeat;
+  mask: center / contain no-repeat;
+}
+.post-content .chat-container > .chat-header::before {
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M19 12H5M12 19l-7-7 7-7'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M19 12H5M12 19l-7-7 7-7'/%3E%3C/svg%3E");
+}
+.post-content .chat-container > .chat-header::after {
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 6h16M4 12h16M4 18h16'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 6h16M4 12h16M4 18h16'/%3E%3C/svg%3E");
+}
+
+/* a caixa tem espaçamento menor no celular e nas notificações: a barra acompanha */
+@media (max-width: 640px) {
+  .post-content .chat-container > .chat-header { margin: -12px -12px 0; padding: 10px 12px; }
+  .post-content .chat-container.notif > .chat-header { margin: -10px -10px 0; }
+}
+.post-content .chat-container.notif > .chat-header { margin: -14px -14px 0; }
