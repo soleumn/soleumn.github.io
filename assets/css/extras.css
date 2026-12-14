@@ -439,3 +439,8 @@ html[data-site-style="cute"] body:not(.layout-post) .fmt-seg button.on:hover{bac
   html[data-site-style="cute"] body:not(.layout-post) .stat:first-child{border-bottom:var(--rw-w) solid var(--rw-line)}
   html[data-site-style="cute"] body:not(.layout-post) .stat:nth-child(3){border-left:var(--rw-w) solid var(--rw-line)}
 }
+
+/* logo da home */
+.hero-logo{margin:0;line-height:0;text-align:center}
+.hero-logo img{display:block;margin:0 auto;width:min(440px,82%);height:auto}
+@media (max-width:640px){.hero-logo img{width:min(300px,84%)}}
