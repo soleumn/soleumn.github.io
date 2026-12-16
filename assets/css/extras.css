@@ -4,7 +4,8 @@
    2) Fonte Nunito e temas Cute / Cute Night do leitor
    3) Peças do site: "Continue reading", aviso do site, aviso da história,
       troca de idioma, filtro de idioma, ✓ de lido, voltar ao topo
-   4) Classic claro em creme/marrom e Tema CUTE (janelinhas retrô, rosa e lilás)
+   4) Layout e conforto: logo da home, duas colunas, celular, atalhos, 404
+   5) Classic claro em creme/marrom e Tema CUTE (janelinhas retrô, rosa e lilás)
 
    PARA MUDAR AS CORES DO CUTE, troque só os códigos #xxxxxx nos
    blocos "CUTE CLARO" e "CUTE ESCURO" (mais abaixo).
@@ -32,7 +33,7 @@ html[data-font="nunito"]{--reader-font:'Nunito',system-ui,sans-serif}
 
 html[data-theme="cute"]{
   --bg-principal:#fff5f9; --bg-card:#ffe6ef; --bg-card-hover:#ffdbe8;
-  --texto-principal:#5a3a4e; --texto-titulo:#3f2638; --texto-secundario:#A87D9C;
+  --texto-principal:#5a3a4e; --texto-titulo:#3f2638; --texto-secundario:#7d5873;
   --borda-suave:#f3b9cd; --detalhe-accent:#b5335f; --detalhe-hover:#8f2449;
   --cor-sistema:#7a5cc7; --on-accent:#fff7fa;
 }
@@ -163,6 +164,124 @@ html[data-site-style="cyber"] body:not(.layout-post) .lf-btn,
 html[data-site-style="cyber"] body:not(.layout-post) .card-lang{border-radius:0;clip-path:var(--cy-notch-s)}
 
 /* =========================================================
+   LAYOUT E CONFORTO  (home, histórias e capítulos; celular e computador)
+   Fica antes dos temas Classic claro / Cute, que podem sobrescrever.
+   ========================================================= */
+
+/* ---------- Logo pequeno ao lado esquerdo do "Welcome!" ---------- */
+.hero-title .hero-logo-img{display:inline-block;height:1.05em;width:auto;vertical-align:-.14em;margin-right:.32em}
+html[data-site-theme="light"] .hero-title .logo-dark{display:none}
+html:not([data-site-theme="light"]) .hero-title .logo-light{display:none}
+
+/* ---------- Geral ---------- */
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+a,button,select{-webkit-tap-highlight-color:transparent}
+button,.nav-link,.btn-primary,.btn-bottom{touch-action:manipulation}
+
+/* barras de rolagem e campos combinando com o tema (claro/escuro) */
+html[data-site-theme="light"]:has(body:not(.layout-post)){color-scheme:light}
+html:not([data-site-theme="light"]):has(body:not(.layout-post)){color-scheme:dark}
+html:has(body.layout-post){color-scheme:dark}
+html[data-theme="sepia"]:has(body.layout-post),
+html[data-theme="sepia2"]:has(body.layout-post),
+html[data-theme="light"]:has(body.layout-post),
+html[data-theme="cyber-light"]:has(body.layout-post),
+html[data-theme="cute"]:has(body.layout-post){color-scheme:light}
+
+/* entrada suave das páginas (um leve "fade" ao abrir) */
+@keyframes pg-in{from{opacity:0}to{opacity:1}}
+.page-content{animation:pg-in .35s ease both}
+@media (prefers-reduced-motion:reduce){.page-content{animation:none}}
+
+/* ---------- HOME: cards do mesmo tamanho, centralizados, com barra de progresso ---------- */
+body:not(.layout-post) .stories-grid{grid-template-columns:repeat(auto-fit,minmax(190px,230px));justify-content:center;gap:26px}
+.card-foot:empty{display:none}
+.card-prog{display:flex;align-items:center;gap:8px;width:100%}
+.cp-bar{flex:1;height:5px;border-radius:999px;background:rgba(127,127,127,.25);overflow:hidden}
+.cp-bar i{display:block;height:100%;border-radius:inherit;background:var(--na,var(--detalhe-accent))}
+.cp-txt{font-size:.72rem;color:var(--texto-secundario);white-space:nowrap}
+
+/* ---------- PÁGINA DA HISTÓRIA: duas colunas no computador ---------- */
+.novel-cols{display:block}
+@media (min-width:960px){
+  .novel-cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(320px,400px);gap:36px;align-items:start}
+  .novel-side{position:sticky;top:76px}
+  .novel-side .novel-section{margin-bottom:0}
+  body:not(.layout-post) .novel-side .chapter-scrollbox{max-height:min(560px,calc(100vh - 250px))}
+}
+
+/* ---------- CAPÍTULO ---------- */
+.chapter-kicker{margin:84px 0 8px;text-align:center;font-size:.76rem;letter-spacing:.14em;text-transform:uppercase;color:var(--texto-secundario)}
+.chapter-kicker a{color:inherit;text-decoration:none}
+.chapter-kicker a:hover{color:var(--detalhe-accent)}
+.chapter-kicker + .chapter-title{margin-top:0}
+.chapter-title{font-size:clamp(1.45rem,5vw,1.9rem)}
+.btn-bottom{border-radius:12px;min-height:48px}
+
+/* ---------- Atalhos de teclado (aperte ?) ---------- */
+.kb-help{position:fixed;inset:0;z-index:2300;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(0,0,0,.55)}
+.kb-help[hidden]{display:none}
+.kb-box{width:100%;max-width:340px;padding:16px 20px;background:var(--bg-card);color:var(--texto-principal);border:1px solid var(--borda-suave);border-radius:14px;box-shadow:0 20px 50px rgba(0,0,0,.5)}
+.kb-title{display:block;margin-bottom:8px;font-size:1rem}
+.kb-row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:6px 0;border-bottom:1px dashed var(--borda-suave);font-size:.9rem}
+.kb-row:last-child{border-bottom:0}
+.kb-row kbd{min-width:2.2em;text-align:center;padding:1px 8px;background:rgba(127,127,127,.18);border:1px solid var(--borda-suave);border-radius:6px;font:600 .85rem ui-monospace,Menlo,Consolas,monospace}
+
+/* ---------- Página 404 ---------- */
+.nf-wrap{text-align:center;padding:50px 10px 30px}
+.nf-code{margin:0;font:700 clamp(4rem,18vw,8rem)/1 var(--fonte-titulo);letter-spacing:.04em;color:var(--detalhe-accent)}
+.nf-title{margin:.2em 0 .3em;font-size:1.6rem}
+.nf-text{max-width:420px;margin:0 auto 24px;color:var(--texto-secundario)}
+.nf-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+.nf-actions .btn-primary{display:inline-flex;width:auto;margin:0;padding:12px 28px}
+
+/* ---------- CELULAR ---------- */
+.sticky-continue{display:none}
+@media (max-width:640px){
+  /* nome do site nunca estoura o cabeçalho */
+  body:not(.layout-post) .site-title{max-width:56vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  /* cards em 2 colunas */
+  body:not(.layout-post) .stories-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;justify-content:stretch}
+  /* lista de capítulos: área de toque maior */
+  body:not(.layout-post) .item-capitulo a{padding:14px 10px}
+  /* botão "Continue Reading" que fica fixo no rodapé da página da história */
+  .sticky-continue{
+    position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:1030;
+    display:block;width:auto;margin:0;padding:14px 16px;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+    box-shadow:0 10px 24px rgba(0,0,0,.4);transform:translateY(140%);opacity:0;pointer-events:none;transition:transform .25s,opacity .25s;
+  }
+  .sticky-continue.show{transform:none;opacity:1;pointer-events:auto}
+  body.has-sticky .to-top,
+  body.has-sticky .ed-fabs{bottom:84px}
+  body.has-sticky .page-content{padding-bottom:100px}
+  /* setas e botões da barra do capítulo maiores, fáceis de tocar */
+  body.layout-post .reader-navbar .btn-icon{
+    display:inline-flex;align-items:center;justify-content:center;min-width:38px;min-height:38px;padding:0 8px;
+    font-size:1.4rem;border:1px solid var(--borda-suave);border-radius:8px;background:rgba(127,127,127,.1);color:var(--texto-principal);
+  }
+  body.layout-post .reader-navbar .chapter-select,
+  body.layout-post .reader-navbar .btn-nav,
+  body.layout-post .reader-navbar .btn-formatting,
+  body.layout-post .reader-navbar .btn-heart{min-height:38px}
+  body.layout-post .btn-bottom{min-height:52px}
+  /* menu Formatting vira uma "gaveta" que sobe de baixo (mais fácil de alcançar com o polegar) */
+  .format-modal{top:auto;left:0;right:0;bottom:0;width:auto;max-height:72vh;border-radius:16px 16px 0 0;padding:14px 16px calc(14px + env(safe-area-inset-bottom,0px))}
+  body:has(.format-modal.active) .to-top,
+  body:has(.format-modal.active) .ed-fabs{display:none}
+}
+
+/* ---------- ajustes dos novos itens nos estilos Cyber e Cute ---------- */
+html[data-site-style="cyber"] body:not(.layout-post) .cp-bar{border-radius:0}
+html[data-site-style="cyber"] body:not(.layout-post) .sticky-continue{border-radius:0;clip-path:var(--cy-notch);font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+html[data-site-style="cyber"] body:not(.layout-post) .kb-box{border-radius:6px}
+html[data-site-style="cute"] body:not(.layout-post) .cp-bar{height:8px;border:var(--rw-w) solid var(--rw-line);background:var(--bg-card)}
+html[data-site-style="cute"] body:not(.layout-post) .cp-bar i{background:var(--rw-pink2)}
+html[data-site-style="cute"] body:not(.layout-post) .sticky-continue{border:var(--rw-w) solid var(--rw-line);border-radius:8px;background:var(--detalhe-accent);font-family:var(--rw-mono);font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+html[data-site-style="cute"] body:not(.layout-post) .kb-box{border:var(--rw-w) solid var(--rw-line);border-radius:12px}
+html[data-site-style="cute"] body:not(.layout-post) .nf-code{font-weight:700}
+
+/* =========================================================
    4) CLASSIC CLARO: paleta creme e marrom-café (inspirada na sua 3ª imagem)
    Só vale para o estilo Classic no modo claro.
    PARA AJUSTAR: --bg-principal = fundo; --bg-card = caixas; --texto-* = letras;
@@ -202,7 +321,7 @@ html[data-site-style="classic"][data-site-theme="light"] body:not(.layout-post) 
      --rw-w no bloco "base" = espessura das linhas (padrão 1.5px; use 1px para mais fino)
    ========================================================= */
 html[data-site-style="cute"] body:not(.layout-post){
-  --rw-w:1.3px;
+  --rw-w:1.5px;
   --rw-mono:'Courier Prime','Courier New',ui-monospace,monospace;
   --cu-body:'Nunito','Outfit',system-ui,sans-serif;
   --fonte-titulo:var(--rw-mono);
@@ -439,8 +558,3 @@ html[data-site-style="cute"] body:not(.layout-post) .fmt-seg button.on:hover{bac
   html[data-site-style="cute"] body:not(.layout-post) .stat:first-child{border-bottom:var(--rw-w) solid var(--rw-line)}
   html[data-site-style="cute"] body:not(.layout-post) .stat:nth-child(3){border-left:var(--rw-w) solid var(--rw-line)}
 }
-
-/* logo da home */
-.hero-logo{margin:0;line-height:0;text-align:center}
-.hero-logo img{display:block;margin:0 auto;width:min(440px,82%);height:auto}
-@media (max-width:640px){.hero-logo img{width:min(300px,84%)}}
