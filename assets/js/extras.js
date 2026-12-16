@@ -199,20 +199,61 @@
     initStickyContinue();
   }
 
-  /* botão "Continue Reading" que fica fixo no rodapé quando o original sai da tela (só no celular) */
+  /* botão "Continue / Start Reading": duas linhas + seta, e uma cópia fixa no rodapé (celular) */
+  var ARROW_R = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" y1="12" x2="20" y2="12"></line><polyline points="14 6 20 12 14 18"></polyline></svg>';
+  function continueInfo(btn) {
+    var txt = (btn.textContent || '').trim();
+    var m = /^Continue Reading(?::\s*(.*))?$/i.exec(txt);
+    if (m) return { label: 'Continue reading', title: (m[1] || '').trim() || 'Pick up where you left off' };
+    return { label: '', title: 'Start Reading' };
+  }
+  function fillContinue(node, info) {
+    node.textContent = '';
+    node.classList.add('has-bc');
+    var box = el('span', 'bc-txt');
+    if (info.label) box.appendChild(el('small', '', info.label));
+    box.appendChild(el('strong', '', info.title));
+    node.appendChild(box);
+    var go = el('span', 'bc-go');
+    go.innerHTML = ARROW_R;                         /* desenho fixo da seta (sem dados de ninguém) */
+    node.appendChild(go);
+    node.setAttribute('aria-label', (info.label ? info.label + ': ' : '') + info.title);
+  }
   function initStickyContinue() {
     var btn = $('#btn-continue');
-    if (!btn || !window.IntersectionObserver) return;
+    if (!btn) return;
+    var info = continueInfo(btn);
+    fillContinue(btn, info);
+    if (!window.IntersectionObserver) return;
     var bar = el('a', 'btn-primary sticky-continue');
-    function sync() { bar.href = btn.href; bar.textContent = btn.textContent; }
-    sync();
+    bar.href = btn.href;
+    fillContinue(bar, info);
     document.body.appendChild(bar);
     new IntersectionObserver(function (es) {
       var visible = es[0].isIntersecting;
-      sync();
+      bar.href = btn.href;
       bar.classList.toggle('show', !visible);
       document.body.classList.toggle('has-sticky', !visible);
     }, { threshold: 0 }).observe(btn);
+  }
+
+  /* o menu Formatting só fecha no ✕ ou no botão Formatting (rolar a página ou trocar a fonte não fecha mais) */
+  function keepFormatOpen() {
+    var m = $('#formatModal');
+    if (!m || !window.MutationObserver) return;
+    var open = m.classList.contains('active'), byUser = false, tmr;
+    document.addEventListener('click', function (e) {
+      if (e.target.closest && e.target.closest('[data-action="toggle-format"]')) {
+        byUser = true;
+        clearTimeout(tmr);
+        tmr = setTimeout(function () { byUser = false; }, 500);
+      }
+    }, true);
+    new MutationObserver(function () {
+      var now = m.classList.contains('active');
+      if (open && !now && !byUser) { m.classList.add('active'); return; }
+      open = now;
+    }).observe(m, { attributes: true, attributeFilter: ['class'] });
   }
 
   /* ---------- HOME: "Continue where you left off" ---------- */
@@ -388,7 +429,7 @@
   OPTS.forEach(function (o) { root.dataset[o.key] = cur(o); });
   var modalBody = $('#formatModal .format-modal-body');
   if (modalBody) buildReaderRows(modalBody);
-  if (kind === 'chapter') { initChapter(rr); initSwipe(); }
+  if (kind === 'chapter') { initChapter(rr); initSwipe(); keepFormatOpen(); }
   if (kind === 'novel') initNovel(rr);
   initHome();
   initAnnounce();
