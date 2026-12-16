@@ -13,7 +13,7 @@ layout: default
     <div class="novel-head">
       <div class="novel-cover">
         <div class="capa-placeholder">{{ page.title }}</div>
-        {% if page.image %}<img src="{{ page.image | relative_url }}" alt="{{ page.title | escape }}" onerror="this.remove()">{% endif %}
+        {% if page.image %}<img src="{{ page.image | relative_url }}" alt="{{ page.title | escape }}" decoding="async" onerror="this.remove()">{% endif %}
       </div>
 
       <div class="novel-info">
@@ -54,6 +54,9 @@ layout: default
   </aside>
   {% endif %}
 
+  <div class="novel-cols">
+  <div class="novel-main">
+
   <section class="novel-section">
     <h2 class="section-label">Summary</h2>
     <div id="synopsisBox" class="synopsis-container">{{ content }}</div>
@@ -67,6 +70,9 @@ layout: default
     {% if page.links %}<div class="novel-links"><h3>Links</h3><div class="link-row">{% for l in page.links %}<a class="link-btn" href="{{ l.url }}" target="_blank" rel="noopener">{{ l.name }} ↗</a>{% endfor %}</div></div>{% endif %}
   </section>
   {% endif %}
+
+  </div>
+  <aside class="novel-side">
 
   <section class="novel-section">
     <h2 class="section-label chapters-label">Chapters</h2>
@@ -84,4 +90,7 @@ layout: default
       </ul>
     </div>
   </section>
+
+  </aside>
+  </div>
 </div>
