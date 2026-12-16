@@ -1,13 +1,15 @@
 /* =========================================================
    EXTRAS DO SITE E DO LEITOR   (assets/js/extras.js)
 
-   - Leitor: largura do texto, altura da linha, justificar, recuo e
-     espessura da fonte (linhas novas dentro do botão Formatting)
-   - Capítulo: botão "continuar de onde parou" e marca de capítulo lido
-   - Página da história: ✓ nos capítulos já lidos e aviso da obra
-   - Home: cartões "Continue where you left off", filtro de idioma
-     e aviso do site (announcement)
-   - Botão "voltar ao topo"
+   - Leitor: largura do texto, altura da linha, justificar, recuo, espessura
+     e gesto de arrastar (linhas novas dentro do botão Formatting)
+   - Capítulo: botão "continuar de onde parou", marca de capítulo lido
+     e gesto de arrastar para trocar de capítulo (celular)
+   - Página da história: ✓ nos capítulos lidos, aviso da obra e botão
+     "Continue Reading" fixo no rodapé (celular)
+   - Home: cartões "Continue where you left off", barra de progresso nos
+     cards, filtro de idioma e aviso do site (announcement)
+   - Atalhos de teclado (aperte ? para ver a lista) e botão "voltar ao topo"
    ========================================================= */
 (function () {
   'use strict';
@@ -26,9 +28,10 @@
   function norm(p) { return String(p).replace(/\/index\.html$/, '/').replace(/\.html$/, '').replace(/\/+$/, ''); }
   var reduce = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
   function smooth() { return reduce ? 'auto' : 'smooth'; }
+  var IS_TOUCH = ('ontouchstart' in window) || (navigator.maxTouchPoints > 0);
 
   /* quantas histórias aparecem em "Continue where you left off" (as mais recentes) */
-  var CONTINUE_MAX = 1;
+  var CONTINUE_MAX = 3;
 
   var rr = $('#reader-root'), kind = rr && rr.dataset.kind;
 
@@ -36,15 +39,16 @@
   if (rr && rr.dataset.lang) root.lang = rr.dataset.lang;
 
   /* =========================================================
-     OPÇÕES DO LEITOR  (largura, altura da linha, alinhamento, recuo, espessura)
+     OPÇÕES DO LEITOR  (largura, altura da linha, alinhamento, recuo, espessura, gesto)
      Cada uma vira um atributo no <html> (data-width, data-lh...) que o extras.css usa.
      ========================================================= */
   var OPTS = [
-    { key: 'width',  label: 'Text Width:',  def: 'normal', vals: ['narrow', 'normal', 'wide'], names: { narrow: 'Narrow', normal: 'Normal', wide: 'Wide' } },
-    { key: 'lh',     label: 'Line Height:', def: 'normal', vals: ['tight', 'normal', 'loose'], names: { tight: 'Tight', normal: 'Normal', loose: 'Loose' } },
-    { key: 'align',  label: 'Alignment:',   def: 'left',   vals: ['left', 'justify'],          names: { left: 'Left', justify: 'Justified' } },
-    { key: 'indent', label: 'Indent:',      def: 'off',    vals: ['off', 'on'],                names: { off: 'Off', on: 'On' } },
-    { key: 'weight', label: 'Text Weight:', def: 'normal', vals: ['normal', 'bold'],           names: { normal: 'Normal', bold: 'Bold' } }
+    { key: 'width',  label: 'Text Width:',    def: 'normal', vals: ['narrow', 'normal', 'wide'], names: { narrow: 'Narrow', normal: 'Normal', wide: 'Wide' } },
+    { key: 'lh',     label: 'Line Height:',   def: 'normal', vals: ['tight', 'normal', 'loose'], names: { tight: 'Tight', normal: 'Normal', loose: 'Loose' } },
+    { key: 'align',  label: 'Alignment:',     def: 'left',   vals: ['left', 'justify'],          names: { left: 'Left', justify: 'Justified' } },
+    { key: 'indent', label: 'Indent:',        def: 'off',    vals: ['off', 'on'],                names: { off: 'Off', on: 'On' } },
+    { key: 'weight', label: 'Text Weight:',   def: 'normal', vals: ['normal', 'bold'],           names: { normal: 'Normal', bold: 'Bold' } },
+    { key: 'swipe',  label: 'Swipe to turn:', def: 'on',     vals: ['on', 'off'],                names: { on: 'On', off: 'Off' }, touch: true }
   ];
   function cur(o) { var v = get('reader_' + o.key, o.def); return o.vals.indexOf(v) > -1 ? v : o.def; }
 
@@ -56,6 +60,7 @@
       if (lab) lab.textContent = 'Paragraph Gap:';
     }
     OPTS.forEach(function (o) {
+      if (o.touch && !IS_TOUCH) return;          /* o gesto só aparece em telas de toque */
       var row = el('div', 'format-row');
       row.appendChild(el('label', '', o.label));
       var b = el('button', 'reader-btn btn-full', o.names[cur(o)]);
@@ -127,6 +132,51 @@
     }
   }
 
+  /* ---------- CELULAR: arrastar para os lados troca de capítulo ---------- */
+  /*TEST-START*/
+  function swipeDir(dx, dy, dt) {
+    if (dt > 700) return 0;
+    if (Math.abs(dx) < 90 || Math.abs(dx) < Math.abs(dy) * 2) return 0;
+    return dx < 0 ? 1 : -1;            /* 1 = próximo capítulo, -1 = anterior */
+  }
+  /*TEST-END*/
+  function scrollableX(node) {
+    while (node && node !== document.body) {
+      if (node.nodeType === 1 && node.scrollWidth > node.clientWidth + 2) {
+        var ox = getComputedStyle(node).overflowX;
+        if (ox === 'auto' || ox === 'scroll') return true;
+      }
+      node = node.parentNode;
+    }
+    return false;
+  }
+  function initSwipe() {
+    if (!IS_TOUCH) return;
+    var sx = 0, sy = 0, st = 0, on = false;
+    var BLOCK = '.reader-navbar, .format-modal, .para-bar, .comments, .ed-panel, select, input, textarea, .tooltip-container';
+    document.addEventListener('touchstart', function (e) {
+      on = false;
+      if (get('reader_swipe', 'on') === 'off' || e.touches.length !== 1) return;
+      var t = e.touches[0];
+      if (t.clientX < 28 || t.clientX > window.innerWidth - 28) return;      /* bordas: gesto de voltar do sistema */
+      if (e.target.closest && e.target.closest(BLOCK)) return;
+      if (scrollableX(e.target)) return;
+      var s = window.getSelection();
+      if (s && !s.isCollapsed) return;
+      sx = t.clientX; sy = t.clientY; st = Date.now(); on = true;
+    }, { passive: true });
+    document.addEventListener('touchend', function (e) {
+      if (!on) return;
+      on = false;
+      var t = e.changedTouches[0], d = swipeDir(t.clientX - sx, t.clientY - sy, Date.now() - st);
+      if (!d) return;
+      var s = window.getSelection();
+      if (s && !s.isCollapsed) return;
+      var link = d > 0 ? $('a[rel="next"]') : $('a[rel="prev"]');
+      if (link) location.href = link.href;
+    }, { passive: true });
+  }
+
   /* ---------- PÁGINA DA HISTÓRIA: ✓ nos lidos + aviso da obra ---------- */
   function initNovel(r) {
     var slug = r.dataset.slug || '';
@@ -146,6 +196,23 @@
         if (x) x.addEventListener('click', function () { n.hidden = true; set(key, t); });
       }
     }
+    initStickyContinue();
+  }
+
+  /* botão "Continue Reading" que fica fixo no rodapé quando o original sai da tela (só no celular) */
+  function initStickyContinue() {
+    var btn = $('#btn-continue');
+    if (!btn || !window.IntersectionObserver) return;
+    var bar = el('a', 'btn-primary sticky-continue');
+    function sync() { bar.href = btn.href; bar.textContent = btn.textContent; }
+    sync();
+    document.body.appendChild(bar);
+    new IntersectionObserver(function (es) {
+      var visible = es[0].isIntersecting;
+      sync();
+      bar.classList.toggle('show', !visible);
+      document.body.classList.toggle('has-sticky', !visible);
+    }, { threshold: 0 }).observe(btn);
   }
 
   /* ---------- HOME: "Continue where you left off" ---------- */
@@ -192,6 +259,22 @@
     panel.insertBefore(wrap, panel.firstChild);
   }
 
+  /* ---------- HOME: barra de progresso dentro de cada card ---------- */
+  function initCardProgress() {
+    $$('.card-historia-link[data-slug]').forEach(function (a) {
+      var total = parseInt(a.dataset.count, 10) || 0, read = readList(a.dataset.slug).length;
+      var foot = $('.card-foot', a);
+      if (!foot || !total || !read) return;
+      var n = Math.min(read, total);
+      var wrap = el('span', 'card-prog'), bar = el('span', 'cp-bar'), fill = el('i');
+      fill.style.width = Math.round(n / total * 100) + '%';
+      bar.appendChild(fill);
+      wrap.appendChild(bar);
+      wrap.appendChild(el('span', 'cp-txt', n + ' / ' + total));
+      foot.appendChild(wrap);
+    });
+  }
+
   /* ---------- HOME: filtro de idioma (só aparece se existir mais de um idioma) ---------- */
   function initLangFilter(panel) {
     var cards = $$('.card-historia-link[data-lang]');
@@ -229,6 +312,7 @@
     if (!panel) return;
     initLangFilter(panel);
     initContinue(panel);
+    initCardProgress();
   }
 
   /* ---------- HOME: aviso do site ---------- */
@@ -253,13 +337,61 @@
     b.addEventListener('click', function () { window.scrollTo({ top: 0, behavior: smooth() }); });
   }
 
+  /* ---------- atalhos de teclado (? mostra a lista) ---------- */
+  var help = null;
+  function helpRows() {
+    var rows = [];
+    if (kind === 'chapter') rows.push(['← →', 'Previous / next chapter'], ['F', 'Open Formatting'], ['S', 'Back to the story'], ['H', 'Home']);
+    else {
+      rows.push(['F', 'Open Format'], ['T', 'Light / dark']);
+      if (kind === 'novel') rows.push(['/', 'Search chapters']);
+    }
+    rows.push(['?', 'Show / hide this help']);
+    return rows;
+  }
+  function toggleHelp() {
+    if (!help) {
+      help = el('div', 'kb-help');
+      help.hidden = true;
+      var box = el('div', 'kb-box');
+      box.appendChild(el('strong', 'kb-title', 'Keyboard shortcuts'));
+      helpRows().forEach(function (r) {
+        var row = el('div', 'kb-row');
+        row.appendChild(el('kbd', '', r[0]));
+        row.appendChild(el('span', '', r[1]));
+        box.appendChild(row);
+      });
+      help.appendChild(box);
+      help.addEventListener('click', function () { help.hidden = true; });
+      document.body.appendChild(help);
+    }
+    help.hidden = !help.hidden;
+  }
+  function initKeys2() {
+    document.addEventListener('keydown', function (e) {
+      if (!e.key || e.altKey || e.ctrlKey || e.metaKey) return;
+      var tg = e.target, t = (tg.tagName || '').toLowerCase();
+      if (t === 'input' || t === 'select' || t === 'textarea' || tg.isContentEditable) return;
+      if (e.key === '?') { e.preventDefault(); toggleHelp(); return; }
+      if (e.key === 'Escape') { if (help && !help.hidden) help.hidden = true; return; }
+      if (e.shiftKey) return;
+      var k = e.key.toLowerCase(), b;
+      if (k === 'f') { b = $('.btn-formatting') || $('#siteFormatBtn'); if (b) b.click(); }
+      else if (k === 't') { b = $('#siteThemeBtn'); if (b) b.click(); }
+      else if (k === 'h') { b = $('a.btn-nav[title="Home"]'); if (b) location.href = b.href; }
+      else if (k === 's') { b = $('a.btn-nav[title="Back to the story"]'); if (b) location.href = b.href; }
+      else if (e.key === '/') { b = $('#chapterSearch'); if (b) { e.preventDefault(); b.focus(); } }
+    });
+  }
+
   /* ---------- início ---------- */
   OPTS.forEach(function (o) { root.dataset[o.key] = cur(o); });
   var modalBody = $('#formatModal .format-modal-body');
   if (modalBody) buildReaderRows(modalBody);
-  if (kind === 'chapter') initChapter(rr);
+  if (kind === 'chapter') { initChapter(rr); initSwipe(); }
   if (kind === 'novel') initNovel(rr);
   initHome();
   initAnnounce();
   initToTop();
+  initKeys2();
 })();
