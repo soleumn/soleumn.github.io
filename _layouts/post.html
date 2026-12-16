@@ -35,13 +35,13 @@ layout: default
   </div>
 
   <div class="nav-group center-group">
-    {% if prev_post %}<a href="{{ prev_post.url | relative_url }}" rel="prev" class="btn-icon" title="Previous chapter">←</a>{% endif %}
+    {% if prev_post %}<a href="{{ prev_post.url | relative_url }}" rel="prev" class="btn-icon" title="Previous chapter" aria-label="Previous chapter"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="20" y1="12" x2="4" y2="12"></line><polyline points="10 18 4 12 10 6"></polyline></svg></a>{% endif %}
     <select onchange="location = this.value;" class="chapter-select" aria-label="Chapters">
       {% for cap in caps %}
       <option value="{{ cap.url | relative_url }}" {% if cap.url == page.url %}selected{% endif %}>{{ cap.title }}</option>
       {% endfor %}
     </select>
-    {% if next_post %}<a href="{{ next_post.url | relative_url }}" rel="next" class="btn-icon" title="Next chapter">→</a>{% endif %}
+    {% if next_post %}<a href="{{ next_post.url | relative_url }}" rel="next" class="btn-icon" title="Next chapter" aria-label="Next chapter"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" y1="12" x2="20" y2="12"></line><polyline points="14 6 20 12 14 18"></polyline></svg></a>{% endif %}
   </div>
 
   <div class="nav-group right-group">
@@ -91,9 +91,9 @@ layout: default
 <hr class="chapter-hr">
 
 <div class="nav-capitulo-bottom">
-  {% if prev_post %}<a href="{{ prev_post.url | relative_url }}" class="btn-bottom">⤶ Prev</a>{% else %}<div class="btn-placeholder"></div>{% endif %}
+  {% if prev_post %}<a href="{{ prev_post.url | relative_url }}" class="btn-bottom"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="20" y1="12" x2="4" y2="12"></line><polyline points="10 18 4 12 10 6"></polyline></svg> Prev</a>{% else %}<div class="btn-placeholder"></div>{% endif %}
   <a href="{{ novel_url | relative_url }}" class="btn-bottom" title="All chapters">☰</a>
-  {% if next_post %}<a href="{{ next_post.url | relative_url }}" class="btn-bottom btn-bottom-next">Next ➔</a>{% else %}<div class="btn-placeholder"></div>{% endif %}
+  {% if next_post %}<a href="{{ next_post.url | relative_url }}" class="btn-bottom btn-bottom-next">Next <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" y1="12" x2="20" y2="12"></line><polyline points="14 6 20 12 14 18"></polyline></svg></a>{% else %}<div class="btn-placeholder"></div>{% endif %}
 </div>
 
 <section class="comments">
