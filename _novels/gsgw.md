@@ -7,7 +7,7 @@ tagline: ""
 author: 백덕수/Baek Deoksoo
 status: Hiatus
 chapter: "pt 3 only (372+)"
-# announcement: "Hiatus"
+announcement: "Returns January 6th"
 # announcement_title: "Hiatus"     # opcional, o padrão é "Notice"
 # announcement_type: warn          # opcional: warn (amarelo) ou good (verde)
 # announcement_icon: "⏸"           # opcional, o padrão é 📢
