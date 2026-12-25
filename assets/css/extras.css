@@ -240,6 +240,31 @@ body:not(.layout-post) .stories-grid{grid-template-columns:repeat(auto-fit,minma
 .kb-row:last-child{border-bottom:0}
 .kb-row kbd{min-width:2.2em;text-align:center;padding:1px 8px;background:rgba(127,127,127,.18);border:1px solid var(--borda-suave);border-radius:6px;font:600 .85rem ui-monospace,Menlo,Consolas,monospace}
 
+/* ---------- Explicações de palavras (tooltip): a caixa é desenhada pelo JavaScript e nunca sai da tela ---------- */
+html.tt-js .tooltip-container{display:inline}
+html.tt-js .tooltip-container .tooltip-text{display:none!important}
+.tooltip-container:focus{outline:none}
+.tooltip-container:focus-visible{outline:2px dotted var(--detalhe-accent);outline-offset:2px;border-radius:3px}
+.tt-bubble{
+  position:fixed;left:0;top:0;z-index:2400;max-width:320px;padding:9px 12px;
+  background:var(--bg-card);color:var(--texto-principal);border:1px solid var(--detalhe-accent);border-radius:10px;
+  box-shadow:0 10px 26px rgba(0,0,0,.45);
+  font-family:var(--reader-font,'Outfit',system-ui,sans-serif);font-size:calc(var(--reader-size,1.18rem) * .78);
+  font-weight:400;font-style:normal;line-height:1.5;text-align:left;text-indent:0;
+  pointer-events:none;opacity:0;transition:opacity .12s;
+}
+.tt-bubble[hidden]{display:none}
+.tt-bubble.show{opacity:1}
+.tt-body{position:relative;overflow-wrap:anywhere}
+.tt-arrow{
+  position:absolute;left:var(--ax,50%);bottom:-6px;width:10px;height:10px;background:inherit;
+  border-right:1px solid var(--detalhe-accent);border-bottom:1px solid var(--detalhe-accent);transform:translateX(-50%) rotate(45deg);
+}
+.tt-bubble.tt-below .tt-arrow{bottom:auto;top:-6px;border-right:0;border-bottom:0;border-left:1px solid var(--detalhe-accent);border-top:1px solid var(--detalhe-accent)}
+/* dentro de uma página de wiki, a caixa acompanha o visual da wiki */
+.tt-bubble.tt-wiki{background:#1b212b;color:#c9d1d9;font-family:'VT323',monospace;font-size:calc(var(--reader-size,1.18rem) * 1);line-height:1.2}
+@media (prefers-reduced-motion:reduce){.tt-bubble{transition:none}}
+
 /* ---------- Página 404 ---------- */
 .nf-wrap{text-align:center;padding:50px 10px 30px}
 .nf-code{margin:0;font:700 clamp(4rem,18vw,8rem)/1 var(--fonte-titulo);letter-spacing:.04em;color:var(--detalhe-accent)}
