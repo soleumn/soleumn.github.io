@@ -425,6 +425,126 @@
     });
   }
 
+  /* ---------- explicações de palavras (tooltip) que nunca ficam cortadas ---------- */
+  /*TEST-START*/
+  function ttPosition(r, bw, bh, vw, vh) {
+    var M = 12, left = r.left + r.width / 2 - bw / 2;
+    left = Math.max(M, Math.min(left, vw - bw - M));
+    var above = r.top - bh - 12 >= 8;
+    var top = above ? r.top - bh - 12 : r.bottom + 12;
+    top = Math.max(8, Math.min(top, vh - bh - 8));
+    var ax = Math.max(14, Math.min(r.left + r.width / 2 - left, bw - 14));
+    return { left: left, top: top, above: above, ax: ax };
+  }
+  /*TEST-END*/
+  function initTooltips() {
+    root.classList.add('tt-js');
+    var bubble = el('div', 'tt-bubble'), arrow = el('i', 'tt-arrow'), body = el('div', 'tt-body');
+    bubble.id = 'ttBubble';
+    bubble.setAttribute('role', 'tooltip');
+    bubble.hidden = true;
+    bubble.appendChild(arrow);
+    bubble.appendChild(body);
+    document.body.appendChild(bubble);
+    var cur = null, showT = 0, hideT = 0, lastPT = 'mouse', lastX = 0, lastY = 0, raf = 0;
+
+    function mark() { $$('.tooltip-container').forEach(function (c) { if (!c.hasAttribute('tabindex')) c.tabIndex = 0; }); }
+    function srcOf(a) {
+      for (var i = 0; i < a.children.length; i++) if (a.children[i].classList.contains('tooltip-text')) return a.children[i];
+      return null;
+    }
+    /* se a palavra quebra em duas linhas, usa a linha onde está o mouse/toque */
+    function pickRect(a) {
+      var rs = a.getClientRects();
+      if (!rs.length) return a.getBoundingClientRect();
+      for (var i = 0; i < rs.length; i++) {
+        var q = rs[i];
+        if (lastX >= q.left - 2 && lastX <= q.right + 2 && lastY >= q.top - 2 && lastY <= q.bottom + 2) return q;
+      }
+      return rs[0];
+    }
+    function place() {
+      if (!cur) return;
+      var r = pickRect(cur), vw = document.documentElement.clientWidth, vh = window.innerHeight;
+      if (r.bottom < 0 || r.top > vh) { hide(); return; }
+      bubble.style.maxWidth = Math.min(320, vw - 24) + 'px';
+      var p = ttPosition(r, bubble.offsetWidth, bubble.offsetHeight, vw, vh);
+      bubble.style.left = p.left + 'px';
+      bubble.style.top = p.top + 'px';
+      bubble.style.setProperty('--ax', p.ax + 'px');
+      bubble.classList.toggle('tt-below', !p.above);
+    }
+    function show(a) {
+      var src = srcOf(a);
+      if (!src) return;
+      clearTimeout(hideT);
+      if (cur && cur !== a) cur.removeAttribute('aria-describedby');
+      cur = a;
+      body.textContent = '';
+      Array.prototype.forEach.call(src.childNodes, function (n) { body.appendChild(n.cloneNode(true)); });
+      bubble.classList.toggle('tt-wiki', !!(a.closest && a.closest('.wiki')));
+      bubble.hidden = false;
+      a.setAttribute('aria-describedby', 'ttBubble');
+      place();
+      requestAnimationFrame(function () { if (cur) bubble.classList.add('show'); });
+    }
+    function hide() {
+      clearTimeout(showT);
+      clearTimeout(hideT);
+      if (!cur) return;
+      cur.removeAttribute('aria-describedby');
+      cur = null;
+      bubble.classList.remove('show');
+      bubble.hidden = true;
+    }
+    function again() {
+      if (!cur || raf) return;
+      raf = requestAnimationFrame(function () { raf = 0; place(); });
+    }
+
+    /* mouse: passar por cima · toque: toca para abrir/fechar · teclado: Tab */
+    document.addEventListener('pointerdown', function (e) { lastPT = e.pointerType || 'mouse'; lastX = e.clientX; lastY = e.clientY; }, true);
+    document.addEventListener('pointerover', function (e) {
+      if (e.pointerType === 'touch') return;
+      var a = e.target.closest && e.target.closest('.tooltip-container');
+      if (!a) return;
+      lastX = e.clientX; lastY = e.clientY;
+      clearTimeout(hideT);
+      if (a === cur) return;
+      clearTimeout(showT);
+      showT = setTimeout(function () { show(a); }, 70);
+    });
+    document.addEventListener('pointerout', function (e) {
+      if (e.pointerType === 'touch') return;
+      var a = e.target.closest && e.target.closest('.tooltip-container');
+      if (!a || (e.relatedTarget && a.contains(e.relatedTarget))) return;
+      clearTimeout(showT);
+      hideT = setTimeout(function () { if (cur === a) hide(); }, 90);
+    });
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest && e.target.closest('.tooltip-container');
+      if (a) {
+        if (lastPT !== 'touch') return;
+        lastX = e.clientX; lastY = e.clientY;
+        if (cur === a) hide(); else show(a);
+        return;
+      }
+      if (cur) hide();
+    });
+    document.addEventListener('focusin', function (e) {
+      var a = e.target.closest && e.target.closest('.tooltip-container');
+      if (a && lastPT !== 'touch') show(a);
+    });
+    document.addEventListener('focusout', function (e) {
+      var a = e.target.closest && e.target.closest('.tooltip-container');
+      if (a && cur === a) hide();
+    });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') hide(); });
+    window.addEventListener('scroll', again, { passive: true });
+    window.addEventListener('resize', again);
+    mark();
+  }
+
   /* ---------- início ---------- */
   OPTS.forEach(function (o) { root.dataset[o.key] = cur(o); });
   var modalBody = $('#formatModal .format-modal-body');
@@ -435,4 +555,5 @@
   initAnnounce();
   initToTop();
   initKeys2();
+  initTooltips();
 })();
