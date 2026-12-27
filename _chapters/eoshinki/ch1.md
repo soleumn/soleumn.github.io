@@ -13,11 +13,11 @@ characters:
     description: "???."
 terms:
   - name: "Archive world/game"
-    description: "Pixel-art indie games made by the "Creator"."
+    description: "Pixel-art indie games made by the 'Creator'."
   - name: "Roasted Chestnut"
     description: "Han Goyo's nickname."
   - name: "&lt;<Happy Smile Factory&gt;"
-    description: "A game made by the "Creator"."
+    description: "A game made by the 'Creator'."
 ---
 <br>
 
