@@ -1,5 +1,6 @@
 ---
 title: "Chapter 1"
+categories: eoshinki
 capitulo: 1
 characters:
   - name: "Han Goyo"
