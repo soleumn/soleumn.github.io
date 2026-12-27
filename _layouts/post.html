@@ -45,10 +45,11 @@ layout: default
   </div>
 
   <div class="nav-group right-group">
-    <button class="btn-nav reference-trigger" type="button" data-action="toggle-reference" aria-expanded="false" aria-controls="referencePanel" title="Story reference">Reference</button>
     <button class="btn-formatting" data-action="toggle-format">Formatting</button>
   </div>
 </nav>
+
+<button class="reference-launch" id="referenceTrigger" type="button" data-action="toggle-reference" aria-expanded="false" aria-controls="referencePanel" aria-label="Open story reference" title="Open story reference"><span aria-hidden="true">‹</span></button>
 
 {% assign current_chapter = page.capitulo | default: 0 | plus: 0 %}
 <aside class="reference-panel" id="referencePanel" hidden aria-labelledby="referenceTitle">
@@ -64,14 +65,22 @@ layout: default
     {% assign character_count = 0 %}
     {% for chapter in caps %}
       {% assign unlock_chapter = chapter.capitulo | default: 0 | plus: 0 %}
-      {% if unlock_chapter > 0 and unlock_chapter < current_chapter and chapter.characters %}
-        {% for person in chapter.characters %}
-          {% assign character_count = character_count | plus: 1 %}
-          <article class="reference-card reference-character">
-            {% if person.image %}<img src="{{ person.image | relative_url }}" alt="" loading="lazy">{% endif %}
-            <div><h3>{{ person.name | escape }}</h3><p>{{ person.description | escape }}</p></div>
-          </article>
-        {% endfor %}
+      {% if unlock_chapter > 0 %}
+        {% if unlock_chapter <= current_chapter %}
+          {% if chapter.characters != blank %}
+            <div class="reference-chapter-notes" data-reference-key="{{ slug }}-{{ unlock_chapter }}" hidden>
+              {% for person in chapter.characters %}
+                {% if person.name != blank and person.description != blank %}
+                  {% assign character_count = character_count | plus: 1 %}
+                  <article class="reference-card reference-character">
+                    {% if person.image %}<img src="{{ person.image | relative_url }}" alt="" loading="lazy">{% endif %}
+                    <div><h3>{{ person.name | escape }}</h3><p>{{ person.description | escape }}</p></div>
+                  </article>
+                {% endif %}
+              {% endfor %}
+            </div>
+          {% endif %}
+        {% endif %}
       {% endif %}
     {% endfor %}
     {% if character_count == 0 %}<p class="reference-empty">No character notes have been added up to this chapter.</p>{% endif %}
@@ -80,15 +89,27 @@ layout: default
     {% assign term_count = 0 %}
     {% for chapter in caps %}
       {% assign unlock_chapter = chapter.capitulo | default: 0 | plus: 0 %}
-      {% if unlock_chapter > 0 and unlock_chapter < current_chapter and chapter.terms %}
-        {% for term in chapter.terms %}
-          {% assign term_count = term_count | plus: 1 %}
-          <article class="reference-card reference-term"><h3>{{ term.name | escape }}</h3><p>{{ term.description | escape }}</p></article>
-        {% endfor %}
+      {% if unlock_chapter > 0 %}
+        {% if unlock_chapter <= current_chapter %}
+          {% if chapter.terms != blank %}
+            <div class="reference-chapter-notes" data-reference-key="{{ slug }}-{{ unlock_chapter }}" hidden>
+            {% for term in chapter.terms %}
+              {% if term.name != blank and term.description != blank %}
+                {% assign term_count = term_count | plus: 1 %}
+                <article class="reference-card reference-term"><h3>{{ term.name | escape }}</h3><p>{{ term.description | escape }}</p></article>
+              {% endif %}
+            {% endfor %}
+            </div>
+          {% endif %}
+        {% endif %}
       {% endif %}
     {% endfor %}
     {% if term_count == 0 %}<p class="reference-empty">No story terms have been added up to this chapter.</p>{% endif %}
   </section>
+  <div class="reference-complete">
+    <p id="referenceCompleteStatus">Current-chapter notes stay hidden until you finish reading.</p>
+    <button type="button" class="reference-mark-read" data-reference-mark-read data-reference-key="{{ slug }}-{{ current_chapter }}">I finished this chapter</button>
+  </div>
 </aside>
 
 <div id="formatModal" class="format-modal">
