@@ -20,7 +20,7 @@
   var REPO = 'soleumn/soleumn.github.io';
   var TOKEN_KEY = 'gh_editor_token';
   var MINE_KEY = 'ed_my_presets';
-  var HINT = 'Linha em branco = novo parágrafo · *itálico* · **negrito**';
+  var HINT = 'Draft autosaves on this device. Use Preview to review; Publish to GitHub makes it public.';
 
   /* =========================================================
      LISTA DE PRESETS  ← É AQUI QUE VOCÊ ADICIONA/ALTERA OS SEUS
@@ -311,7 +311,7 @@
       '<div class="ed-bar">' +
         '<button type="button" class="ed-btn" id="edClose" aria-label="Fechar">✕</button>' +
         '<span class="ed-title" id="edTitle"></span>' +
-        '<button type="button" class="ed-btn ed-save" id="edSave">Save</button>' +
+        '<button type="button" class="ed-btn ed-save" id="edSave">Publish to GitHub</button>' +
       '</div>' +
       '<div class="ed-meta" id="edMeta" hidden></div>' +
       '<div class="ed-tools">' +
@@ -319,6 +319,8 @@
         '<button type="button" class="ed-btn" id="edItalic" title="Itálico"><i>I</i></button>' +
         '<button type="button" class="ed-btn" id="edPre">✦ Presets</button>' +
         '<button type="button" class="ed-btn" id="edPv" title="Mostrar ou esconder a pré-visualização">👁 Prévia</button>' +
+        '<button type="button" class="ed-btn" id="edDraft" title="Save a private draft in this browser">💾 Save draft here</button>' +
+        '<button type="button" class="ed-btn" id="edDownload" title="Download the current draft as a Markdown file">↓ Download .md</button>' +
         '<button type="button" class="ed-btn" id="edFix" title="Arruma os parágrafos (selecione um trecho, ou vale para o texto todo)">¶ Arrumar</button>' +
         '<button type="button" class="ed-btn" id="edFindBtn" title="Achar e substituir">🔍</button>' +
         '<button type="button" class="ed-btn" id="edImgBtn" title="Enviar uma imagem e inserir no texto">📷</button>' +
@@ -351,12 +353,12 @@
 
     /* clicar nos botões não tira a seleção do texto */
     p.addEventListener('mousedown', function (e) { if (e.target.closest('button')) e.preventDefault(); });
-    /* não deixa as setas ← → do teclado trocarem de capítulo enquanto você edita; Ctrl+S salva */
+    /* não deixa setas ← → trocarem de capítulo; Ctrl+S guarda rascunho local */
     p.addEventListener('keydown', function (e) {
       e.stopPropagation();
       if (e.ctrlKey || e.metaKey) {
         var k = e.key.toLowerCase();
-        if (k === 's') { e.preventDefault(); doSave(); }
+        if (k === 's') { e.preventDefault(); saveDraftHere(); }
         else if (k === 'b' && e.target.id === 'edText') { e.preventDefault(); wrapSel('**'); }
         else if (k === 'i' && e.target.id === 'edText') { e.preventDefault(); wrapSel('*'); }
       }
@@ -364,6 +366,8 @@
 
     $('#edClose').addEventListener('click', function () { closePanel(); });
     $('#edSave').addEventListener('click', doSave);
+    $('#edDraft').addEventListener('click', saveDraftHere);
+    $('#edDownload').addEventListener('click', downloadDraft);
     $('#edBold').addEventListener('click', function () { wrapSel('**'); });
     $('#edItalic').addEventListener('click', function () { wrapSel('*'); });
     $('#edFix').addEventListener('click', fixParagraphs);
@@ -384,7 +388,11 @@
     $('#edPv').addEventListener('click', function () { setPreview(!p.classList.contains('pv')); });
     $('#edPreview').addEventListener('click', function (e) { if (e.target.closest('a')) e.preventDefault(); });
     ta.addEventListener('scroll', syncPv);
-    p.addEventListener('input', function (e) { if (/^(mfTitle|mfSub|edHead)$/.test(e.target.id)) schedulePreview(); });
+    p.addEventListener('input', function (e) {
+      if (/^(mfTitle|mfSub|mfNum|edHead)$/.test(e.target.id)) schedulePreview();
+      if (ed.mode === 'newchapter' && ed.draftMetaKey && /^(mfTitle|mfSub|mfNum)$/.test(e.target.id)) saveNewChapterMeta();
+      if (ed.mode === 'edit' && ed.headDraftKey && e.target.id === 'edHead') store.set(ed.headDraftKey, e.target.value);
+    });
     $('#edNext').addEventListener('click', findNext);
     $('#edAll').addEventListener('click', replaceAll);
   }
@@ -392,12 +400,15 @@
   /* Prepara o painel para um tipo de edição. mode: edit | raw | newchapter | newstory */
   function setup(mode, cfg) {
     buildPanel();
-    ed = { mode: mode, path: cfg.path || '', draftKey: cfg.draftKey || '', original: '', head: '', sha: '' };
+    ed = { mode: mode, path: cfg.path || '', draftKey: cfg.draftKey || '', headDraftKey: cfg.path ? 'draft_head_' + cfg.path : '', draftMetaKey: cfg.draftKey ? 'draft_meta_' + cfg.draftKey : '', original: '', head: '', sha: '' };
     $('#edTitle').textContent = cfg.title;
+    $('#edSave').textContent = mode === 'raw' || mode === 'edit' ? 'Publish to GitHub' : 'Publish to GitHub';
     var meta = $('#edMeta');
     meta.innerHTML = cfg.metaHtml || '';
     meta.hidden = !cfg.metaHtml;
     $('#edHeadBtn').hidden = mode !== 'edit';
+    $('#edDraft').hidden = !cfg.draftKey;
+    $('#edDownload').hidden = mode === 'newstory';
     $('#edHeadWrap').hidden = true;
     $('#edPre').hidden = mode === 'raw';
     $('#edDrawer').hidden = true;
@@ -428,6 +439,44 @@
     else if (ed.mode === 'newstory') saveNewStory();
   }
 
+  function saveDraftHere() {
+    if (!ed.draftKey) { setStatus('This editor has no local draft key.'); return; }
+    var ta = $('#edText');
+    store.set(ed.draftKey, ta.value);
+    if (ed.mode === 'edit' && ed.headDraftKey) store.set(ed.headDraftKey, $('#edHead').value);
+    if (ed.mode === 'newchapter') saveNewChapterMeta();
+    setStatus('Draft saved on this device only. It is not public until you choose Publish to GitHub.');
+    toast('Draft saved on this device ✓', 2600);
+  }
+
+  function saveNewChapterMeta() {
+    if (!ed.draftMetaKey) return;
+    store.set(ed.draftMetaKey, JSON.stringify({ num: $('#mfNum').value, title: $('#mfTitle').value, sub: $('#mfSub').value }));
+  }
+
+  function downloadDraft() {
+    var ta = $('#edText'), content = ta.value, name = 'chapter-draft.md';
+    if (ed.mode === 'edit') {
+      var head = normalizeHead($('#edHead').value);
+      if (head === null) { $('#edHeadWrap').hidden = false; setStatus('Fix the chapter header before downloading.'); return; }
+      content = head + content;
+      name = (ed.path.split('/').pop() || name).replace(/[^a-z0-9._-]/gi, '-');
+    } else if (ed.mode === 'newchapter') {
+      var n = parseInt($('#mfNum').value, 10), title = $('#mfTitle').value.trim(), sub = $('#mfSub').value.trim();
+      if (isNaN(n) || !title) { setStatus('Add the chapter number and title before downloading.'); return; }
+      content = '---\ntitle: ' + JSON.stringify(title) + '\n' + (sub ? 'subtitle: ' + JSON.stringify(sub) + '\n' : '') + 'capitulo: ' + n + '\n---\n\n' + content;
+      name = fileName(n);
+    } else if (ed.mode === 'raw') {
+      content = ed.head + content;
+      name = (ed.path.split('/').pop() || 'story-draft.md').replace(/[^a-z0-9._-]/gi, '-');
+    }
+    var blob = new Blob([content], { type: 'text/markdown;charset=utf-8' });
+    var link = document.createElement('a'), url = URL.createObjectURL(blob);
+    link.href = url; link.download = name; document.body.appendChild(link); link.click(); link.remove();
+    setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+    setStatus('Downloaded locally. The file has not been published.');
+  }
+
   /* =========================================================
      FERRAMENTAS DE TEXTO
      ========================================================= */
@@ -451,6 +500,7 @@
     var inp = $('#edImgFile'), file = inp.files[0], ta = $('#edText');
     inp.value = '';
     if (!file || !ta || ta.disabled) return;
+    if (!confirm('This uploads the image to the public GitHub repository immediately, even if your chapter is still a local draft. Continue?')) return;
     if (file.size > 8 * 1024 * 1024) { setStatus('Imagem muito grande (máximo ~8 MB). Reduza e tente de novo.'); return; }
     var r = $('#reader-root'), slug = (r && r.dataset.slug) || 'misc';
     var base = file.name.replace(/\.[^.]+$/, '');
@@ -770,7 +820,13 @@
       ed.original = body;
       $('#edHead').value = ed.head;
       var draft = store.get(ed.draftKey, '');
-      if (draft && draft !== body && confirm('Há um rascunho não salvo neste aparelho. Recuperar?')) body = draft;
+      var draftHead = ed.headDraftKey ? store.get(ed.headDraftKey, '') : '';
+      if ((draft && draft !== body) || (draftHead && draftHead !== ed.head)) {
+        if (confirm('A local draft on this device is different from GitHub. Recover it?')) {
+          if (draft) body = draft;
+          if (draftHead) $('#edHead').value = draftHead;
+        }
+      }
       ta.value = body; ta.disabled = false; $('#edSave').disabled = false;
       setStatus(HINT);
       updateCount();
@@ -816,6 +872,7 @@
         .then(function () { return base; });
     }).then(function (base) {
       store.del(key);
+      if (ed.headDraftKey) store.del(ed.headDraftKey);
       closePanel(true);
       waitForChange(url, base);
     }).catch(function (e) { btn.disabled = false; setStatus(errMsg(e)); });
@@ -883,6 +940,15 @@
       ed.info = info;
       $('#mfNum').value = info.num;
       $('#mfTitle').value = info.title;
+      try {
+        var savedMeta = JSON.parse(store.get(ed.draftMetaKey, 'null'));
+        if (savedMeta) {
+          $('#mfNum').value = savedMeta.num || info.num;
+          $('#mfTitle').value = savedMeta.title || info.title;
+          $('#mfSub').value = savedMeta.sub || '';
+          setStatus('Local draft recovered ✓');
+        }
+      } catch (e) {}
       $('#mfNum').addEventListener('input', updateFileLabel);
       updateFileLabel();
       var d = store.get(ed.draftKey, '');
@@ -910,6 +976,7 @@
     setStatus('Salvando…');
     api('PUT', path, { message: 'Add ' + title + ' (via site)', content: utf8ToB64(fm + body + '\n') }).then(function () {
       store.del(key);
+      if (ed.draftMetaKey) store.del(ed.draftMetaKey);
       var url = '/' + slug + '/' + name.replace(/\.md$/i, '') + '/';
       closePanel(true);
       toast('Capítulo salvo ✓ Publicando… você será levada até ele sozinha.', 0);

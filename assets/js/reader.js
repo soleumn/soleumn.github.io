@@ -186,6 +186,21 @@
   /* ---------- cliques (data-action) ---------- */
   var actions = {
     'toggle-format': function () { var m = $('#formatModal'); if (m) m.classList.toggle('active'); },
+    'toggle-reference': function (button) {
+      var panel = $('#referencePanel');
+      if (!panel) return;
+      var opening = panel.hidden;
+      panel.hidden = !opening;
+      var trigger = $('.reference-trigger');
+      if (trigger) trigger.setAttribute('aria-expanded', opening ? 'true' : 'false');
+      if (opening) {
+        document.body.classList.add('reference-open');
+        var close = $('.reference-close', panel); if (close) close.focus();
+      } else {
+        document.body.classList.remove('reference-open');
+        if (trigger) trigger.focus();
+      }
+    },
     'size-down': function () { setSize(-0.1); },
     'size-up': function () { setSize(0.1); },
     'cycle-font': function () { state.font = nextKey(FONTS, state.font); store.set('reader_font_family', state.font); apply(); },
@@ -206,8 +221,30 @@
     apply();
   }
   document.addEventListener('click', function (e) {
+    var tab = e.target.closest('[data-reference-tab]');
+    if (tab) {
+      var name = tab.dataset.referenceTab;
+      Array.prototype.forEach.call(document.querySelectorAll('[data-reference-tab]'), function (item) {
+        var selected = item === tab;
+        item.classList.toggle('is-active', selected);
+        item.setAttribute('aria-selected', selected ? 'true' : 'false');
+      });
+      ['characters', 'terms'].forEach(function (key) {
+        var panel = $('#' + key + 'Panel'); if (panel) panel.hidden = key !== name;
+      });
+      return;
+    }
     var el = e.target.closest('[data-action]');
     if (el && actions[el.dataset.action]) actions[el.dataset.action](el);
+  });
+
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && $('#referencePanel') && !$('#referencePanel').hidden) {
+      var trigger = $('.reference-trigger');
+      $('#referencePanel').hidden = true;
+      document.body.classList.remove('reference-open');
+      if (trigger) { trigger.setAttribute('aria-expanded', 'false'); trigger.focus(); }
+    }
   });
 
   window.addEventListener('message', function (e) {
