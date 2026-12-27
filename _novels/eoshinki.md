@@ -7,7 +7,7 @@ tagline: ""
 author: 강토공/Kang To-gong
 status: Ongoing
 chapter_auto: true
-announcement: "I'll return after christmas! ty for the patience ♡"
+announcement: "I'll return with the posts soon! ty for the patience ♡"
 announcement_icon: "❗"  
 order: 1                      # ordem na home (1 aparece primeiro)
 
