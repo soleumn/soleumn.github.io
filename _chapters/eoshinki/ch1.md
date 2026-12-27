@@ -10,13 +10,13 @@ characters:
     description: "Han Goyo's favorite M-Tuber/streamer, and the creator of the Archive world and its games."
   - name: "Mo Haein"
     image: "/assets/eoshinki/characters/mohaein.webp"
-    description: "???."
+    description: "???"
 terms:
   - name: "Archive world/game"
     description: "Pixel-art indie games made by the 'Creator'."
   - name: "Roasted Chestnut"
     description: "Han Goyo's nickname."
-  - name: "&lt;<Happy Smile Factory&gt;"
+  - name: "<Happy Smile Factory>"
     description: "A game made by the 'Creator'."
 ---
 <br>
