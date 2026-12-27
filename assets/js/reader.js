@@ -79,39 +79,6 @@
     } else { loadGiscus(); }
   }
 
-  function initReference() {
-    var panel = $('#referencePanel'), button = $('[data-reference-mark-read]'), status = $('#referenceCompleteStatus');
-    if (!panel || !button) return;
-    var chapters = Array.prototype.slice.call(panel.querySelectorAll('.reference-chapter-notes'));
-    chapters.forEach(function (section) {
-      if (section.children.length && store.get('reference_read_' + section.dataset.referenceKey, '') === '1') section.hidden = false;
-    });
-    var currentKey = button.dataset.referenceKey;
-    var current = chapters.filter(function (section) { return section.dataset.referenceKey === currentKey; });
-    var hasCurrentNotes = current.some(function (section) { return section.children.length > 0; });
-    var hasAnyNotes = chapters.some(function (section) { return section.children.length > 0; });
-    if (!hasCurrentNotes) {
-      button.hidden = true;
-      if (status) {
-        status.hidden = !hasAnyNotes;
-        status.textContent = hasAnyNotes ? 'Notes stay hidden until you mark their reveal chapter as finished.' : '';
-      }
-      return;
-    }
-    if (status) status.textContent = 'Finish the reveal chapter to unlock its notes. Earlier chapters must be marked finished too.';
-    function reveal() {
-      current.forEach(function (section) { section.hidden = false; });
-      button.hidden = true;
-      if (status) status.textContent = 'Notes from this chapter are now available.';
-    }
-    var key = 'reference_read_' + currentKey;
-    if (store.get(key, '') === '1') reveal();
-    button.addEventListener('click', function () {
-      store.set(key, '1');
-      reveal();
-    });
-  }
-
   /* ---------- fontes especiais: só baixa as que o capítulo usa ---------- */
   var SPECIAL = [
     ['f-special', 'Special Elite'], ['f-syne', 'Syne Mono'], ['f-xanh', 'Xanh Mono'],
@@ -634,7 +601,7 @@
   /* ---------- início ---------- */
   apply();
   var rootEl = $('#reader-root');
-  if (rootEl && rootEl.dataset.kind === 'chapter') { saveProgress(rootEl); loadSpecialFonts(); initShake(); initScroll(); initKeys(); initComments(); initReference(); }
+  if (rootEl && rootEl.dataset.kind === 'chapter') { saveProgress(rootEl); loadSpecialFonts(); initShake(); initScroll(); initKeys(); initComments(); }
   if (rootEl && rootEl.dataset.kind === 'novel') { initContinueButton(rootEl); initChapterSearch(); initFollow(rootEl); }
   initHomeBadges();
   window.addEventListener('load', initSynopsis);
