@@ -45,9 +45,51 @@ layout: default
   </div>
 
   <div class="nav-group right-group">
+    <button class="btn-nav reference-trigger" type="button" data-action="toggle-reference" aria-expanded="false" aria-controls="referencePanel" title="Story reference">Reference</button>
     <button class="btn-formatting" data-action="toggle-format">Formatting</button>
   </div>
 </nav>
+
+{% assign current_chapter = page.capitulo | default: 0 | plus: 0 %}
+<aside class="reference-panel" id="referencePanel" hidden aria-labelledby="referenceTitle">
+  <div class="reference-panel-head">
+    <div><p class="reference-eyebrow">Keep your place in the story</p><h2 id="referenceTitle">Story reference</h2></div>
+    <button class="reference-close" type="button" data-action="toggle-reference" aria-label="Close story reference">×</button>
+  </div>
+  <div class="reference-tabs" role="tablist" aria-label="Reference type">
+    <button type="button" class="reference-tab is-active" id="charactersTab" role="tab" aria-selected="true" aria-controls="charactersPanel" data-reference-tab="characters">Characters</button>
+    <button type="button" class="reference-tab" id="termsTab" role="tab" aria-selected="false" aria-controls="termsPanel" data-reference-tab="terms">Terms</button>
+  </div>
+  <section class="reference-list" id="charactersPanel" role="tabpanel" aria-labelledby="charactersTab">
+    {% assign character_count = 0 %}
+    {% for chapter in caps %}
+      {% assign unlock_chapter = chapter.capitulo | default: 0 | plus: 0 %}
+      {% if unlock_chapter > 0 and unlock_chapter < current_chapter and chapter.characters %}
+        {% for person in chapter.characters %}
+          {% assign character_count = character_count | plus: 1 %}
+          <article class="reference-card reference-character">
+            {% if person.image %}<img src="{{ person.image | relative_url }}" alt="" loading="lazy">{% endif %}
+            <div><h3>{{ person.name | escape }}</h3><p>{{ person.description | escape }}</p></div>
+          </article>
+        {% endfor %}
+      {% endif %}
+    {% endfor %}
+    {% if character_count == 0 %}<p class="reference-empty">No character notes have been added up to this chapter.</p>{% endif %}
+  </section>
+  <section class="reference-list" id="termsPanel" role="tabpanel" aria-labelledby="termsTab" hidden>
+    {% assign term_count = 0 %}
+    {% for chapter in caps %}
+      {% assign unlock_chapter = chapter.capitulo | default: 0 | plus: 0 %}
+      {% if unlock_chapter > 0 and unlock_chapter < current_chapter and chapter.terms %}
+        {% for term in chapter.terms %}
+          {% assign term_count = term_count | plus: 1 %}
+          <article class="reference-card reference-term"><h3>{{ term.name | escape }}</h3><p>{{ term.description | escape }}</p></article>
+        {% endfor %}
+      {% endif %}
+    {% endfor %}
+    {% if term_count == 0 %}<p class="reference-empty">No story terms have been added up to this chapter.</p>{% endif %}
+  </section>
+</aside>
 
 <div id="formatModal" class="format-modal">
   <div class="format-modal-header">
@@ -97,7 +139,8 @@ layout: default
 </div>
 
 <section class="comments">
-  <h3>🗨 Comments</h3>
+  <h2>Comments</h2>
+  <p class="comments-intro">Share your thoughts with the community.</p>
   <div class="giscus"></div>
 </section>
 
