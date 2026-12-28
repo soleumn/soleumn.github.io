@@ -312,7 +312,8 @@ body.layout-post .post-content img { max-width: 100%; height: auto; }
 body.reference-open { overflow: hidden; }
 
 @media (max-width: 700px) {
-  body:not(.layout-post) .wrapper,body.layout-post .wrapper { width: min(100% - 24px, 46rem); }
+  body:not(.layout-post) .wrapper { width: min(100% - 24px, 46rem); }
+  body.layout-post .wrapper { width: 100%; padding-left: 16px; padding-right: 16px; }
   body.layout-post .reader-navbar { flex-wrap: nowrap; justify-content: space-between; gap: 3px; padding-inline: 5px; }
   body.layout-post .reader-navbar .nav-group { flex: 0 1 auto; gap: 3px; }
   body.layout-post .reader-navbar .left-group { flex-shrink: 0; }
