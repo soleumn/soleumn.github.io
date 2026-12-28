@@ -6,6 +6,7 @@ layout: default
 {% assign prefix = "_chapters/" | append: slug | append: "/" %}
 {% assign caps = site.chapters | where_exp: "p", "p.path contains prefix" | sort: "capitulo" %}
 {% assign novel = site.novels | where: "slug", slug | first %}
+{% assign reference = site.data.references[slug] | default: novel %}
 {% assign novel_url = novel.url | default: "/" %}
 
 {% for c in caps %}
@@ -63,7 +64,7 @@ layout: default
   </div>
   <section class="reference-list" id="charactersPanel" role="tabpanel" aria-labelledby="charactersTab">
     {% assign character_count = 0 %}
-    {% for person in novel.characters %}
+    {% for person in reference.characters %}
       {% assign unlock_chapter = person.chapter | default: 0 | plus: 0 %}
       {% if unlock_chapter > 0 %}
         {% if unlock_chapter <= current_chapter %}
@@ -81,7 +82,7 @@ layout: default
   </section>
   <section class="reference-list" id="termsPanel" role="tabpanel" aria-labelledby="termsTab" hidden>
     {% assign term_count = 0 %}
-    {% for term in novel.terms %}
+    {% for term in reference.terms %}
       {% assign unlock_chapter = term.chapter | default: 0 | plus: 0 %}
       {% if unlock_chapter > 0 %}
         {% if unlock_chapter <= current_chapter %}
