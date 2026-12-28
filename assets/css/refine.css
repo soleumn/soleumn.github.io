@@ -328,7 +328,6 @@ body.reference-open { overflow: hidden; }
   body.layout-post .reference-launch { width: 34px; height: 52px; }
   body.layout-post .reference-character { flex-direction: row; }
   body.layout-post .reference-character img { width: clamp(96px, 30vw, 132px); height: clamp(130px, 38vw, 170px); flex: 0 0 clamp(96px, 30vw, 132px); object-position: center top; }
-  body:not(.layout-post) .stories-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); }
 }
 @media (max-width: 360px) {
   body.layout-post .reader-navbar .btn-icon { flex-basis: 30px; min-width: 30px; }
