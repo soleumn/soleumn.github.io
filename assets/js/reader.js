@@ -195,7 +195,6 @@
       if (trigger) {
         trigger.setAttribute('aria-expanded', opening ? 'true' : 'false');
         trigger.setAttribute('aria-label', opening ? 'Close story reference' : 'Open story reference');
-        var arrow = $('span', trigger); if (arrow) arrow.textContent = opening ? '›' : '‹';
       }
       if (opening) {
         document.body.classList.add('reference-open');
