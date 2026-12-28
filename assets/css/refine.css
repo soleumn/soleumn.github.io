@@ -280,12 +280,13 @@ body.layout-post .post-content { max-width: 100%; overflow-wrap: anywhere; }
 body.layout-post .post-content img { max-width: 100%; height: auto; }
 .reference-launch {
   position: fixed; z-index: 1650; top: 50%; right: 0; transform: translateY(-50%);
-  display: grid; place-items: center; box-sizing: border-box; width: 38px; height: 58px; padding: 0;
+  display: grid; place-items: center; box-sizing: border-box; width: 46px; height: 46px; padding: 0;
   color: var(--texto-principal); background: var(--bg-card); border: 1px solid var(--borda-suave);
-  border-right: 0; border-radius: 13px 0 0 13px; box-shadow: 0 5px 18px rgba(0,0,0,.18);
-  font: 500 2rem/1 'Literata', Georgia, serif; cursor: pointer;
+  border-right: 0; border-radius: 12px 0 0 12px; box-shadow: 0 5px 18px rgba(0,0,0,.18);
+  font: 500 1.7rem/1 'Literata', Georgia, serif; cursor: pointer;
 }
 .reference-launch:hover { color: var(--detalhe-accent); }
+.reference-launch span { display: grid; place-items: center; width: 1em; height: 1em; line-height: 1; }
 .reference-launch:focus-visible { outline-offset: -4px !important; }
 .reference-panel[hidden] { display: none; }
 .reference-panel {
@@ -327,7 +328,7 @@ body.reference-open .reference-launch { visibility: hidden; }
   body.layout-post .reader-navbar .btn-heart { width: 34px; min-width: 34px; padding: 4px; }
   body.layout-post .reader-navbar .btn-formatting { min-height: 38px; padding: 5px 7px; font-size: .72rem; }
   body.layout-post .reference-panel { inset: auto 0 0; width: auto; max-height: min(82vh, 760px); border: 1px solid var(--borda-suave); border-radius: 18px 18px 0 0; box-shadow: 0 -18px 48px rgba(0,0,0,.22); }
-  body.layout-post .reference-launch { width: 34px; height: 52px; }
+  body.layout-post .reference-launch { width: 42px; height: 42px; }
   body.layout-post .reference-character { flex-direction: row; }
   body.layout-post .reference-character img { width: clamp(96px, 30vw, 132px); height: clamp(130px, 38vw, 170px); flex: 0 0 clamp(96px, 30vw, 132px); object-position: center top; }
 }
@@ -337,6 +338,11 @@ body.layout-post .post-content { box-sizing: border-box; width: 100%; margin-inl
 html[data-width="narrow"] body.layout-post .post-content { max-width: 38rem; }
 html[data-width="normal"] body.layout-post .post-content { max-width: 46rem; }
 html[data-width="wide"] body.layout-post .post-content { max-width: 68rem; }
+@media (max-width: 700px) {
+  html[data-width="narrow"] body.layout-post .post-content { width: 84%; }
+  html[data-width="normal"] body.layout-post .post-content { width: 92%; }
+  html[data-width="wide"] body.layout-post .post-content { width: 100%; }
+}
 
 @media (max-width: 360px) {
   body.layout-post .reader-navbar .btn-icon { flex-basis: 30px; min-width: 30px; }
