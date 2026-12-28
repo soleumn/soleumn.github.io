@@ -52,6 +52,9 @@
   ];
   function cur(o) { var v = get('reader_' + o.key, o.def); return o.vals.indexOf(v) > -1 ? v : o.def; }
 
+  /* Aplica as preferências salvas também antes de abrir o menu. */
+  OPTS.forEach(function (o) { root.dataset[o.key] = cur(o); });
+
   function buildReaderRows(body) {
     /* o "Line Spacing" que já existia muda só o espaço ENTRE parágrafos: renomeia para ficar claro */
     var sp = $('#btnSpacing');
