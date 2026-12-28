@@ -281,13 +281,13 @@ body.layout-post .post-content img { max-width: 100%; height: auto; }
 .reference-launch {
   position: fixed; z-index: 1650; top: 50vh; right: 0; transform: translate3d(0, -50%, 0);
   display: grid; place-items: center; box-sizing: border-box; width: 46px; height: 46px; padding: 0;
-  color: var(--texto-principal); background: var(--bg-card); border: 1px solid var(--borda-suave);
+  color: var(--detalhe-accent); background: var(--bg-card); border: 1px solid var(--borda-suave);
   border-right: 0; border-radius: 12px 0 0 12px; box-shadow: 0 5px 18px rgba(0,0,0,.18);
   font: 500 1.7rem/1 'Literata', Georgia, serif; cursor: pointer;
 }
-.reference-launch:hover { color: var(--detalhe-accent); }
+.reference-launch:hover { color: var(--detalhe-hover); }
 .reference-launch svg { display: block; width: 22px; height: 22px; overflow: visible; }
-.reference-launch path { fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.reference-launch path { fill: none; stroke: var(--detalhe-accent); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
 .reference-launch[aria-expanded="true"] svg { transform: rotate(180deg); }
 .reference-launch:focus-visible { outline-offset: -4px !important; }
 .reference-panel[hidden] { display: none; }
