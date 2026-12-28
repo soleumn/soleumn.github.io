@@ -9,28 +9,6 @@ status: Ongoing
 chapter_auto: true
 announcement: "I'll return with the posts soon! ty for the patience ♡"
 announcement_icon: "❗"
-characters:
-  - name: "Han Goyo"
-    chapter: 1
-    image: "/assets/eoshinki/characters/hangoyo.webp"
-    description: "A retired pro gamer."
-  - name: "Creator"
-    chapter: 1
-    description: "Han Goyo's favorite M-Tuber/streamer, and the creator of the Archive world and its games."
-  - name: "Mo Haein"
-    chapter: 1
-    image: "/assets/eoshinki/characters/mohaein.webp"
-    description: "???"
-terms:
-  - name: "Archive world/game"
-    chapter: 1
-    description: "Pixel-art indie games made by the 'Creator'."
-  - name: "Roasted Chestnut"
-    chapter: 1
-    description: "Han Goyo's nickname."
-  - name: "<Happy Smile Factory>"
-    chapter: 1
-    description: "A game made by the 'Creator'."
 order: 1                      # ordem na home (1 aparece primeiro)
 
 # ---------- CAMPOS NOVOS (todos opcionais: apague a linha se não quiser) ----------
