@@ -275,6 +275,7 @@ html.tt-js .tooltip-container .tooltip-text{display:none!important}
 
 /* ---------- CELULAR ---------- */
 .sticky-continue{display:none}
+@media (min-width:641px){.sticky-continue{display:none!important}}
 @media (max-width:640px){
   /* nome do site nunca estoura o cabeçalho */
   body:not(.layout-post) .site-title{max-width:56vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
