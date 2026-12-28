@@ -14,8 +14,10 @@
 /* =========================================================
    1) OPÇÕES DO LEITOR (botão Formatting dentro dos capítulos)
    ========================================================= */
-html[data-width="narrow"] body.layout-post .wrapper{max-width:640px}
-html[data-width="wide"] body.layout-post .wrapper{max-width:1040px}
+/* Text Width controls the prose column, not the chapter navigation or comments. */
+html[data-width="narrow"] body.layout-post .post-content{max-width:38rem}
+html[data-width="normal"] body.layout-post .post-content{max-width:46rem}
+html[data-width="wide"] body.layout-post .post-content{max-width:68rem}
 html[data-lh="tight"] .post-content{line-height:1.65}
 html[data-lh="loose"] .post-content{line-height:2.4}
 html[data-align="justify"] .post-content > p{text-align:justify;-webkit-hyphens:auto;hyphens:auto}
