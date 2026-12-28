@@ -289,6 +289,10 @@
   function isDirty() {
     var ta = $('#edText'), p = $('#edPanel');
     if (!ta || !p || !p.classList.contains('open') || ta.disabled) return false;
+    if (ed.mode === 'references') {
+      var ref = collectReferenceForm();
+      return !ref.ok || serializeReferenceData(ref.data) !== ed.original;
+    }
     if (ed.mode === 'edit' && $('#edHead').value.replace(/\r\n/g, '\n') !== ed.head) return true;
     return ta.value !== ed.original;
   }
@@ -395,6 +399,16 @@
     });
     $('#edNext').addEventListener('click', findNext);
     $('#edAll').addEventListener('click', replaceAll);
+    $('#edMeta').addEventListener('click', function (e) {
+      var add = e.target.closest('[data-reference-add]');
+      if (add) {
+        var kind = add.dataset.referenceAdd, list = $('[data-reference-list="' + kind + '"]', $('#edMeta'));
+        if (list) list.insertAdjacentHTML('beforeend', referenceRow(kind, { name: '', chapter: 1, image: '', description: '' }));
+        return;
+      }
+      var remove = e.target.closest('[data-reference-remove]');
+      if (remove) remove.closest('.ed-reference-row').remove();
+    });
   }
 
   /* Prepara o painel para um tipo de edição. mode: edit | raw | newchapter | newstory */
@@ -402,13 +416,13 @@
     buildPanel();
     ed = { mode: mode, path: cfg.path || '', draftKey: cfg.draftKey || '', headDraftKey: cfg.path ? 'draft_head_' + cfg.path : '', draftMetaKey: cfg.draftKey ? 'draft_meta_' + cfg.draftKey : '', original: '', head: '', sha: '' };
     $('#edTitle').textContent = cfg.title;
-    $('#edSave').textContent = mode === 'raw' || mode === 'edit' ? 'Publish to GitHub' : 'Publish to GitHub';
+    $('#edSave').textContent = mode === 'references' ? 'Save references' : 'Publish to GitHub';
     var meta = $('#edMeta');
     meta.innerHTML = cfg.metaHtml || '';
     meta.hidden = !cfg.metaHtml;
     $('#edHeadBtn').hidden = mode !== 'edit';
     $('#edDraft').hidden = !cfg.draftKey;
-    $('#edDownload').hidden = mode === 'newstory';
+    $('#edDownload').hidden = mode === 'newstory' || mode === 'references';
     $('#edHeadWrap').hidden = true;
     $('#edPre').hidden = mode === 'raw';
     $('#edDrawer').hidden = true;
@@ -418,6 +432,7 @@
     ta.value = ''; ta.disabled = false;
     $('#edSave').disabled = false;
     $('#edPanel').classList.add('open');
+    $('#edPanel').classList.toggle('reference-mode', mode === 'references');
     setPreview(window.innerWidth >= 900 && store.get('ed_pv', '1') === '1', true);
     document.body.style.overflow = 'hidden';
     setStatus(HINT);
@@ -429,6 +444,7 @@
     if (force !== true && isDirty() && !confirm('Fechar sem salvar? Um rascunho fica guardado neste aparelho.')) return;
     var p = $('#edPanel');
     if (p) p.classList.remove('open');
+    if (p) p.classList.remove('reference-mode');
     document.body.style.overflow = '';
     ed.mode = ''; ed.path = '';
   }
@@ -437,6 +453,7 @@
     if (ed.mode === 'edit' || ed.mode === 'raw') saveEdit();
     else if (ed.mode === 'newchapter') saveNewChapter();
     else if (ed.mode === 'newstory') saveNewStory();
+    else if (ed.mode === 'references') saveReferenceData();
   }
 
   function saveDraftHere() {
@@ -851,6 +868,143 @@
     loadExisting(ta, false, '', 0);
   }
 
+  function yamlText(value) {
+    var text = String(value == null ? '' : value).trim();
+    if (!text) return '';
+    if (text.charAt(0) === '"') { try { return JSON.parse(text); } catch (e) {} }
+    if (text.charAt(0) === "'") return text.slice(1, -1).replace(/''/g, "'");
+    return text;
+  }
+  function parseReferenceYaml(raw) {
+    raw = String(raw || '').replace(/^\uFEFF/, '').replace(/\r\n/g, '\n');
+    var fm = raw.match(/^---\n([\s\S]*?)\n---/);
+    if (fm) raw = fm[1];
+    var data = { characters: [], terms: [] }, section = '', item = null;
+    raw.split('\n').forEach(function (line) {
+      var top = line.match(/^(characters|terms):(?:\s*\[\s*\])?\s*$/);
+      if (top) { section = top[1]; item = null; return; }
+      if (/^[^\s#][^:]*:/.test(line)) { section = ''; item = null; return; }
+      if (!section || /^\s*#/.test(line)) return;
+      var start = line.match(/^\s{2,}-\s*(.*)$/);
+      if (start) {
+        item = {};
+        data[section].push(item);
+        line = '    ' + start[1];
+      }
+      if (!item) return;
+      var pair = line.match(/^\s{2,}([a-zA-Z_]+):\s*(.*)$/);
+      if (!pair) return;
+      var value = yamlText(pair[2]);
+      item[pair[1]] = pair[1] === 'chapter' ? (parseInt(value, 10) || 0) : value;
+    });
+    return data;
+  }
+  function htmlText(value) {
+    return String(value == null ? '' : value).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+  }
+  function referenceRow(kind, item) {
+    item = item || {};
+    var isCharacter = kind === 'characters';
+    return '<article class="ed-reference-row" data-reference-kind="' + kind + '">' +
+      '<div class="ed-reference-row-head"><strong>' + (isCharacter ? 'Character' : 'Term') + '</strong><button type="button" class="ed-btn" data-reference-remove>Remove</button></div>' +
+      '<label>Name<input type="text" data-reference-field="name" value="' + htmlText(item.name) + '" placeholder="' + (isCharacter ? 'Character name' : 'Term name') + '"></label>' +
+      '<label>First visible chapter<input type="number" min="1" step="1" data-reference-field="chapter" value="' + htmlText(item.chapter || 1) + '"></label>' +
+      (isCharacter ? '<label class="full">Portrait path (optional)<input type="text" data-reference-field="image" value="' + htmlText(item.image) + '" placeholder="/assets/story-slug/character.jpg"></label>' : '') +
+      '<label class="full">Short spoiler-safe description<textarea rows="3" data-reference-field="description" placeholder="A short reminder for readers">' + htmlText(item.description) + '</textarea></label>' +
+      '</article>';
+  }
+  function renderReferenceForm(data) {
+    data = data || { characters: [], terms: [] };
+    function section(kind, label, items) {
+      var rows = (items || []).map(function (item) { return referenceRow(kind, item); }).join('');
+      return '<section class="ed-reference-section"><div class="ed-reference-section-head"><h3>' + label + '</h3><button type="button" class="ed-btn" data-reference-add="' + kind + '">＋ Add ' + (kind === 'characters' ? 'character' : 'term') + '</button></div>' +
+        '<div class="ed-reference-list" data-reference-list="' + kind + '">' + rows + '</div></section>';
+    }
+    $('#edMeta').innerHTML = '<p class="ed-note ed-reference-help">Add each entry once here. It becomes visible on the chapter number you choose and later chapters. Leave the portrait path blank for terms.</p>' +
+      section('characters', 'Characters', data.characters) + section('terms', 'Terms', data.terms);
+  }
+  function collectReferenceForm() {
+    var data = { characters: [], terms: [] }, error = '';
+    ['characters', 'terms'].forEach(function (kind) {
+      var list = $('[data-reference-list="' + kind + '"]', $('#edMeta'));
+      if (!list) return;
+      $$('.ed-reference-row', list).forEach(function (row) {
+        function val(key) { var field = $('[data-reference-field="' + key + '"]', row); return field ? field.value.trim() : ''; }
+        var name = val('name'), chapterText = val('chapter'), description = val('description'), image = val('image');
+        if (!name && !chapterText && !description && !image) return;
+        var chapter = parseInt(chapterText, 10);
+        if (!name) error = 'Every reference entry needs a name.';
+        else if (!chapterText || isNaN(chapter) || chapter < 1) error = 'Enter a positive first-visible chapter for "' + name + '".';
+        else if (!description) error = 'Add a short description for "' + name + '".';
+        var item = { name: name, chapter: chapter, description: description };
+        if (kind === 'characters' && image) item.image = image;
+        data[kind].push(item);
+      });
+    });
+    return error ? { ok: false, error: error } : { ok: true, data: data };
+  }
+  function serializeReferenceData(data) {
+    function list(kind) {
+      var items = data[kind] || [];
+      if (!items.length) return kind + ': []\n';
+      return kind + ':\n' + items.map(function (item) {
+        var out = '  - name: ' + JSON.stringify(item.name) + '\n' + '    chapter: ' + item.chapter + '\n';
+        if (kind === 'characters' && item.image) out += '    image: ' + JSON.stringify(item.image) + '\n';
+        return out + '    description: ' + JSON.stringify(item.description) + '\n';
+      }).join('');
+    }
+    return list('characters') + list('terms');
+  }
+  function openReferenceEditor() {
+    var r = $('#reader-root'), slug = r && r.dataset.slug;
+    if (!slug) { toast('Could not identify this story.', 4000); return; }
+    var path = '_data/references/' + slug + '.yml';
+    setup('references', { title: '✦ Characters and terms', path: path, metaHtml: '<p class="ed-note">Loading story reference data…</p>' });
+    $('#edSave').disabled = true;
+    setStatus('Loading…');
+    function show(raw, sha, note) {
+      var data = parseReferenceYaml(raw);
+      renderReferenceForm(data);
+      ed.sha = sha || '';
+      ed.original = serializeReferenceData(data);
+      $('#edSave').disabled = false;
+      setStatus(note);
+    }
+    api('GET', path).then(function (file) {
+      show(b64ToUtf8(file.content), file.sha, 'Editing _data/references/' + slug + '.yml');
+    }).catch(function (e) {
+      if (e.status !== 404) { setStatus(errMsg(e)); return; }
+      api('GET', '_novels/' + slug + '.md').then(function (story) {
+        var legacy = parseReferenceYaml(b64ToUtf8(story.content));
+        var count = legacy.characters.length + legacy.terms.length;
+        show(serializeReferenceData(legacy), '', count ? 'Imported ' + count + ' existing entries. Save to move them into the reference file.' : 'New file: add characters and terms, then save.');
+      }).catch(function (storyError) {
+        if (storyError.status === 404) show('', '', 'New file: add characters and terms, then save.');
+        else setStatus(errMsg(storyError));
+      });
+    });
+  }
+  function saveReferenceData() {
+    var result = collectReferenceForm();
+    if (!result.ok) { setStatus(result.error); return; }
+    var content = serializeReferenceData(result.data);
+    if (content === ed.original) { setStatus('No changes to save.'); return; }
+    var body = { message: 'Update story reference data for ' + ($('#reader-root').dataset.slug || 'story'), content: utf8ToB64(content) };
+    if (ed.sha) body.sha = ed.sha;
+    $('#edSave').disabled = true;
+    setStatus('Saving reference data…');
+    api('PUT', ed.path, body).then(function (file) {
+      ed.sha = file.content && file.content.sha ? file.content.sha : ed.sha;
+      ed.original = content;
+      $('#edSave').disabled = false;
+      setStatus('Saved. Chapter pages update after the GitHub Pages build.');
+      toast('Reference data saved ✓', 3000);
+    }).catch(function (e) {
+      $('#edSave').disabled = false;
+      setStatus(errMsg(e, !ed.sha));
+    });
+  }
+
   function saveEdit() {
     var ta = $('#edText'), btn = $('#edSave'), head = ed.head;
     if (ed.mode === 'edit') {
@@ -1080,6 +1234,20 @@
     '.ed-meta label{display:flex;flex-direction:column;gap:3px;font-size:.75rem;color:var(--texto-secundario);min-width:0}',
     '.ed-meta label.full,.ed-meta .ed-hint{grid-column:1/-1}',
     '.ed-meta input,.ed-meta select{width:100%;box-sizing:border-box;background:var(--bg-principal);color:var(--texto-principal);border:1px solid var(--borda-suave);border-radius:8px;padding:8px 10px;font:16px/1.3 inherit}',
+    '.ed-meta textarea{width:100%;box-sizing:border-box;resize:vertical;background:var(--bg-principal);color:var(--texto-principal);border:1px solid var(--borda-suave);border-radius:8px;padding:8px 10px;font:16px/1.45 inherit}',
+    '.ed-panel.reference-mode .ed-tools,.ed-panel.reference-mode .ed-body{display:none}',
+    '.ed-panel.reference-mode .ed-meta{display:block;flex:1;max-height:none;padding:14px 16px 40px;overflow:auto}',
+    '.ed-reference-help{margin:0 0 16px;line-height:1.45}',
+    '.ed-reference-section{margin:0 0 22px}',
+    '.ed-reference-section-head,.ed-reference-row-head{display:flex;align-items:center;justify-content:space-between;gap:10px}',
+    '.ed-reference-section-head{margin:0 0 10px;padding-bottom:8px;border-bottom:1px solid var(--borda-suave)}',
+    '.ed-reference-section-head h3{margin:0;color:var(--texto-titulo);font:600 1.25rem/1.2 "Literata",Georgia,serif}',
+    '.ed-reference-list{display:grid;gap:10px}',
+    '.ed-reference-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(150px,.45fr);gap:8px 10px;padding:12px;background:var(--bg-principal);border:1px solid var(--borda-suave);border-radius:10px}',
+    '.ed-reference-row-head{grid-column:1/-1;margin-bottom:2px;color:var(--texto-titulo)}',
+    '.ed-reference-row label{display:flex;flex-direction:column;gap:4px;min-width:0;color:var(--texto-secundario);font-size:.78rem}',
+    '.ed-reference-row label.full{grid-column:1/-1}',
+    '@media(max-width:560px){.ed-reference-row{grid-template-columns:1fr}.ed-reference-row-head,.ed-reference-row label.full{grid-column:1}}',
     '.ed-meta input[type=color]{padding:2px;height:38px}',
     '.ed-hint{font-size:.75rem;color:var(--texto-secundario)}',
     '.ed-tools{display:flex;gap:6px;padding:8px 12px;overflow-x:auto;background:var(--bg-card);border-bottom:1px solid var(--borda-suave)}',
@@ -1125,7 +1293,7 @@
       box.appendChild(b);
     }
     if (kind === 'chapter') { fab('＋', 'Novo capítulo', openNewChapter, true); fab('✎', 'Editar este capítulo', openChapterEditor); }
-    else if (kind === 'novel') { fab('✎', 'Editar dados da história', openEditStory, true); fab('＋', 'Novo capítulo', openNewChapter); }
+    else if (kind === 'novel') { fab('✎', 'Editar dados da história', openEditStory, true); fab('☷', 'Editar personagens e termos', openReferenceEditor, true); fab('＋', 'Novo capítulo', openNewChapter); }
     else if ($('.stories-grid')) { fab('＋', 'Nova história', openNewStory); }
     else return;
     document.body.appendChild(box);

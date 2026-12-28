@@ -221,7 +221,7 @@
   }
   function initStickyContinue() {
     var btn = $('#btn-continue');
-    if (!btn) return;
+    if (!btn || window.innerWidth > 640) return;
     var info = continueInfo(btn);
     fillContinue(btn, info);
     if (!window.IntersectionObserver) return;
