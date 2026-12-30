@@ -319,42 +319,9 @@
     });
   }
 
-  /* ---------- HOME: filtro de idioma (só aparece se existir mais de um idioma) ---------- */
-  function initLangFilter(panel) {
-    var cards = $$('.card-historia-link[data-lang]');
-    var langs = [];
-    cards.forEach(function (c) { if (langs.indexOf(c.dataset.lang) < 0) langs.push(c.dataset.lang); });
-    if (langs.length < 2) return;
-    var NAMES = { en: 'English', pt: 'Português', es: 'Español', fr: 'Français', de: 'Deutsch', it: 'Italiano', ja: '日本語', ko: '한국어', ru: 'Русский' };
-    var saved = get('site_lang', ''), nav = ((navigator.language || '').slice(0, 2)).toLowerCase();
-    var current = (saved === 'all' || langs.indexOf(saved) > -1) ? saved : (langs.indexOf(nav) > -1 ? nav : 'all');
-    var bar = el('div', 'lang-filter');
-    var btns = [];
-    function add(val, label) {
-      var b = el('button', 'lf-btn', label);
-      b.type = 'button';
-      b.dataset.val = val;
-      b.addEventListener('click', function () { apply(val); });
-      bar.appendChild(b);
-      btns.push(b);
-    }
-    function apply(v) {
-      current = v;
-      set('site_lang', v);
-      cards.forEach(function (c) { c.hidden = !(v === 'all' || c.dataset.lang === v); });
-      btns.forEach(function (b) { b.classList.toggle('on', b.dataset.val === v); });
-    }
-    add('all', '🌐 All');
-    langs.forEach(function (l) { add(l, NAMES[l] || l.toUpperCase()); });
-    var grid = $('.stories-grid', panel);
-    if (grid) panel.insertBefore(bar, grid); else panel.appendChild(bar);
-    apply(current);
-  }
-
   function initHome() {
     var panel = $('#storiesPanel');
     if (!panel) return;
-    initLangFilter(panel);
     initContinue(panel);
     initCardProgress();
   }
