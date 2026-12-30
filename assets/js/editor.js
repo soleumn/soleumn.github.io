@@ -1,9 +1,6 @@
 /* =========================================================
-   EDITOR DA DONA DO SITE   (arquivo NOVO: assets/js/editor.js)
-
-   Só funciona em aparelhos onde você colou o token do GitHub
+   Só funciona em aparelhos com o token do GitHub
    (abra qualquer página do site com  #admin  no final do endereço).
-   Quem lê o site NÃO vê nada disso.
 
    O que ele faz:
    - Página de um capítulo : botão ✎ (editar este capítulo) e ＋ (novo capítulo)
@@ -11,7 +8,7 @@
    - Página inicial        : botão ＋ (nova história)
    - Barra de PRESETS (caixas, wiki, chat, efeitos, fontes...)
    - Botões B / I, Corrigir parágrafos, Achar e substituir, contador de palavras
-   - Seus próprios presets (ficam salvos neste aparelho)
+   - Meus presets (ficam salvos no aparelho)
    ========================================================= */
 (function () {
   'use strict';
@@ -23,7 +20,7 @@
   var HINT = 'Draft autosaves on this device. Use Preview to review; Publish to GitHub makes it public.';
 
   /* =========================================================
-     LISTA DE PRESETS  ← É AQUI QUE VOCÊ ADICIONA/ALTERA OS SEUS
+     LISTA DE PRESETS
      Cada preset é uma linha assim:
        { g:'grupo', label:'Nome do botão', block:true, tpl:'código aqui' }
 
@@ -925,9 +922,9 @@
     return '<div class="ed-reference-version">' +
       '<div class="ed-reference-row-head"><strong>Chapter update</strong><button type="button" class="ed-btn" data-version-remove>Remove update</button></div>' +
       '<label>Visible from chapter<input type="number" min="1" step="1" data-version-field="chapter" value="' + htmlText(item.chapter || '') + '"></label>' +
-      '<label>Name<input type="text" data-version-field="name" value="' + htmlText(item.name) + '"></label>' +
-      (isCharacter ? '<label class="full">Portrait path (optional)<input type="text" data-version-field="image" value="' + htmlText(item.image) + '"></label>' : '') +
-      '<label class="full">Description<textarea rows="3" data-version-field="description">' + htmlText(item.description) + '</textarea></label></div>';
+      '<label>Name<input type="text" data-version-field="name" placeholder="Keep previous name" value="' + htmlText(item.name) + '"></label>' +
+      (isCharacter ? '<label class="full">Portrait path<input type="text" data-version-field="image" placeholder="Keep previous portrait" value="' + htmlText(item.image) + '"></label>' : '') +
+      '<label class="full">Description<textarea rows="3" data-version-field="description" placeholder="Keep previous description">' + htmlText(item.description) + '</textarea></label></div>';
   }
   function referenceRow(kind, item) {
     item = item || {};
@@ -948,7 +945,7 @@
       return '<section class="ed-reference-section"><div class="ed-reference-section-head"><h3>' + label + '</h3><button type="button" class="ed-btn" data-reference-add="' + kind + '">＋ Add ' + (kind === 'characters' ? 'character' : 'term') + '</button></div>' +
         '<div class="ed-reference-list" data-reference-list="' + kind + '">' + rows + '</div></section>';
     }
-    $('#edMeta').innerHTML = '<p class="ed-note ed-reference-help">Set the initial details here, then use Add update to reveal new details from a later chapter. Each update replaces the previous details.</p>' +
+    $('#edMeta').innerHTML = '<p class="ed-note ed-reference-help">Set the initial details here, then use Add update for later chapters. Empty update fields keep their previous values.</p>' +
       section('characters', 'Characters', data.characters) + section('terms', 'Terms', data.terms);
   }
   function collectReferenceForm() {
@@ -972,7 +969,6 @@
           function vval(key) { var field = $('[data-version-field="' + key + '"]', vrow); return field ? field.value.trim() : ''; }
           var rawChapter = vval('chapter'), vc = Number(rawChapter), vn = vval('name'), vd = vval('description'), vi = vval('image');
           if (!rawChapter || !Number.isInteger(vc) || vc <= chapter || used[vc]) error = 'Updates for "' + name + '" need unique chapter numbers after the first appearance.';
-          else if (!vn || !vd) error = 'Every update for "' + name + '" needs a name and description.';
           used[vc] = true;
           var v = { chapter: vc, name: vn, description: vd };
           if (kind === 'characters' && vi) v.image = vi;
@@ -994,9 +990,11 @@
         out += '    description: ' + JSON.stringify(item.description) + '\n';
         if (item.versions && item.versions.length) {
           out += '    versions:\n' + item.versions.map(function (v) {
-            var s = '      - chapter: ' + v.chapter + '\n        name: ' + JSON.stringify(v.name) + '\n';
+            var s = '      - chapter: ' + v.chapter + '\n';
+            if (v.name) s += '        name: ' + JSON.stringify(v.name) + '\n';
             if (kind === 'characters' && v.image) s += '        image: ' + JSON.stringify(v.image) + '\n';
-            return s + '        description: ' + JSON.stringify(v.description) + '\n';
+            if (v.description) s += '        description: ' + JSON.stringify(v.description) + '\n';
+            return s;
           }).join('');
         }
         return out;
