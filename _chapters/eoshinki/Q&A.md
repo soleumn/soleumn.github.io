@@ -294,7 +294,7 @@ Seo Munchan: I was waiting for you to ask this question. Director Mok and I are 
 
 Seo Munchan: Wouldn't Paseong become complete if Goyo-nim came over? We recently got a new employee benefit here, you see. Something Goyo-nim would be very pleased with....<br>
 
-Han Goyo: Ahem, ahm. Look, the Era Agency is going to be watching this interview too.<br>
+Han Goyo: Ahem, ahm. Look, the TRA is going to be watching this interview too.<br>
 
 Seo Munchan: Haha, I lacked tact. I apologize.<br>
 
