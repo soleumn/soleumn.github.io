@@ -2,21 +2,43 @@ characters:
   - name: "Han Goyo"
     chapter: 1
     image: "/assets/eoshinki/characters/hangoyo.webp"
-    description: "A retired pro gamer."
+    description: "A retired pro gamer. The System of planet Earth."
   - name: "Creator"
     chapter: 1
-    description: "Han Goyo's favorite M-Tuber/streamer, and the creator of the Archive world and its games."
+    description: "Han Goyo's favorite M-Tuber, creator of the Archive world and its games."
   - name: "Mo Haein"
     chapter: 1
     image: "/assets/eoshinki/characters/mohaein.webp"
     description: "???"
+    versions:
+      - chapter: 2
+        name: "Mo Haein"
+        description: "An elite soldier of the Trial Response Agency."
+      - chapter: 8
+        name: "Mo Haein"
+        description: "Captain of the Trial Response Agency Field Team 2."
+  - name: "Kwak Hanmuk"
+    chapter: 8
+    image: "/assets/eoshinki/characters/kwakhanmuk.webp"
+    description: "Team leader of the TRA Field Team 3."
 terms:
   - name: "Archive world/game"
     chapter: 1
     description: "Pixel-art indie games made by the 'Creator'."
+    versions:
+      - chapter: 2
+        name: "Archive world/game"
+        description: "Pixel-art indie games made by the 'Creator'. A story that began when a calamity suddenly struck Earth one day. A calamity that hatched in random order and form, creating spaces from another dimension, known as \"Trials\"."
   - name: "Roasted Chestnut"
     chapter: 1
     description: "Han Goyo's nickname."
   - name: "<Happy Smile Factory>"
     chapter: 1
     description: "A game made by the 'Creator'."
+    versions:
+      - chapter: 2
+        name: "<Happy Smile Factory>"
+        description: "A Trial, abbreviated as 'HapFactory'."
+  - name: "Adaptees"
+    chapter: 2
+    description: "Humans that bloomed with special talents. Able to see the System Window, and with its help, clear Trials."
