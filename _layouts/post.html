@@ -79,14 +79,15 @@ layout: default
           {% assign shown_name = person.name %}
           {% assign shown_description = person.description %}
           {% assign shown_image = person.image %}
-          {% assign versions = person.versions %}
-          {% if versions != blank %}{% assign versions = versions | sort: "chapter" %}{% endif %}
-          {% for version in versions %}
+          {% assign name_chapter = unlock_chapter %}
+          {% assign description_chapter = unlock_chapter %}
+          {% assign image_chapter = unlock_chapter %}
+          {% for version in person.versions %}
             {% assign version_chapter = version.chapter | default: 0 | plus: 0 %}
-            {% if version_chapter > unlock_chapter and version_chapter <= current_chapter %}
-              {% if version.name != blank %}{% assign shown_name = version.name %}{% endif %}
-              {% if version.description != blank %}{% assign shown_description = version.description %}{% endif %}
-              {% if version.image != blank %}{% assign shown_image = version.image %}{% endif %}
+            {% if version_chapter <= current_chapter %}
+              {% if version.name != blank and version_chapter > name_chapter %}{% assign shown_name = version.name %}{% assign name_chapter = version_chapter %}{% endif %}
+              {% if version.description != blank and version_chapter > description_chapter %}{% assign shown_description = version.description %}{% assign description_chapter = version_chapter %}{% endif %}
+              {% if version.image != blank and version_chapter > image_chapter %}{% assign shown_image = version.image %}{% assign image_chapter = version_chapter %}{% endif %}
             {% endif %}
           {% endfor %}
           {% if shown_name != blank and shown_description != blank %}
@@ -121,13 +122,13 @@ layout: default
         {% if unlock_chapter <= current_chapter %}
           {% assign shown_name = term.name %}
           {% assign shown_description = term.description %}
-          {% assign versions = term.versions %}
-          {% if versions != blank %}{% assign versions = versions | sort: "chapter" %}{% endif %}
-          {% for version in versions %}
+          {% assign name_chapter = unlock_chapter %}
+          {% assign description_chapter = unlock_chapter %}
+          {% for version in term.versions %}
             {% assign version_chapter = version.chapter | default: 0 | plus: 0 %}
-            {% if version_chapter > unlock_chapter and version_chapter <= current_chapter %}
-              {% if version.name != blank %}{% assign shown_name = version.name %}{% endif %}
-              {% if version.description != blank %}{% assign shown_description = version.description %}{% endif %}
+            {% if version_chapter <= current_chapter %}
+              {% if version.name != blank and version_chapter > name_chapter %}{% assign shown_name = version.name %}{% assign name_chapter = version_chapter %}{% endif %}
+              {% if version.description != blank and version_chapter > description_chapter %}{% assign shown_description = version.description %}{% assign description_chapter = version_chapter %}{% endif %}
             {% endif %}
           {% endfor %}
           {% if shown_name != blank and shown_description != blank %}
