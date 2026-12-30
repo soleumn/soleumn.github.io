@@ -308,7 +308,9 @@ body.layout-post .post-content img { max-width: 100%; height: auto; }
 .reference-list[hidden] { display: none; }
 .reference-card { display: flex; gap: 14px; align-items: flex-start; margin: 0; padding: 14px; background: var(--bg-card); border: 1px solid var(--borda-suave); border-radius: 12px; }
 .reference-character { flex-direction: column; }
-.reference-character img { display: block; width: 100%; height: clamp(220px, 32vh, 320px); flex: 0 0 auto; object-fit: cover; object-position: center 20%; border-radius: 9px; background: var(--bg-card-hover); }
+.reference-portrait { display: grid; place-items: center; width: 100%; aspect-ratio: 1; flex: 0 0 auto; overflow: hidden; border-radius: 9px; background: var(--bg-card-hover); color: var(--texto-secundario); }
+.reference-portrait img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center 20%; }
+.reference-portrait svg { width: 45%; height: 45%; fill: currentColor; opacity: .65; }
 .reference-card h3 { margin: 0 0 5px; color: var(--texto-titulo); font-size: 1rem; }
 .reference-card p,.reference-empty { margin: 0; color: var(--texto-secundario); font-size: .9rem; line-height: 1.55; }
 .reference-term { display: block; }
@@ -332,7 +334,8 @@ body.reference-open .reference-launch { visibility: hidden; }
   body.layout-post .reference-panel { inset: auto 0 0; width: auto; max-height: min(82vh, 760px); border: 1px solid var(--borda-suave); border-radius: 18px 18px 0 0; box-shadow: 0 -18px 48px rgba(0,0,0,.22); }
   body.layout-post .reference-launch { width: 42px; height: 42px; }
   body.layout-post .reference-character { flex-direction: row; }
-  body.layout-post .reference-character img { width: clamp(96px, 30vw, 132px); height: clamp(130px, 38vw, 170px); flex: 0 0 clamp(96px, 30vw, 132px); object-position: center top; }
+  body.layout-post .reference-portrait { width: clamp(96px, 30vw, 132px); flex: 0 0 clamp(96px, 30vw, 132px); }
+  body.layout-post .reference-portrait img { object-position: center top; }
 }
 
 /* Text width changes only the reading column and remains bounded by the screen. */
