@@ -68,20 +68,29 @@ layout: default
       {% assign unlock_chapter = person.chapter | default: 0 | plus: 0 %}
       {% if unlock_chapter > 0 %}
         {% if unlock_chapter <= current_chapter %}
-          {% assign shown = person %}
-          {% assign shown_chapter = unlock_chapter %}
-          {% for version in person.versions %}
+          {% assign shown_name = person.name %}
+          {% assign shown_description = person.description %}
+          {% assign shown_image = person.image %}
+          {% assign versions = person.versions | sort: "chapter" %}
+          {% for version in versions %}
             {% assign version_chapter = version.chapter | default: 0 | plus: 0 %}
-            {% if version_chapter > shown_chapter and version_chapter <= current_chapter %}
-              {% assign shown = version %}
-              {% assign shown_chapter = version_chapter %}
+            {% if version_chapter > unlock_chapter and version_chapter <= current_chapter %}
+              {% if version.name != blank %}{% assign shown_name = version.name %}{% endif %}
+              {% if version.description != blank %}{% assign shown_description = version.description %}{% endif %}
+              {% if version.image != blank %}{% assign shown_image = version.image %}{% endif %}
             {% endif %}
           {% endfor %}
-          {% if shown.name != blank and shown.description != blank %}
+          {% if shown_name != blank and shown_description != blank %}
             {% assign character_count = character_count | plus: 1 %}
             <article class="reference-card reference-character">
-              {% if shown.image != blank %}<img src="{{ shown.image | relative_url }}" alt="" loading="lazy">{% endif %}
-              <div><h3>{{ shown.name | escape }}</h3><p>{{ shown.description | escape }}</p></div>
+              <div class="reference-portrait">
+                {% if shown_image != blank %}
+                  <img src="{{ shown_image | relative_url }}" alt="" loading="lazy">
+                {% else %}
+                  <svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="23" r="11"></circle><path d="M11 55c1-12 9-19 21-19s20 7 21 19z"></path></svg>
+                {% endif %}
+              </div>
+              <div><h3>{{ shown_name | escape }}</h3><p>{{ shown_description | escape }}</p></div>
             </article>
           {% endif %}
         {% endif %}
@@ -95,18 +104,19 @@ layout: default
       {% assign unlock_chapter = term.chapter | default: 0 | plus: 0 %}
       {% if unlock_chapter > 0 %}
         {% if unlock_chapter <= current_chapter %}
-          {% assign shown = term %}
-          {% assign shown_chapter = unlock_chapter %}
-          {% for version in term.versions %}
+          {% assign shown_name = term.name %}
+          {% assign shown_description = term.description %}
+          {% assign versions = term.versions | sort: "chapter" %}
+          {% for version in versions %}
             {% assign version_chapter = version.chapter | default: 0 | plus: 0 %}
-            {% if version_chapter > shown_chapter and version_chapter <= current_chapter %}
-              {% assign shown = version %}
-              {% assign shown_chapter = version_chapter %}
+            {% if version_chapter > unlock_chapter and version_chapter <= current_chapter %}
+              {% if version.name != blank %}{% assign shown_name = version.name %}{% endif %}
+              {% if version.description != blank %}{% assign shown_description = version.description %}{% endif %}
             {% endif %}
           {% endfor %}
-          {% if shown.name != blank and shown.description != blank %}
+          {% if shown_name != blank and shown_description != blank %}
             {% assign term_count = term_count | plus: 1 %}
-            <article class="reference-card reference-term"><h3>{{ shown.name | escape }}</h3><p>{{ shown.description | escape }}</p></article>
+            <article class="reference-card reference-term"><h3>{{ shown_name | escape }}</h3><p>{{ shown_description | escape }}</p></article>
           {% endif %}
         {% endif %}
       {% endif %}
@@ -135,6 +145,10 @@ layout: default
       <button class="reader-btn btn-full" data-action="cycle-theme" id="btnTheme">☕ Mocha</button></div>
   </div>
 </div>
+
+{% if novel %}<p class="chapter-kicker"><a href="{{ novel_url | relative_url }}">{{ novel.title }}</a></p>{% endif %}
+<h1 class="chapter-title">{{ page.title }}</h1>
+{% if page.subtitle %}<p class="chapter-subtitle" style="text-align:center;margin:-26px 0 30px;font-size:1.1rem;line-height:1.3;color:var(--texto-secundario);font-style:italic;">{{ page.subtitle }}</p>{% endif %}
 
 
 <div class="post-content">
