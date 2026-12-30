@@ -129,26 +129,6 @@ html[data-theme="cute-night"] .post-content .notebook{
 .sn-x{position:absolute;top:8px;right:10px;background:none;border:0;padding:4px 6px;color:var(--texto-secundario);font-size:.9rem;cursor:pointer}
 .sn-x:hover{color:var(--detalhe-accent)}
 
-/* troca de idioma (página da história e do capítulo) */
-.lang-switch{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px;margin:-8px 0 26px;font-size:.82rem}
-.novel-info .lang-switch{justify-content:flex-start;margin:12px 0 0}
-.ls-label{opacity:.85}
-.ls-item,.ls-item:visited{padding:3px 13px;border:1px solid var(--borda-suave);border-radius:999px;background:transparent;color:var(--texto-principal);text-decoration:none}
-a.ls-item:hover{border-color:var(--detalhe-accent);color:var(--detalhe-accent)}
-.ls-item.on{background:var(--detalhe-accent);border-color:var(--detalhe-accent);color:var(--on-accent);font-weight:700}
-@media (max-width:640px){.novel-info .lang-switch{justify-content:center}}
-
-/* filtro de idioma na home + etiqueta de idioma nos cards */
-.lang-filter{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px;margin:0 0 22px}
-.lf-btn{padding:6px 16px;border:1px solid var(--borda-suave);border-radius:999px;background:transparent;color:var(--texto-secundario);font:600 .85rem 'Outfit',system-ui,sans-serif;cursor:pointer}
-.lf-btn:hover{border-color:var(--detalhe-accent);color:var(--detalhe-accent)}
-.lf-btn.on{background:var(--detalhe-accent);border-color:var(--detalhe-accent);color:var(--on-accent)}
-.card-lang{
-  position:absolute;right:10px;bottom:10px;z-index:2;padding:2px 9px;border-radius:999px;
-  background:var(--header-bg);color:var(--texto-principal);border:1px solid var(--na);
-  font:700 .7rem 'Outfit',system-ui,sans-serif;letter-spacing:.04em;
-}
-a.card-historia-link[hidden]{display:none!important}
 
 /* painel Format: a linha "Style" tem 3 botões e ocupa a largura toda */
 .fmt-row-style{flex-direction:column;align-items:stretch}
