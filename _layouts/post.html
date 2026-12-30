@@ -6,7 +6,15 @@ layout: default
 {% assign prefix = "_chapters/" | append: slug | append: "/" %}
 {% assign caps = site.chapters | where_exp: "p", "p.path contains prefix" | sort: "capitulo" %}
 {% assign novel = site.novels | where: "slug", slug | first %}
-{% assign reference = site.data.references[slug] | default: novel %}
+{% unless novel %}
+  {% for candidate in site.novels %}
+    {% assign candidate_file = candidate.path | split: "/" | last | remove: ".md" | remove: ".markdown" %}
+    {% if candidate_file == slug %}{% assign novel = candidate %}{% break %}{% endif %}
+  {% endfor %}
+{% endunless %}
+{% assign reference = site.data.references[slug] %}
+{% if reference == nil and novel.slug %}{% assign reference = site.data.references[novel.slug] %}{% endif %}
+{% assign reference = reference | default: novel %}
 {% assign novel_url = novel.url | default: "/" %}
 
 {% for c in caps %}
@@ -71,7 +79,8 @@ layout: default
           {% assign shown_name = person.name %}
           {% assign shown_description = person.description %}
           {% assign shown_image = person.image %}
-          {% assign versions = person.versions | sort: "chapter" %}
+          {% assign versions = person.versions %}
+          {% if versions != blank %}{% assign versions = versions | sort: "chapter" %}{% endif %}
           {% for version in versions %}
             {% assign version_chapter = version.chapter | default: 0 | plus: 0 %}
             {% if version_chapter > unlock_chapter and version_chapter <= current_chapter %}
@@ -85,7 +94,11 @@ layout: default
             <article class="reference-card reference-character">
               <div class="reference-portrait">
                 {% if shown_image != blank %}
-                  <img src="{{ shown_image | relative_url | escape }}" alt="" loading="lazy" onerror="this.hidden=true;this.nextElementSibling.hidden=false">
+                  {% assign portrait_url = shown_image | strip %}
+                  {% if portrait_url contains 'github.com/' and portrait_url contains '/blob/' %}
+                    {% assign portrait_url = portrait_url | replace: '/blob/', '/raw/' %}
+                  {% endif %}
+                  <img src="{{ portrait_url | relative_url | escape }}" alt="" loading="lazy" onerror="this.hidden=true;this.nextElementSibling.hidden=false">
                 {% endif %}
                 <div class="reference-portrait-placeholder" aria-hidden="true" {% if shown_image != blank %}hidden{% endif %}>
                   <svg viewBox="0 0 100 100"><circle cx="50" cy="38" r="18"></circle><path d="M12 100c2-24 17-38 38-38s36 14 38 38z"></path></svg>
@@ -108,7 +121,8 @@ layout: default
         {% if unlock_chapter <= current_chapter %}
           {% assign shown_name = term.name %}
           {% assign shown_description = term.description %}
-          {% assign versions = term.versions | sort: "chapter" %}
+          {% assign versions = term.versions %}
+          {% if versions != blank %}{% assign versions = versions | sort: "chapter" %}{% endif %}
           {% for version in versions %}
             {% assign version_chapter = version.chapter | default: 0 | plus: 0 %}
             {% if version_chapter > unlock_chapter and version_chapter <= current_chapter %}
@@ -148,8 +162,9 @@ layout: default
   </div>
 </div>
 
-{% if novel %}<p class="chapter-kicker"><a href="{{ novel_url | relative_url }}">{{ novel.title }}</a></p>{% endif %}
-<h1 class="chapter-title">{{ page.title }}</h1>
+{% assign work_title = novel.title | default: slug %}
+<p class="chapter-kicker"><a href="{{ novel_url | relative_url }}">{{ work_title | escape }}</a></p>
+<h1 class="chapter-title">{{ page.title | default: page.capitulo | escape }}</h1>
 {% if page.subtitle %}<p class="chapter-subtitle" style="text-align:center;margin:-26px 0 30px;font-size:1.1rem;line-height:1.3;color:var(--texto-secundario);font-style:italic;">{{ page.subtitle }}</p>{% endif %}
 
 
