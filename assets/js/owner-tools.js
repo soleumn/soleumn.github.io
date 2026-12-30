@@ -183,7 +183,7 @@
     var p = el('div', 'ot-panel'); p.id = 'otPanel'; p.hidden = true;
     p.innerHTML =
       '<div class="ot-box">' +
-        '<div class="ot-head"><strong>🔁 Substituir termo — <span id="otSlug"></span></strong><button type="button" class="ot-x" id="otClose" aria-label="Fechar">✕</button></div>' +
+        '<div class="ot-head"><strong>⇄ Substituir termo — <span id="otSlug"></span></strong><button type="button" class="ot-x" id="otClose" aria-label="Fechar">✕</button></div>' +
         '<label>Achar<input type="text" id="otFind" autocomplete="off"></label>' +
         '<label>Trocar por<input type="text" id="otRepl" autocomplete="off"></label>' +
         '<div class="ot-opts">' +
@@ -307,6 +307,6 @@
   }
 
   /* ---------- botões ---------- */
-  fab('🔁', 'Substituir um termo em todos os capítulos desta história', openPanel);
-  if (kind === 'chapter') fab('🌐', 'Criar cópia deste capítulo para traduzir', copyToTranslation);
+  fab('⇄', 'Substituir um termo em todos os capítulos desta história', openPanel);
+  /** if (kind === 'chapter') fab('🌐', 'Criar cópia deste capítulo para traduzir', copyToTranslation); **/
 })();
