@@ -1,6 +1,9 @@
 /* =========================================================
-   Só funciona em aparelhos com o token do GitHub
+   EDITOR DA DONA DO SITE   (arquivo NOVO: assets/js/editor.js)
+
+   Só funciona em aparelhos onde você colou o token do GitHub
    (abra qualquer página do site com  #admin  no final do endereço).
+   Quem lê o site NÃO vê nada disso.
 
    O que ele faz:
    - Página de um capítulo : botão ✎ (editar este capítulo) e ＋ (novo capítulo)
@@ -8,7 +11,7 @@
    - Página inicial        : botão ＋ (nova história)
    - Barra de PRESETS (caixas, wiki, chat, efeitos, fontes...)
    - Botões B / I, Corrigir parágrafos, Achar e substituir, contador de palavras
-   - Meus presets (ficam salvos no aparelho)
+   - Seus próprios presets (ficam salvos neste aparelho)
    ========================================================= */
 (function () {
   'use strict';
@@ -20,7 +23,7 @@
   var HINT = 'Draft autosaves on this device. Use Preview to review; Publish to GitHub makes it public.';
 
   /* =========================================================
-     LISTA DE PRESETS
+     LISTA DE PRESETS  ← É AQUI QUE VOCÊ ADICIONA/ALTERA OS SEUS
      Cada preset é uma linha assim:
        { g:'grupo', label:'Nome do botão', block:true, tpl:'código aqui' }
 
@@ -413,6 +416,9 @@
       }
       var removeVersion = e.target.closest('[data-version-remove]');
       if (removeVersion) removeVersion.closest('.ed-reference-version').remove();
+    });
+    $('#edMeta').addEventListener('change', function (e) {
+      if (e.target.matches('[data-portrait-upload]')) uploadReferencePortrait(e.target);
     });
   }
 
@@ -917,13 +923,38 @@
   function htmlText(value) {
     return String(value == null ? '' : value).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
   }
+  function portraitUploadControl() {
+    return '<label class="full">Upload portrait (optional)<input type="file" accept="image/*" data-portrait-upload></label>';
+  }
+  function uploadReferencePortrait(input) {
+    var file = input.files[0];
+    input.value = '';
+    if (!file) return;
+    if (!file.type.startsWith('image/') || file.size > 8 * 1024 * 1024) {
+      setStatus('Choose an image smaller than 8 MB.'); return;
+    }
+    if (!confirm('This uploads the portrait to the public GitHub repository immediately. Continue?')) return;
+    var row = input.closest('.ed-reference-version') || input.closest('.ed-reference-row');
+    var field = $('[data-version-field="image"], [data-reference-field="image"]', row);
+    var root = $('#reader-root'), slug = root && root.dataset.slug || 'misc';
+    var ext = (file.name.split('.').pop() || '').toLowerCase().replace(/[^a-z0-9]/g, '');
+    if (!field || !ext) { setStatus('Could not identify the portrait file.'); return; }
+    var path = 'assets/' + slug + '/' + (slugify(file.name.replace(/\.[^.]+$/, '')) || 'portrait') + '-' + Date.now().toString(36) + '.' + ext;
+    setStatus('Uploading portrait…');
+    readB64(file).then(function (b64) {
+      return api('PUT', path, { message: 'Add portrait via site editor', content: b64 });
+    }).then(function () {
+      field.value = '/' + path;
+      setStatus('Portrait uploaded. Save the reference to use it.');
+    }).catch(function (e) { setStatus(errMsg(e)); });
+  }
   function referenceVersionRow(item, isCharacter) {
     item = item || {};
     return '<div class="ed-reference-version">' +
       '<div class="ed-reference-row-head"><strong>Chapter update</strong><button type="button" class="ed-btn" data-version-remove>Remove update</button></div>' +
       '<label>Visible from chapter<input type="number" min="1" step="1" data-version-field="chapter" value="' + htmlText(item.chapter || '') + '"></label>' +
       '<label>Name<input type="text" data-version-field="name" placeholder="Keep previous name" value="' + htmlText(item.name) + '"></label>' +
-      (isCharacter ? '<label class="full">Portrait path<input type="text" data-version-field="image" placeholder="Keep previous portrait" value="' + htmlText(item.image) + '"></label>' : '') +
+      (isCharacter ? '<label class="full">Portrait path<input type="text" data-version-field="image" placeholder="Keep previous portrait" value="' + htmlText(item.image) + '"></label>' + portraitUploadControl() : '') +
       '<label class="full">Description<textarea rows="3" data-version-field="description" placeholder="Keep previous description">' + htmlText(item.description) + '</textarea></label></div>';
   }
   function referenceRow(kind, item) {
@@ -933,7 +964,7 @@
       '<div class="ed-reference-row-head"><strong>' + (isCharacter ? 'Character' : 'Term') + '</strong><button type="button" class="ed-btn" data-reference-remove>Remove</button></div>' +
       '<label>Name<input type="text" data-reference-field="name" value="' + htmlText(item.name) + '" placeholder="' + (isCharacter ? 'Character name' : 'Term name') + '"></label>' +
       '<label>First visible chapter<input type="number" min="1" step="1" data-reference-field="chapter" value="' + htmlText(item.chapter || 1) + '"></label>' +
-      (isCharacter ? '<label class="full">Portrait path (optional)<input type="text" data-reference-field="image" value="' + htmlText(item.image) + '" placeholder="/assets/story-slug/character.jpg"></label>' : '') +
+      (isCharacter ? '<label class="full">Portrait path (optional)<input type="text" data-reference-field="image" value="' + htmlText(item.image) + '" placeholder="/assets/story-slug/character.jpg"></label>' + portraitUploadControl() : '') +
       '<label class="full">Short spoiler-safe description<textarea rows="3" data-reference-field="description" placeholder="A short reminder for readers">' + htmlText(item.description) + '</textarea></label>' +
       '<div class="ed-reference-updates"><div class="ed-reference-row-head"><strong>Chapter updates</strong><button type="button" class="ed-btn" data-version-add>＋ Add update</button></div>' +
       '<div data-version-list>' + (item.versions || []).map(function (v) { return referenceVersionRow(v, isCharacter); }).join('') + '</div></div></article>';
