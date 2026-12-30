@@ -323,6 +323,14 @@ body.layout-post .post-content img { max-width: 100%; height: auto; }
 .reference-card h3 { margin: 0 0 5px; color: var(--texto-titulo); font-size: 1rem; }
 .reference-card p,.reference-empty { margin: 0; color: var(--texto-secundario); font-size: .9rem; line-height: 1.55; }
 .reference-term { display: block; }
+@media (min-width: 701px) {
+  .reference-card { text-align: center; align-items: center; padding: 18px; }
+  .reference-card h3 {
+    margin: 0 0 8px; font: 700 1.7rem/1.15 'Cormorant Garamond', Georgia, serif;
+    letter-spacing: .01em;
+  }
+  .reference-card p { font-size: 1.05rem; line-height: 1.6; }
+}
 body.reference-open { overflow: hidden; }
 body.reference-open .reference-launch { visibility: hidden; }
 
