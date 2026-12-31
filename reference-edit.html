@@ -3,14 +3,14 @@ layout: default
 title: Edit story references
 permalink: /reference-edit.html
 ---
-<section class="community-reference-editor">
+<section class="community-reference-editor" data-suggestion-endpoint="{{ site.reference_suggestion_endpoint | escape }}">
   <a id="referenceBack" class="community-reference-back" href="{{ '/' | relative_url }}">← Back to story</a>
   <p class="reference-eyebrow">Community reference</p>
   <h1>Edit story references</h1>
-  <p id="referenceContext">Choose a character or term from the chapter to suggest a correction.</p>
+  <p id="referenceContext">Add a character or term, or suggest an improvement to an existing entry.</p>
   <aside class="community-reference-notice">
-    <strong>GitHub account required</strong>
-    <p>Sign in to GitHub to submit a suggestion. Suggestions are reviewed before they appear on the site.</p>
+    <strong>Community suggestions</strong>
+    <p>Suggestions are reviewed before they appear on the site. {% if site.reference_suggestion_endpoint == blank %}Sign in to GitHub to submit a suggestion.{% else %}You can submit directly from this page.{% endif %}</p>
   </aside>
   <form id="communityReferenceForm" hidden>
     <label>Reference type
@@ -28,14 +28,15 @@ permalink: /reference-edit.html
     <label>Description
       <textarea id="communityDescription" rows="5" maxlength="2000" required></textarea>
     </label>
-    <label id="communityImageLabel">Portrait path or URL
-      <input id="communityImage" maxlength="1000" placeholder="/assets/story/portrait.jpg">
+    <label id="communityImageLabel">Choose a portrait from your device
+      <input id="communityImage" type="file" accept="image/*">
     </label>
+    <div id="communityImagePreview" class="community-image-preview" hidden><img id="communityPreviewImage" alt="Selected portrait preview"></div>
     <label>Reason for the change
       <textarea id="communityReason" rows="3" maxlength="1000" required></textarea>
     </label>
-    <p>Suggestions are submitted through GitHub for review. Only information visible in this chapter is loaded here.</p>
-    <button type="submit" class="community-submit">Continue to GitHub</button>
+    <p>Only information visible in this chapter is loaded here.</p>
+    <button type="submit" class="community-submit">{% if site.reference_suggestion_endpoint == blank %}Continue to GitHub{% else %}Send suggestion{% endif %}</button>
   </form>
   <p id="communityStatus" role="status">Loading chapter references…</p>
 </section>
