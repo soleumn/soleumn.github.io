@@ -3,6 +3,10 @@ description: Read peak webnovels translated by me!
 lang: en
 url: "https://soleumn.github.io"
 
+# Optional public URL of a form service that accepts multipart suggestions.
+# Leave empty to use the GitHub Issues submission flow.
+reference_suggestion_endpoint: "https://formspree.io/f/xzegwkly"
+
 # Sem tema: o visual vem 100% de assets/css/style.css
 plugins:
   - jekyll-seo-tag
