@@ -12,7 +12,7 @@
   var status = el('communityStatus'), type = el('communityType'), entry = el('communityEntry');
   var name = el('communityName'), description = el('communityDescription'), image = el('communityImage');
   var preview = el('communityImagePreview'), previewImage = el('communityPreviewImage');
-  var records = { characters: [], terms: [] }, story = '', chapterUrl, previewUrl = '', sending = false;
+  var records = { characters: [], terms: [] }, story = '', chapterUrl, chapterNumber = 0, previewUrl = '', sending = false;
   function updateSubmit() {
     var manualImage = image.files.length && (!endpoint || !allowAttachments);
     submitButton.textContent = manualImage ? 'Continue to GitHub for photo' : endpoint ? 'Send suggestion' : 'Continue to GitHub';
@@ -100,6 +100,7 @@
       var root = doc.getElementById('reader-root');
       if (!root || root.dataset.kind !== 'chapter') throw new Error('Invalid chapter');
       story = root.dataset.slug || '';
+      chapterNumber = Number(root.dataset.chapter) || 0;
       readCards(doc, '#charactersPanel .reference-character', 'characters');
       readCards(doc, '#termsPanel .reference-term', 'terms');
       listEntries();
@@ -136,6 +137,18 @@
       data.append('name', newName);
       data.append('description', newDescription);
       data.append('reason', reason);
+      if (chapterNumber > 0) {
+        var reviewUrl = new URL(chapterUrl.href);
+        reviewUrl.search = '';
+        reviewUrl.hash = '';
+        reviewUrl.searchParams.set('review', JSON.stringify({
+          story: story, chapter: chapterNumber, type: type.value,
+          action: action, originalName: original ? original.name : '',
+          originalDescription: original ? original.description : '',
+          name: newName, description: newDescription, hasPhoto: Boolean(file)
+        }));
+        data.append('reviewLink', reviewUrl.href);
+      }
       if (file) data.append('portrait', file, file.name);
       if (isForminit) {
         var formInitData = new FormData();

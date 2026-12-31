@@ -266,6 +266,7 @@
      ESTADO E PAINEL
      ========================================================= */
   var ed = {};            /* o que está aberto agora */
+  var pendingReferenceReview = null;
   var lastSel = '';       /* último texto selecionado na história (para o editor abrir no ponto certo) */
   var curGroup = 'box';
 
@@ -1082,11 +1083,26 @@
     setStatus('Loading…');
     function show(raw, sha, note) {
       var data = parseReferenceYaml(raw);
-      renderReferenceForm(data);
       ed.sha = sha || '';
       ed.original = serializeReferenceData(data);
+      var review = pendingReferenceReview;
+      var applied = review ? prepareReferenceReview(data, review) : null;
+      renderReferenceForm(data);
       $('#edSave').disabled = false;
-      setStatus(note);
+      if (applied && applied.ok) {
+        var tab = $('[data-edit-reference-tab="' + review.type + '"]', $('#edMeta'));
+        if (tab) tab.click();
+        var rows = $$('.ed-reference-row', $('[data-reference-list="' + review.type + '"]', $('#edMeta')));
+        if (rows[applied.index]) {
+          var expand = $('[data-reference-expand]', rows[applied.index]);
+          if (expand && expand.getAttribute('aria-expanded') === 'false') expand.click();
+        }
+        setStatus('Suggestion prepared. Review the fields, add the portrait if needed, then choose Save references.');
+        pendingReferenceReview = null;
+        var url = new URL(location.href);
+        url.searchParams.delete('review');
+        history.replaceState(null, '', url.href);
+      } else setStatus(applied ? applied.error : note);
     }
     api('GET', path).then(function (file) {
       show(b64ToUtf8(file.content), file.sha, 'Editing _data/references/' + slug + '.yml');
@@ -1101,6 +1117,36 @@
         else setStatus(errMsg(storyError));
       });
     });
+  }
+  function prepareReferenceReview(data, review) {
+    var list = data[review.type];
+    if (!list || !Array.isArray(list)) return { error: 'Invalid reference type.' };
+    if (review.action === 'Add') {
+      list.push({ name: review.name, description: review.description, chapter: review.chapter });
+      return { ok: true, index: list.length - 1 };
+    }
+    var matches = [];
+    list.forEach(function (item, index) {
+      if (Number(item.chapter) > review.chapter) return;
+      var name = item.name, description = item.description;
+      var nc = Number(item.chapter), dc = nc;
+      (item.versions || []).forEach(function (v) {
+        var c = Number(v.chapter);
+        if (c > nc && c <= review.chapter && v.name) { name = v.name; nc = c; }
+        if (c > dc && c <= review.chapter && v.description) { description = v.description; dc = c; }
+      });
+      if (name === review.originalName && description === review.originalDescription) matches.push(index);
+    });
+    if (matches.length !== 1) return { error: 'The original entry changed or could not be identified. Review it manually before saving.' };
+    var index = matches[0], item = list[index], target = item;
+    if (review.chapter > Number(item.chapter)) {
+      item.versions = item.versions || [];
+      target = item.versions.filter(function (v) { return Number(v.chapter) === review.chapter; })[0];
+      if (!target) { target = { chapter: review.chapter }; item.versions.push(target); }
+    }
+    target.name = review.name;
+    target.description = review.description;
+    return { ok: true, index: index };
   }
   function saveReferenceData() {
     var result = collectReferenceForm();
@@ -1427,6 +1473,24 @@
     else if ($('.stories-grid')) { fab('＋', 'Nova história', openNewStory); }
     else return;
     document.body.appendChild(box);
+
+    if (kind === 'chapter') {
+      try {
+        var reviewParam = new URL(location.href).searchParams.get('review');
+        if (reviewParam) {
+          var review = JSON.parse(reviewParam);
+          if (review.story === r.dataset.slug && Number.isInteger(review.chapter) &&
+              review.chapter > 0 && review.chapter === Number(r.dataset.chapter) &&
+              ['characters', 'terms'].indexOf(review.type) !== -1 &&
+              ['Add', 'Update'].indexOf(review.action) !== -1 &&
+              typeof review.name === 'string' && review.name.trim() && review.name.length <= 150 &&
+              typeof review.description === 'string' && review.description.trim() && review.description.length <= 2000) {
+            pendingReferenceReview = review;
+            openReferenceEditor();
+          } else toast('This suggestion could not be matched to this chapter.', 4000);
+        }
+      } catch (e) { toast('Could not read the suggestion link.', 4000); }
+    }
 
     /* lembra o último texto selecionado na história, para o editor abrir já naquele ponto */
     document.addEventListener('selectionchange', function () {
