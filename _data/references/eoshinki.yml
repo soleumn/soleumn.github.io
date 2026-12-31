@@ -18,7 +18,7 @@ characters:
       - chapter: 8
         name: "Mo Haein"
         image: "/assets/eoshinki/characters/mohaein.webp"
-        description: "Captain of the Trial Response Agency Field Team 2."
+        description: "Captain of the TRA Field Team 2."
   - name: "Kwak Hanmuk"
     chapter: 8
     image: "/assets/eoshinki/characters/kwakhanmuk.webp"
@@ -43,4 +43,7 @@ terms:
         description: "A Trial, abbreviated as 'HapFactory'."
   - name: "Adaptees"
     chapter: 2
-    description: "Humans that bloomed with special talents. Able to see the System Window, and with its help, clear Trials."
+    description: "Humans that bloomed with special talents. They are able to see the System Window, and with its help, clear Trials."
+  - name: "Akasha"
+    chapter: 1
+    description: "???"
