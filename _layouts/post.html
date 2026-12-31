@@ -70,6 +70,10 @@ layout: default
     <button type="button" class="reference-tab is-active" id="charactersTab" role="tab" aria-selected="true" aria-controls="charactersPanel" data-reference-tab="characters">Characters</button>
     <button type="button" class="reference-tab" id="termsTab" role="tab" aria-selected="false" aria-controls="termsPanel" data-reference-tab="terms">Terms</button>
   </div>
+  <label class="reference-search">Search reference
+    <input id="referenceSearch" type="search" placeholder="Search names or descriptions" autocomplete="off">
+  </label>
+  <p class="reference-search-empty" id="referenceSearchEmpty" role="status" hidden>No matching entries.</p>
   <section class="reference-list" id="charactersPanel" role="tabpanel" aria-labelledby="charactersTab">
     {% assign character_count = 0 %}
     {% for person in reference.characters %}
