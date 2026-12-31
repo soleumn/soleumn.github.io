@@ -11,6 +11,7 @@
   var submitButton = form.querySelector('[type="submit"]');
   var status = el('communityStatus'), type = el('communityType'), entry = el('communityEntry');
   var name = el('communityName'), description = el('communityDescription'), image = el('communityImage');
+  var reasonField = el('communityReason'), reasonLabel = el('communityReasonLabel');
   var preview = el('communityImagePreview'), previewImage = el('communityPreviewImage');
   var records = { characters: [], terms: [] }, story = '', chapterUrl, chapterNumber = 0, previewUrl = '', sending = false;
   function updateSubmit() {
@@ -40,6 +41,9 @@
     clearPreview();
     el('communityImageLabel').hidden = type.value !== 'characters';
     image.disabled = type.value !== 'characters';
+    reasonLabel.hidden = !record;
+    reasonField.disabled = !record;
+    reasonField.required = Boolean(record);
     if (record && type.value === 'characters') showPreview(record.image);
     status.textContent = '';
     updateSubmit();
@@ -122,7 +126,7 @@
       status.textContent = 'Change at least one field before continuing.';
       return;
     }
-    var reason = el('communityReason').value.trim();
+    var reason = original ? reasonField.value.trim() : '';
     var kind = character ? 'Character' : 'Term';
     var action = original ? 'Update' : 'Add';
     if (endpoint && (!file || allowAttachments)) {
@@ -136,7 +140,7 @@
       data.append('original_portrait', original ? original.image : '');
       data.append('name', newName);
       data.append('description', newDescription);
-      data.append('reason', reason);
+      if (original) data.append('reason', reason);
       if (chapterNumber > 0) {
         var reviewUrl = new URL(chapterUrl.href);
         reviewUrl.search = '';
@@ -187,7 +191,7 @@
       body.push('Portrait to attach on GitHub: ' + file.name);
       if (!confirm('The image cannot be transferred to GitHub automatically. Attach it to the suggestion on GitHub. Continue?')) return;
     }
-    body.push('', 'Reason: ' + reason);
+    if (original) body.push('', 'Reason: ' + reason);
     var issue = new URL('https://github.com/soleumn/soleumn.github.io/issues/new');
     issue.searchParams.set('title', kind + ' correction for ' + story + ' — ' + newName);
     issue.searchParams.set('body', body.join('\n'));
