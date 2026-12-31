@@ -1,0 +1,33 @@
+---
+layout: default
+title: Edit story terms
+permalink: /reference-edit.html
+---
+<section class="community-reference-editor">
+  <a id="referenceBack" class="community-reference-back" href="{{ '/' | relative_url }}">← Back to story</a>
+  <p class="reference-eyebrow">Community reference</p>
+  <h1>Edit story terms</h1>
+  <p id="referenceContext">Choose a term from the chapter to suggest a correction.</p>
+  <aside class="community-reference-notice">
+    <strong>GitHub account required</strong>
+    <p>Sign in to GitHub to submit a suggestion. The repository must have Issues enabled. Suggestions are reviewed before they appear on the site.</p>
+  </aside>
+  <form id="communityReferenceForm" hidden>
+    <label>Term
+      <select id="communityTerm" required></select>
+    </label>
+    <label>Name
+      <input id="communityName" maxlength="150" required>
+    </label>
+    <label>Description
+      <textarea id="communityDescription" rows="5" maxlength="2000" required></textarea>
+    </label>
+    <label>Reason for the change
+      <textarea id="communityReason" rows="3" maxlength="1000" required></textarea>
+    </label>
+    <p>Suggestions are submitted through GitHub for review. Only information visible in this chapter is loaded here.</p>
+    <button type="submit" class="community-submit">Continue to GitHub</button>
+  </form>
+  <p id="communityStatus" role="status">Loading chapter terms…</p>
+</section>
+<script src="{{ '/assets/js/reference-edit.js' | relative_url }}" defer></script>
