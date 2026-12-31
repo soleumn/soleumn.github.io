@@ -235,10 +235,31 @@
       ['characters', 'terms'].forEach(function (key) {
         var panel = $('#' + key + 'Panel'); if (panel) panel.hidden = key !== name;
       });
+      filterReference();
       return;
     }
     var el = e.target.closest('[data-action]');
     if (el && actions[el.dataset.action]) actions[el.dataset.action](el);
+  });
+
+  function filterReference() {
+    var input = $('#referenceSearch'), empty = $('#referenceSearchEmpty');
+    if (!input) return;
+    var query = input.value.trim().toLocaleLowerCase();
+    ['characters', 'terms'].forEach(function (key) {
+      var panel = $('#' + key + 'Panel');
+      if (!panel) return;
+      var matches = 0;
+      Array.prototype.forEach.call(panel.querySelectorAll('.reference-card'), function (card) {
+        var match = !query || card.textContent.toLocaleLowerCase().indexOf(query) !== -1;
+        card.hidden = !match;
+        if (match) matches++;
+      });
+      if (!panel.hidden && empty) empty.hidden = !query || matches > 0;
+    });
+  }
+  document.addEventListener('input', function (e) {
+    if (e.target.id === 'referenceSearch') filterReference();
   });
 
   document.addEventListener('keydown', function (e) {
