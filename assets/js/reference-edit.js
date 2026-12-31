@@ -3,11 +3,20 @@
   function el(id) { return document.getElementById(id); }
   var form = el('communityReferenceForm');
   if (!form) return;
-  var endpoint = form.closest('.community-reference-editor').dataset.suggestionEndpoint || '';
+  var editor = form.closest('.community-reference-editor');
+  var endpoint = editor.dataset.suggestionEndpoint || '';
+  var isForminit = false;
+  try { isForminit = new URL(endpoint).hostname === 'forminit.com'; } catch (e) {}
+  var allowAttachments = isForminit || editor.dataset.attachments === 'true';
+  var submitButton = form.querySelector('[type="submit"]');
   var status = el('communityStatus'), type = el('communityType'), entry = el('communityEntry');
   var name = el('communityName'), description = el('communityDescription'), image = el('communityImage');
   var preview = el('communityImagePreview'), previewImage = el('communityPreviewImage');
-  var records = { characters: [], terms: [] }, story = '', chapterUrl, previewUrl = '';
+  var records = { characters: [], terms: [] }, story = '', chapterUrl, previewUrl = '', sending = false;
+  function updateSubmit() {
+    var manualImage = image.files.length && (!endpoint || !allowAttachments);
+    submitButton.textContent = manualImage ? 'Continue to GitHub for photo' : endpoint ? 'Send suggestion' : 'Continue to GitHub';
+  }
 
   function selected() {
     return entry.value === 'new' ? null : records[type.value][Number(entry.value)];
@@ -33,6 +42,7 @@
     image.disabled = type.value !== 'characters';
     if (record && type.value === 'characters') showPreview(record.image);
     status.textContent = '';
+    updateSubmit();
   }
   function listEntries() {
     entry.textContent = '';
@@ -63,16 +73,18 @@
   image.addEventListener('change', function () {
     var file = image.files[0], record = selected();
     clearPreview();
-    if (!file) { if (record) showPreview(record.image); return; }
+    if (!file) { if (record) showPreview(record.image); updateSubmit(); return; }
     if (!file.type.startsWith('image/') || file.size > 5 * 1024 * 1024) {
       image.value = '';
       status.textContent = 'Choose an image smaller than 5 MB.';
       if (record) showPreview(record.image);
+      updateSubmit();
       return;
     }
     previewUrl = URL.createObjectURL(file);
     showPreview(previewUrl);
-    status.textContent = endpoint ? '' : 'After continuing to GitHub, attach this image manually to the suggestion.';
+    status.textContent = endpoint && allowAttachments ? '' : 'After continuing to GitHub, attach this image manually to the suggestion.';
+    updateSubmit();
   });
 
   try {
@@ -101,6 +113,7 @@
 
   form.addEventListener('submit', function (event) {
     event.preventDefault();
+    if (sending) return;
     var original = selected(), character = type.value === 'characters', file = character ? image.files[0] : null;
     var newName = name.value.trim(), newDescription = description.value.trim();
     if (!newName || !newDescription) return;
@@ -111,7 +124,7 @@
     var reason = el('communityReason').value.trim();
     var kind = character ? 'Character' : 'Term';
     var action = original ? 'Update' : 'Add';
-    if (endpoint) {
+    if (endpoint && (!file || allowAttachments)) {
       var data = new FormData();
       data.append('story', story);
       data.append('chapter_url', chapterUrl.href);
@@ -124,17 +137,30 @@
       data.append('description', newDescription);
       data.append('reason', reason);
       if (file) data.append('portrait', file, file.name);
-      var submit = form.querySelector('[type="submit"]');
+      if (isForminit) {
+        var formInitData = new FormData();
+        data.forEach(function (value, key) {
+          var fieldName = key.replace(/_([a-z])/g, function (_, letter) { return letter.toUpperCase(); });
+          formInitData.append((key === 'portrait' ? 'fi-file-' : 'fi-text-') + fieldName, value);
+        });
+        data = formInitData;
+      }
+      var submit = submitButton;
+      sending = true;
       submit.disabled = true;
       status.textContent = 'Sending suggestion…';
       fetch(endpoint, { method: 'POST', body: data, headers: { Accept: 'application/json' } }).then(function (response) {
         if (!response.ok) throw new Error('Submission failed');
+        if (isForminit) return response.json().then(function (result) {
+          if (!result.success || !result.submission || typeof result.submission.hashId !== 'string') throw new Error('Submission failed');
+        });
+      }).then(function () {
         form.reset();
         listEntries();
         status.textContent = 'Suggestion sent for review. Thank you!';
       }).catch(function () {
         status.textContent = 'Could not send the suggestion. Your changes are still here; please try again.';
-      }).finally(function () { submit.disabled = false; });
+      }).finally(function () { sending = false; submit.disabled = false; });
       return;
     }
     var body = ['Story: ' + story, 'Chapter page: ' + chapterUrl.href, 'Action: ' + action, 'Type: ' + kind, ''];
