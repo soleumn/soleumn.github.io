@@ -5,7 +5,8 @@ url: "https://soleumn.github.io"
 
 # Optional public URL of a form service that accepts multipart suggestions.
 # Leave empty to use the GitHub Issues submission flow.
-reference_suggestion_endpoint: "https://formspree.io/f/xzegwkly"
+reference_suggestion_endpoint: "https://forminit.com/f/veu5m5u9eww"
+reference_suggestion_attachments: true
 
 # Sem tema: o visual vem 100% de assets/css/style.css
 plugins:
