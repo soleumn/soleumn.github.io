@@ -393,6 +393,10 @@
     $('#edPreview').addEventListener('click', function (e) { if (e.target.closest('a')) e.preventDefault(); });
     ta.addEventListener('scroll', syncPv);
     p.addEventListener('input', function (e) {
+      if (e.target.matches('[data-reference-field="name"]')) {
+        var row = e.target.closest('.ed-reference-row');
+        if (row) $('[data-reference-expand]', row).textContent = e.target.value.trim() || 'New entry';
+      }
       if (/^(mfTitle|mfSub|mfNum|edHead)$/.test(e.target.id)) schedulePreview();
       if (ed.mode === 'newchapter' && ed.draftMetaKey && /^(mfTitle|mfSub|mfNum)$/.test(e.target.id)) saveNewChapterMeta();
       if (ed.mode === 'edit' && ed.headDraftKey && e.target.id === 'edHead') store.set(ed.headDraftKey, e.target.value);
@@ -400,14 +404,32 @@
     $('#edNext').addEventListener('click', findNext);
     $('#edAll').addEventListener('click', replaceAll);
     $('#edMeta').addEventListener('click', function (e) {
+      var tab = e.target.closest('[data-edit-reference-tab]');
+      if (tab) {
+        $$('.ed-reference-section', $('#edMeta')).forEach(function (section) {
+          section.hidden = section.dataset.referenceSection !== tab.dataset.editReferenceTab;
+        });
+        $$('[data-edit-reference-tab]', $('#edMeta')).forEach(function (button) {
+          button.setAttribute('aria-pressed', button === tab ? 'true' : 'false');
+        });
+        return;
+      }
+      var expand = e.target.closest('[data-reference-expand]');
+      if (expand) {
+        var fields = $('.ed-reference-fields', expand.closest('.ed-reference-row'));
+        fields.hidden = !fields.hidden;
+        expand.setAttribute('aria-expanded', fields.hidden ? 'false' : 'true');
+        return;
+      }
       var add = e.target.closest('[data-reference-add]');
       if (add) {
         var kind = add.dataset.referenceAdd, list = $('[data-reference-list="' + kind + '"]', $('#edMeta'));
-        if (list) list.insertAdjacentHTML('beforeend', referenceRow(kind, { name: '', chapter: 1, image: '', description: '' }));
+        if (list) list.insertAdjacentHTML('beforeend', referenceRow(kind, { name: '', chapter: 1, image: '', description: '' }, true));
+        updateReferenceTabCounts();
         return;
       }
       var remove = e.target.closest('[data-reference-remove]');
-      if (remove) { remove.closest('.ed-reference-row').remove(); return; }
+      if (remove) { remove.closest('.ed-reference-row').remove(); updateReferenceTabCounts(); return; }
       var addVersion = e.target.closest('[data-version-add]');
       if (addVersion) {
         var row = addVersion.closest('.ed-reference-row');
@@ -957,27 +979,35 @@
       (isCharacter ? '<label class="full">Portrait path<input type="text" data-version-field="image" placeholder="Keep previous portrait" value="' + htmlText(item.image) + '"></label>' + portraitUploadControl() : '') +
       '<label class="full">Description<textarea rows="3" data-version-field="description" placeholder="Keep previous description">' + htmlText(item.description) + '</textarea></label></div>';
   }
-  function referenceRow(kind, item) {
+  function referenceRow(kind, item, open) {
     item = item || {};
     var isCharacter = kind === 'characters';
     return '<article class="ed-reference-row" data-reference-kind="' + kind + '">' +
-      '<div class="ed-reference-row-head"><strong>' + (isCharacter ? 'Character' : 'Term') + '</strong><button type="button" class="ed-btn" data-reference-remove>Remove</button></div>' +
+      '<div class="ed-reference-row-head"><button type="button" class="ed-btn" data-reference-expand aria-expanded="' + (open ? 'true' : 'false') + '">' + htmlText(item.name || (isCharacter ? 'New character' : 'New term')) + '</button><button type="button" class="ed-btn" data-reference-remove>Remove</button></div>' +
+      '<div class="ed-reference-fields"' + (open ? '' : ' hidden') + '>' +
       '<label>Name<input type="text" data-reference-field="name" value="' + htmlText(item.name) + '" placeholder="' + (isCharacter ? 'Character name' : 'Term name') + '"></label>' +
       '<label>First visible chapter<input type="number" min="1" step="1" data-reference-field="chapter" value="' + htmlText(item.chapter || 1) + '"></label>' +
       (isCharacter ? '<label class="full">Portrait path (optional)<input type="text" data-reference-field="image" value="' + htmlText(item.image) + '" placeholder="/assets/story-slug/character.jpg"></label>' + portraitUploadControl() : '') +
       '<label class="full">Short spoiler-safe description<textarea rows="3" data-reference-field="description" placeholder="A short reminder for readers">' + htmlText(item.description) + '</textarea></label>' +
       '<div class="ed-reference-updates"><div class="ed-reference-row-head"><strong>Chapter updates</strong><button type="button" class="ed-btn" data-version-add>＋ Add update</button></div>' +
-      '<div data-version-list>' + (item.versions || []).map(function (v) { return referenceVersionRow(v, isCharacter); }).join('') + '</div></div></article>';
+      '<div data-version-list>' + (item.versions || []).map(function (v) { return referenceVersionRow(v, isCharacter); }).join('') + '</div></div></div></article>';
   }
   function renderReferenceForm(data) {
     data = data || { characters: [], terms: [] };
     function section(kind, label, items) {
       var rows = (items || []).map(function (item) { return referenceRow(kind, item); }).join('');
-      return '<section class="ed-reference-section"><div class="ed-reference-section-head"><h3>' + label + '</h3><button type="button" class="ed-btn" data-reference-add="' + kind + '">＋ Add ' + (kind === 'characters' ? 'character' : 'term') + '</button></div>' +
+      return '<section class="ed-reference-section" data-reference-section="' + kind + '"' + (kind === 'terms' ? ' hidden' : '') + '><div class="ed-reference-section-head"><h3>' + label + '</h3><button type="button" class="ed-btn" data-reference-add="' + kind + '">＋ Add ' + (kind === 'characters' ? 'character' : 'term') + '</button></div>' +
         '<div class="ed-reference-list" data-reference-list="' + kind + '">' + rows + '</div></section>';
     }
-    $('#edMeta').innerHTML = '<p class="ed-note ed-reference-help">Set the initial details here, then use Add update for later chapters. Empty update fields keep their previous values.</p>' +
+    $('#edMeta').innerHTML = '<div class="ed-reference-switch"><button type="button" data-edit-reference-tab="characters" aria-pressed="true">Characters (' + (data.characters || []).length + ')</button><button type="button" data-edit-reference-tab="terms" aria-pressed="false">Terms (' + (data.terms || []).length + ')</button></div><p class="ed-note ed-reference-help">Open an entry to edit it. Use Add update for later chapters. Empty update fields keep their previous values.</p><p class="ed-note"><a href="https://github.com/soleumn/soleumn.github.io/issues?q=is%3Aissue+%22Term+correction+for%22" target="_blank" rel="noopener">View reader suggestions on GitHub ↗</a></p>' +
       section('characters', 'Characters', data.characters) + section('terms', 'Terms', data.terms);
+  }
+  function updateReferenceTabCounts() {
+    ['characters', 'terms'].forEach(function (kind) {
+      var tab = $('[data-edit-reference-tab="' + kind + '"]', $('#edMeta'));
+      var list = $('[data-reference-list="' + kind + '"]', $('#edMeta'));
+      if (tab && list) tab.textContent = (kind === 'characters' ? 'Characters' : 'Terms') + ' (' + list.children.length + ')';
+    });
   }
   function collectReferenceForm() {
     var data = { characters: [], terms: [] }, error = '';
@@ -1326,6 +1356,14 @@
     '.ed-panel.reference-mode .ed-tools,.ed-panel.reference-mode .ed-body{display:none}',
     '.ed-panel.reference-mode .ed-meta{display:block;flex:1;max-height:none;padding:14px 16px 40px;overflow:auto}',
     '.ed-reference-help{margin:0 0 16px;line-height:1.45}',
+    '.ed-reference-switch{display:flex;gap:8px;margin-bottom:12px;position:sticky;top:0;z-index:1;background:var(--bg-card);padding:8px 0}',
+    '.ed-reference-switch button{flex:1;padding:10px;border:1px solid var(--borda-suave);border-radius:9px;background:var(--bg-principal);color:var(--texto-principal);font:inherit;cursor:pointer}',
+    '.ed-reference-switch button[aria-pressed="true"]{background:var(--detalhe-accent);color:var(--on-accent);border-color:var(--detalhe-accent)}',
+    '.ed-reference-section[hidden],.ed-reference-fields[hidden]{display:none!important}',
+    '.ed-reference-fields{display:contents}',
+    '[data-reference-expand]{flex:1;text-align:left;overflow-wrap:anywhere;font-weight:700}',
+    '[data-reference-expand]::before{content:"▸ ";color:var(--detalhe-accent)}',
+    '[data-reference-expand][aria-expanded="true"]::before{content:"▾ "}',
     '.ed-reference-section{margin:0 0 22px}',
     '.ed-reference-section-head,.ed-reference-row-head{display:flex;align-items:center;justify-content:space-between;gap:10px}',
     '.ed-reference-section-head{margin:0 0 10px;padding-bottom:8px;border-bottom:1px solid var(--borda-suave)}',
