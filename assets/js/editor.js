@@ -1005,7 +1005,17 @@
           if (kind === 'characters' && vi) v.image = vi;
           versions.push(v);
         });
-        if (versions.length) item.versions = versions.sort(function (a, b) { return a.chapter - b.chapter; });
+        if (versions.length) {
+          versions.sort(function (a, b) { return a.chapter - b.chapter; });
+          var previous = { name: name, description: description, image: image };
+          versions.forEach(function (v) {
+            v.name = v.name || previous.name;
+            v.description = v.description || previous.description;
+            if (kind === 'characters') v.image = v.image || previous.image;
+            previous = v;
+          });
+          item.versions = versions;
+        }
         data[kind].push(item);
       });
     });
