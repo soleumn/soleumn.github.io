@@ -355,6 +355,7 @@ body.layout-post .post-content img { max-width: 100%; height: auto; }
 .community-reference-editor form:not([hidden]) { display: grid; gap: 16px; padding: clamp(16px, 4vw, 26px); border: 1px solid var(--borda-suave); border-radius: 14px; background: var(--bg-card); }
 .community-reference-editor form[hidden] { display: none; }
 .community-reference-editor label { display: grid; gap: 6px; color: var(--texto-principal); }
+.community-reference-editor label[hidden] { display: none; }
 .community-reference-editor :is(input, textarea, select) {
   width: 100%; padding: 10px 12px; border: 1px solid var(--borda-suave); border-radius: 8px;
   background: var(--bg-principal); color: var(--texto-principal); font: inherit;
