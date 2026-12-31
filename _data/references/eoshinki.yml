@@ -13,9 +13,11 @@ characters:
     versions:
       - chapter: 2
         name: "Mo Haein"
+        image: "/assets/eoshinki/characters/mohaein.webp"
         description: "An elite soldier of the Trial Response Agency."
       - chapter: 8
         name: "Mo Haein"
+        image: "/assets/eoshinki/characters/mohaein.webp"
         description: "Captain of the Trial Response Agency Field Team 2."
   - name: "Kwak Hanmuk"
     chapter: 8
