@@ -3,7 +3,7 @@ layout: default
 title: Edit story references
 permalink: /reference-edit.html
 ---
-<section class="community-reference-editor" data-suggestion-endpoint="{{ site.reference_suggestion_endpoint | escape }}">
+<section class="community-reference-editor" data-suggestion-endpoint="{{ site.reference_suggestion_endpoint | escape }}" data-attachments="{{ site.reference_suggestion_attachments }}">
   <a id="referenceBack" class="community-reference-back" href="{{ '/' | relative_url }}">← Back to story</a>
   <p class="reference-eyebrow">Community reference</p>
   <h1>Edit story references</h1>
@@ -31,6 +31,11 @@ permalink: /reference-edit.html
     <label id="communityImageLabel">Choose a portrait from your device
       <input id="communityImage" type="file" accept="image/*">
     </label>
+    {% if site.reference_suggestion_endpoint != blank and site.reference_suggestion_attachments != true %}
+      {% unless site.reference_suggestion_endpoint contains 'forminit.com/' %}
+      <p id="communityImageNote" class="community-reference-notice">Text suggestions go directly from this page. To suggest a photo, continue to GitHub and attach it there.</p>
+      {% endunless %}
+    {% endif %}
     <div id="communityImagePreview" class="community-image-preview" hidden><img id="communityPreviewImage" alt="Selected portrait preview"></div>
     <label>Reason for the change
       <textarea id="communityReason" rows="3" maxlength="1000" required></textarea>
